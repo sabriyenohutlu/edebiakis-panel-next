@@ -7,7 +7,7 @@ export const postTypeConfig: Record<PostType, { label: string; color: string; ma
   story:     { label: "story",     color: "bg-blue-100 text-blue-700",       mantineColor: "cyan" },
   blog:      { label: "blog",      color: "bg-sky-100 text-sky-700",         mantineColor: "blue" },
   biography: { label: "biography", color: "bg-amber-100 text-amber-700",     mantineColor: "yellow" },
-  dailyword: { label: "dailyword", color: "bg-pink-100 text-pink-700",       mantineColor: "pink" },
+  quote: { label: "quote", color: "bg-pink-100 text-pink-700",       mantineColor: "pink" },
 };
 export const categoryData: Category[] = [
   { id: "1",  name: "book",      title: "Kitap",        slug: "book",         post_type: "book",      description: "Kitap türündeki tüm eserler",    parent_id: null, contentCount: 89,  order: 1  },
@@ -19,5 +19,5 @@ export const categoryData: Category[] = [
   { id: "7",  name: "blog",      title: "Blog",         slug: "blog",         post_type: "blog",      description: "Genel blog yazıları",            parent_id: null, contentCount: 48,  order: 7  },
   { id: "8",  name: "story",     title: "Hikaye",       slug: "hikaye",       post_type: "story",     description: "Kısa ve uzun hikayeler",         parent_id: null, contentCount: 31,  order: 8  },
   { id: "9",  name: "biography", title: "Biyografi",    slug: "biyografi",    post_type: "biography", description: "Yazar ve şair biyografileri",    parent_id: null, contentCount: 14,  order: 9  },
-  { id: "10", name: "dailyword", title: "Günün Sözü",   slug: "gunun-sozu",   post_type: "dailyword", description: "Her güne özel alıntı ve sözler", parent_id: null, contentCount: 22,  order: 10 },
+  { id: "10", name: "quote", title: "Günün Sözü",   slug: "gunun-sozu",   post_type: "quote", description: "Her güne özel alıntı ve sözler", parent_id: null, contentCount: 22,  order: 10 },
 ];

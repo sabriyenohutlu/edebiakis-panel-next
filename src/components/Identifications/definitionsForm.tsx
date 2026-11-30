@@ -1,7 +1,7 @@
 // src/components/Identifications/DefinitionForm.tsx
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Checkbox, MultiSelect, Select, Switch } from "@mantine/core";
 import { Timestamp } from "firebase/firestore";
@@ -20,13 +20,16 @@ import {
 } from "@/config/definitions.config";
 import {
   definitionForms,
-  linkedEntityTypeOptions,
-  linkedTypeKey,
+  linkTypeKey,
+  linkTypeOptions,
+  postKindLabel,
   type DefinitionField,
   type DefinitionFormConfig,
   type FormValues,
   type RefFilterContext,
 } from "@/config/definitions.fields";
+import { uploadImage, validateImage } from "@/services/storage.service";
+import { fileExt } from "@/lib/content-utils";
 import {
   createDefinition,
   getDefinition,
@@ -39,8 +42,18 @@ import type { LiteraryDate } from "@/types/definitions";
 
 const BASE_URL = "/icerik-yonetimi/tanimlamalar";
 const MONTHS = [
-  "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
-  "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık",
+  "Ocak",
+  "Şubat",
+  "Mart",
+  "Nisan",
+  "Mayıs",
+  "Haziran",
+  "Temmuz",
+  "Ağustos",
+  "Eylül",
+  "Ekim",
+  "Kasım",
+  "Aralık",
 ];
 const MONTH_DATA = MONTHS.map((m, i) => ({ value: String(i + 1), label: m }));
 
@@ -51,16 +64,25 @@ type RefDocs = Partial<Record<DefinitionKey, DefinitionDoc[]>>;
 function slugify(text: string) {
   return text
     .toLowerCase()
-    .replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ş/g, "s")
-    .replace(/ı/g, "i").replace(/ö/g, "o").replace(/ç/g, "c")
-    .replace(/â/g, "a").replace(/î/g, "i").replace(/û/g, "u")
+    .replace(/ğ/g, "g")
+    .replace(/ü/g, "u")
+    .replace(/ş/g, "s")
+    .replace(/ı/g, "i")
+    .replace(/ö/g, "o")
+    .replace(/ç/g, "c")
+    .replace(/â/g, "a")
+    .replace(/î/g, "i")
+    .replace(/û/g, "u")
     .replace(/[^a-z0-9\s-]/g, "")
     .trim()
     .replace(/\s+/g, "-");
 }
 
 function optionsData(options?: Record<string, { label: string }>) {
-  return Object.entries(options ?? {}).map(([value, o]) => ({ value, label: o.label }));
+  return Object.entries(options ?? {}).map(([value, o]) => ({
+    value,
+    label: o.label,
+  }));
 }
 
 function docsToData(key: DefinitionKey, docs: DefinitionDoc[]) {
@@ -73,19 +95,32 @@ function docsToData(key: DefinitionKey, docs: DefinitionDoc[]) {
 function defaultFor(f: DefinitionField): unknown {
   if (f.defaultValue !== undefined) return f.defaultValue;
   switch (f.kind) {
-    case "multiselect": case "refs": case "list": case "links":
+    case "multiselect":
+    case "refs":
+    case "list":
+    case "links":
+    case "awards":
+    case "linkedEntities":
       return [];
     case "boolean":
       return false;
-    case "number": case "select": case "ref": case "date":
-    case "datetime": case "coordinates": case "linkedEntity":
+    case "number":
+    case "select":
+    case "ref":
+    case "date":
+    case "datetime":
+    case "coordinates":
+    case "day":
       return null;
     default:
       return "";
   }
 }
 
-function buildInitial(formCfg: DefinitionFormConfig, doc: DefinitionDoc | null): FormValues {
+function buildInitial(
+  formCfg: DefinitionFormConfig,
+  doc: DefinitionDoc | null,
+): FormValues {
   const v: FormValues = {};
   for (const f of formCfg.fields) v[f.key] = doc?.[f.key] ?? defaultFor(f);
   if (formCfg.slugFrom) v.slug = doc?.slug ?? "";
@@ -120,7 +155,10 @@ function normalize(formCfg: DefinitionFormConfig, values: FormValues) {
         v = normalizeDate(v);
         break;
       case "coordinates":
-        v = Number.isFinite(v?.lat) && Number.isFinite(v?.lng) ? { lat: v.lat, lng: v.lng } : null;
+        v =
+          Number.isFinite(v?.lat) && Number.isFinite(v?.lng)
+            ? { lat: v.lat, lng: v.lng }
+            : null;
         break;
       case "links":
         v = (v ?? [])
@@ -131,16 +169,50 @@ function normalize(formCfg: DefinitionFormConfig, values: FormValues) {
           }));
         break;
       case "list":
-        v = [...new Set((v ?? []).map((s: string) => s.trim()).filter(Boolean))];
+        v = [
+          ...new Set((v ?? []).map((s: string) => s.trim()).filter(Boolean)),
+        ];
         if (f.key === "hashtags") v = v.map((h: string) => h.replace(/^#/, ""));
         break;
-      case "linkedEntity":
-        v = v?.type && v?.id ? { type: v.type, id: v.id } : null;
+      case "awards":
+        // Boş yıl ve dal anahtarı hiç yazılmaz
+        v = (v ?? [])
+          .filter((r: { awardId?: string }) => r?.awardId)
+          .map(
+            (r: {
+              awardId: string;
+              year?: number | null;
+              category?: string | null;
+            }) => {
+              const row: Record<string, unknown> = { awardId: r.awardId };
+              if (Number.isFinite(r.year)) row.year = r.year;
+              const category = String(r.category ?? "").trim();
+              if (category) row.category = category;
+              return row;
+            },
+          );
         break;
+      case "linkedEntities": {
+        const seen = new Set<string>();
+        v = (v ?? [])
+          .filter((l: { type?: string; id?: string }) => {
+            if (!l?.type || !l?.id) return false;
+            const k = `${l.type}:${l.id}`;
+            if (seen.has(k)) return false;
+            seen.add(k);
+            return true;
+          })
+          .map((l: { type: string; id: string }) => ({
+            type: l.type,
+            id: l.id,
+          }));
+        break;
+      }
       default:
         if (typeof v === "string") {
           v = v.trim();
-          if (!v && (f.nullable || f.kind === "image")) v = null;
+          if (!v && (f.nullable || f.kind === "image" || f.kind === "day"))
+            v = null;
         }
     }
     out[f.key] = v ?? null;
@@ -157,10 +229,28 @@ function validate(formCfg: DefinitionFormConfig, values: FormValues) {
     if (f.required && isEmpty(f, v)) errs[f.key] = `${f.label} zorunludur`;
     if (f.kind === "date" && v && !v.year && (v.month || v.day))
       errs[f.key] = "Gün veya ay için yıl da girilmeli";
-    if (f.kind === "coordinates" && v && Number.isFinite(v.lat) !== Number.isFinite(v.lng))
+    if (
+      f.kind === "coordinates" &&
+      v &&
+      Number.isFinite(v.lat) !== Number.isFinite(v.lng)
+    )
       errs[f.key] = "Enlem ve boylam birlikte girilmeli";
+    if (
+      f.kind === "awards" &&
+      (v ?? []).some(
+        (r: { awardId?: string; year?: number; category?: string }) =>
+          !r.awardId && (r.year || r.category),
+      )
+    )
+      errs[f.key] = "Ödülü seçilmemiş satır var";
+    if (
+      f.kind === "linkedEntities" &&
+      (v ?? []).some((l: { type?: string; id?: string }) => l.type && !l.id)
+    )
+      errs[f.key] = "Kaydı seçilmemiş satır var";
   }
-  if (formCfg.slugFrom && !String(values.slug ?? "").trim()) errs.slug = "Slug zorunludur";
+  if (formCfg.slugFrom && !String(values.slug ?? "").trim())
+    errs.slug = "Slug zorunludur";
   return { ...errs, ...(formCfg.validate?.(values) ?? {}) };
 }
 
@@ -184,6 +274,33 @@ function useRefDocs(keys: DefinitionKey[]) {
   return docs;
 }
 
+// Bu kaydı aynı alanda listeleyen kayıtlar (ters yön), salt okunur
+function ReverseLinks({
+  field,
+  id,
+  refDocs,
+}: {
+  field: DefinitionField;
+  id?: string;
+  refDocs: RefDocs;
+}) {
+  if (!field.reverseLabel || !field.ref || !id) return null;
+  const labelField = definitionMap[field.ref].labelField;
+  const names = (refDocs[field.ref] ?? [])
+    .filter((d) => d.id !== id && (d[field.key] ?? []).includes(id))
+    .map((d) => String(d[labelField] ?? ""))
+    .filter(Boolean)
+    .sort((a, b) => a.localeCompare(b, "tr"));
+
+  if (names.length === 0) return null;
+  return (
+    <p className="text-[10px] text-muted-foreground mt-1.5">
+      {field.reverseLabel}:{" "}
+      <span className="text-foreground">{names.join(", ")}</span>
+    </p>
+  );
+}
+
 // ——— Alan bileşenleri ———
 
 function FormRow({
@@ -204,7 +321,9 @@ function FormRow({
           {label}
           {required && <span className="text-destructive ml-0.5">*</span>}
         </Label>
-        {hint && <p className="text-[10px] text-muted-foreground mt-0.5">{hint}</p>}
+        {hint && (
+          <p className="text-[10px] text-muted-foreground mt-0.5">{hint}</p>
+        )}
       </div>
       <div className="sm:col-span-2">{children}</div>
     </div>
@@ -218,10 +337,38 @@ type InputProps = {
   error?: string;
 };
 
-function ListInput({ field, value, onChange, error }: InputProps) {
+function ListInput({
+  field,
+  value,
+  onChange,
+  error,
+  refDocs,
+}: InputProps & { refDocs: RefDocs }) {
   const list: string[] = value ?? [];
   const [created, setCreated] = useState<string[]>([]);
-  const data = [...new Set([...(field.suggestions ?? []), ...created, ...list])];
+
+  // field.ref verilmişse aynı koleksiyondaki diğer kayıtlarda bu alana girilmiş değerler de önerilir
+  const used: string[] = field.ref
+    ? (refDocs[field.ref] ?? []).flatMap((d) =>
+        Array.isArray(d[field.key]) ? d[field.key] : [],
+      )
+    : [];
+
+  // Büyük-küçük harf ve Türkçe karakter farkı aynı sayılır; ilk görülen yazım kalır
+  const data: string[] = [];
+  const seen = new Set<string>();
+  for (const item of [
+    ...list,
+    ...(field.suggestions ?? []),
+    ...used,
+    ...created,
+  ]) {
+    const k = String(item).trim().toLocaleLowerCase("tr");
+    if (k && !seen.has(k)) {
+      seen.add(k);
+      data.push(String(item).trim());
+    }
+  }
 
   return (
     <MultiSelect
@@ -235,6 +382,10 @@ function ListInput({ field, value, onChange, error }: InputProps) {
       getCreateLabel={(q) => `+ "${q}" ekle`}
       onCreate={(q) => {
         const item = q.trim();
+        const existing = data.find(
+          (d) => d.toLocaleLowerCase("tr") === item.toLocaleLowerCase("tr"),
+        );
+        if (existing) return existing;
         setCreated((c) => [...c, item]);
         return item;
       }}
@@ -257,7 +408,9 @@ function LiteraryDateInput({ value, onChange }: InputProps) {
         placeholder="Gün"
         className="h-8 w-16 text-sm"
         value={d.day ?? ""}
-        onChange={(e) => patch({ day: e.target.value ? Number(e.target.value) : undefined })}
+        onChange={(e) =>
+          patch({ day: e.target.value ? Number(e.target.value) : undefined })
+        }
       />
       <Select
         size="xs"
@@ -274,7 +427,9 @@ function LiteraryDateInput({ value, onChange }: InputProps) {
         placeholder="Yıl"
         className="h-8 w-24 text-sm"
         value={d.year || ""}
-        onChange={(e) => patch({ year: e.target.value ? Number(e.target.value) : undefined })}
+        onChange={(e) =>
+          patch({ year: e.target.value ? Number(e.target.value) : undefined })
+        }
       />
       <Checkbox
         size="xs"
@@ -293,21 +448,50 @@ function toLocalInput(ts: Timestamp | null) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-function LinksInput({ value, onChange }: InputProps) {
+// Adresten bağlantı türünü tahmin eder
+function guessLinkLabel(url: string): string | null {
+  if (/wikidata\.org/i.test(url)) return "Wikidata";
+  if (/wikipedia\.org/i.test(url)) return "Vikipedi";
+  return null;
+}
+
+function LinksInput({ field, value, onChange }: InputProps) {
   const links: { label: string; url: string }[] = value ?? [];
+  const types = field.suggestions;
+
   const update = (i: number, p: Partial<{ label: string; url: string }>) =>
-    onChange(links.map((l, idx) => (idx === i ? { ...l, ...p } : l)));
+    onChange(
+      links.map((l, idx) => {
+        if (idx !== i) return l;
+        const next = { ...l, ...p };
+        // Tür seçilmemişse adresten doldur
+        if (p.url && !l.label) next.label = guessLinkLabel(p.url) ?? "";
+        return next;
+      }),
+    );
 
   return (
     <div className="flex flex-col gap-2">
       {links.map((l, i) => (
         <div key={i} className="flex gap-2">
-          <Input
-            placeholder="Başlık"
-            className="h-8 text-sm w-36"
-            value={l.label}
-            onChange={(e) => update(i, { label: e.target.value })}
-          />
+          {types ? (
+            <Select
+              size="xs"
+              withinPortal
+              placeholder="Tür"
+              data={[...new Set([...types, ...(l.label ? [l.label] : [])])]}
+              value={l.label || null}
+              onChange={(v) => update(i, { label: v ?? "" })}
+              style={{ width: 130 }}
+            />
+          ) : (
+            <Input
+              placeholder="Başlık"
+              className="h-8 text-sm w-36"
+              value={l.label}
+              onChange={(e) => update(i, { label: e.target.value })}
+            />
+          )}
           <Input
             placeholder="https://..."
             className="h-8 text-sm flex-1"
@@ -365,35 +549,262 @@ function CoordinatesInput({ value, onChange }: InputProps) {
   );
 }
 
-function LinkedEntityInput({ value, onChange, refDocs }: InputProps & { refDocs: RefDocs }) {
-  const v: { type?: string; id?: string } | null = value;
-  const key = v?.type ? linkedTypeKey[v.type] : null;
-  const data = key ? docsToData(key, refDocs[key] ?? []) : [];
+type AwardEntry = {
+  awardId: string;
+  year?: number | null;
+  category?: string | null;
+};
+
+function AwardsInput({
+  field,
+  value,
+  onChange,
+  refDocs,
+  ctx,
+}: InputProps & { refDocs: RefDocs; ctx: RefFilterContext }) {
+  const rows: AwardEntry[] = value ?? [];
+  const all = refDocs.odul ?? [];
+  // Filtreye uymasa da daha önce seçilmiş ödül listede kalsın (adı kaybolmasın)
+  const docs = all.filter(
+    (d) =>
+      rows.some((r) => r.awardId === d.id) ||
+      !field.refFilter ||
+      field.refFilter(d, ctx),
+  );
+  const data = docsToData("odul", docs);
+
+  const update = (i: number, p: Partial<AwardEntry>) =>
+    onChange(rows.map((r, idx) => (idx === i ? { ...r, ...p } : r)));
 
   return (
-    <div className="flex gap-2">
-      <Select
-        size="xs"
-        withinPortal
-        clearable
-        placeholder="Tür"
-        data={optionsData(linkedEntityTypeOptions)}
-        value={v?.type ?? null}
-        onChange={(t) => onChange(t ? { type: t, id: "" } : null)}
-        style={{ width: 150 }}
-      />
-      <Select
-        size="xs"
-        withinPortal
-        searchable
-        disabled={!key}
-        placeholder="Kayıt seçin"
-        nothingFound="Kayıt bulunamadı"
-        data={data}
-        value={v?.id || null}
-        onChange={(id) => v?.type && onChange({ type: v.type, id: id ?? "" })}
-        style={{ flex: 1 }}
-      />
+    <div className="flex flex-col gap-2">
+      {rows.map((r, i) => {
+        const categories: string[] =
+          all.find((d) => d.id === r.awardId)?.categories ?? [];
+        return (
+          <div key={i} className="flex flex-wrap items-center gap-2">
+            <Select
+              size="xs"
+              withinPortal
+              searchable
+              placeholder="Ödül seçin"
+              nothingFound="Ödül bulunamadı"
+              data={data}
+              value={r.awardId || null}
+              onChange={(id) =>
+                update(i, { awardId: id ?? "", category: null })
+              }
+              style={{ flex: "1 1 220px" }}
+            />
+            <Input
+              type="number"
+              placeholder="Yıl"
+              className="h-8 w-24 text-sm"
+              value={r.year ?? ""}
+              onChange={(e) =>
+                update(i, {
+                  year: e.target.value ? Number(e.target.value) : null,
+                })
+              }
+            />
+            {categories.length > 0 ? (
+              <Select
+                size="xs"
+                withinPortal
+                clearable
+                placeholder="Dal"
+                data={categories}
+                value={r.category ?? null}
+                onChange={(c) => update(i, { category: c })}
+                style={{ width: 140 }}
+              />
+            ) : (
+              <Input
+                placeholder="Dal (isteğe bağlı)"
+                className="h-8 w-40 text-sm"
+                value={r.category ?? ""}
+                onChange={(e) => update(i, { category: e.target.value })}
+              />
+            )}
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 text-muted-foreground"
+              onClick={() => onChange(rows.filter((_, idx) => idx !== i))}
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </Button>
+          </div>
+        );
+      })}
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="h-7 text-xs gap-1 w-fit"
+        onClick={() =>
+          onChange([...rows, { awardId: "", year: null, category: null }])
+        }
+      >
+        <Plus className="w-3 h-3" />
+        Ödül ekle
+      </Button>
+    </div>
+  );
+}
+
+type LinkRow = { type: string; id: string };
+
+function LinkedEntitiesInput({
+  value,
+  onChange,
+  refDocs,
+}: InputProps & { refDocs: RefDocs }) {
+  const rows: LinkRow[] = value ?? [];
+
+  // Site yazıları tanım değil, posts koleksiyonunda; burada ayrıca dinlenir
+  const [posts, setPosts] = useState<DefinitionDoc[]>([]);
+  useEffect(() => subscribeDefinitions("posts", setPosts, () => {}), []);
+
+  const dataFor = (type: string) => {
+    if (type === "post") {
+      return posts
+        .filter((p) => p.post_type !== "quote" && p.post_type !== "quote")
+        .map((p) => ({
+          value: p.id,
+          label: `${postKindLabel(p)} · ${p.title || "(adsız)"}`,
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label, "tr"));
+    }
+    const key = linkTypeKey[type];
+    return key ? docsToData(key, refDocs[key] ?? []) : [];
+  };
+
+  const update = (i: number, p: Partial<LinkRow>) =>
+    onChange(rows.map((r, idx) => (idx === i ? { ...r, ...p } : r)));
+
+  return (
+    <div className="flex flex-col gap-2">
+      {rows.map((r, i) => (
+        <div key={i} className="flex gap-2">
+          <Select
+            size="xs"
+            withinPortal
+            placeholder="Tür"
+            data={optionsData(linkTypeOptions)}
+            value={r.type || null}
+            onChange={(t) => update(i, { type: t ?? "", id: "" })}
+            style={{ width: 110 }}
+          />
+          <Select
+            size="xs"
+            withinPortal
+            searchable
+            disabled={!r.type}
+            placeholder="Kayıt seçin"
+            nothingFound="Kayıt bulunamadı"
+            data={r.type ? dataFor(r.type) : []}
+            value={r.id || null}
+            onChange={(id) => update(i, { id: id ?? "" })}
+            style={{ flex: 1 }}
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground"
+            onClick={() => onChange(rows.filter((_, idx) => idx !== i))}
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+          </Button>
+        </div>
+      ))}
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="h-7 text-xs gap-1 w-fit"
+        onClick={() => onChange([...rows, { type: "", id: "" }])}
+      >
+        <Plus className="w-3 h-3" />
+        Kayıt ekle
+      </Button>
+    </div>
+  );
+}
+
+function ImageFieldInput({ field, value, onChange, error }: InputProps) {
+  const fileRef = useRef<HTMLInputElement>(null);
+  const [progress, setProgress] = useState<number | null>(null);
+  const [uploadError, setUploadError] = useState("");
+
+  const pick = async (file?: File) => {
+    if (!file) return;
+    const msg = validateImage(file);
+    if (msg) {
+      setUploadError(msg);
+      return;
+    }
+    try {
+      setUploadError("");
+      setProgress(0);
+      const { url } = await uploadImage(
+        file,
+        `definitions/${field.key}-${Date.now()}.${fileExt(file)}`,
+        setProgress,
+      );
+      onChange(url);
+    } catch (err) {
+      setUploadError(err instanceof Error ? err.message : "Görsel yüklenemedi");
+    } finally {
+      setProgress(null);
+    }
+  };
+
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex items-center gap-2">
+        <Input
+          value={value ?? ""}
+          placeholder="https://... ya da yükleyin"
+          onChange={(e) => onChange(e.target.value)}
+          className={cn("h-8 text-sm flex-1", error && "border-destructive")}
+        />
+        <input
+          ref={fileRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          className="hidden"
+          onChange={(e) => {
+            pick(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="h-8 text-xs"
+          disabled={progress !== null}
+          onClick={() => fileRef.current?.click()}
+        >
+          {progress !== null ? `%${progress}` : "Yükle"}
+        </Button>
+        {value ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={value}
+            alt=""
+            className="w-10 h-10 rounded-md object-cover border shrink-0"
+          />
+        ) : (
+          <div className="w-10 h-10 rounded-md bg-muted shrink-0" />
+        )}
+      </div>
+      {uploadError && (
+        <p className="text-[10px] text-destructive">{uploadError}</p>
+      )}
     </div>
   );
 }
@@ -415,7 +826,11 @@ function FieldInput({
           value={value ?? ""}
           maxLength={field.maxLength}
           placeholder={field.placeholder}
-          onChange={(e) => onChange(field.uppercase ? e.target.value.toUpperCase() : e.target.value)}
+          onChange={(e) =>
+            onChange(
+              field.uppercase ? e.target.value.toUpperCase() : e.target.value,
+            )
+          }
           className={cn("h-8 text-sm", field.mono && "font-mono", errorCls)}
         />
       );
@@ -437,7 +852,9 @@ function FieldInput({
           type="number"
           value={value ?? ""}
           placeholder={field.placeholder}
-          onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))}
+          onChange={(e) =>
+            onChange(e.target.value === "" ? null : Number(e.target.value))
+          }
           className={cn("h-8 text-sm w-40", errorCls)}
         />
       );
@@ -472,7 +889,9 @@ function FieldInput({
     case "ref":
     case "refs": {
       const key = field.ref!;
-      const docs = (refDocs[key] ?? []).filter((d) => !field.refFilter || field.refFilter(d, ctx));
+      const docs = (refDocs[key] ?? []).filter(
+        (d) => !field.refFilter || field.refFilter(d, ctx),
+      );
       const common = {
         size: "xs" as const,
         withinPortal: true,
@@ -491,10 +910,30 @@ function FieldInput({
     }
 
     case "list":
-      return <ListInput field={field} value={value} onChange={onChange} error={error} />;
+      return (
+        <ListInput
+          field={field}
+          value={value}
+          onChange={onChange}
+          error={error}
+          refDocs={refDocs}
+        />
+      );
 
     case "date":
-      return <LiteraryDateInput field={field} value={value} onChange={onChange} />;
+      return (
+        <LiteraryDateInput field={field} value={value} onChange={onChange} />
+      );
+
+    case "day":
+      return (
+        <Input
+          type="date"
+          value={value ?? ""}
+          onChange={(e) => onChange(e.target.value || null)}
+          className={cn("h-8 text-sm w-48", errorCls)}
+        />
+      );
 
     case "datetime":
       return (
@@ -502,7 +941,11 @@ function FieldInput({
           type="datetime-local"
           value={toLocalInput(value)}
           onChange={(e) =>
-            onChange(e.target.value ? Timestamp.fromDate(new Date(e.target.value)) : null)
+            onChange(
+              e.target.value
+                ? Timestamp.fromDate(new Date(e.target.value))
+                : null,
+            )
           }
           className={cn("h-8 text-sm w-60", errorCls)}
         />
@@ -510,27 +953,21 @@ function FieldInput({
 
     case "image":
       return (
-        <div className="flex items-center gap-3">
-          <Input
-            value={value ?? ""}
-            placeholder="https://..."
-            onChange={(e) => onChange(e.target.value)}
-            className={cn("h-8 text-sm flex-1", errorCls)}
-          />
-          {value ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={value} alt="" className="w-10 h-10 rounded-md object-cover border shrink-0" />
-          ) : (
-            <div className="w-10 h-10 rounded-md bg-muted shrink-0" />
-          )}
-        </div>
+        <ImageFieldInput
+          field={field}
+          value={value}
+          onChange={onChange}
+          error={error}
+        />
       );
 
     case "links":
       return <LinksInput field={field} value={value} onChange={onChange} />;
 
     case "coordinates":
-      return <CoordinatesInput field={field} value={value} onChange={onChange} />;
+      return (
+        <CoordinatesInput field={field} value={value} onChange={onChange} />
+      );
 
     case "boolean":
       return (
@@ -560,8 +997,26 @@ function FieldInput({
         </div>
       );
 
-    case "linkedEntity":
-      return <LinkedEntityInput field={field} value={value} onChange={onChange} refDocs={refDocs} />;
+    case "awards":
+      return (
+        <AwardsInput
+          field={field}
+          value={value}
+          onChange={onChange}
+          refDocs={refDocs}
+          ctx={ctx}
+        />
+      );
+
+    case "linkedEntities":
+      return (
+        <LinkedEntitiesInput
+          field={field}
+          value={value}
+          onChange={onChange}
+          refDocs={refDocs}
+        />
+      );
   }
 }
 
@@ -583,7 +1038,9 @@ function DefinitionForm({
   const router = useRouter();
   const backUrl = `${BASE_URL}?tip=${config.key}`;
 
-  const [values, setValues] = useState<FormValues>(() => buildInitial(formCfg, initialDoc));
+  const [values, setValues] = useState<FormValues>(() =>
+    buildInitial(formCfg, initialDoc),
+  );
   const [slugManual, setSlugManual] = useState(mode === "edit"); // düzenlemede URL sabit kalsın
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
@@ -593,7 +1050,8 @@ function DefinitionForm({
     const keys = new Set<DefinitionKey>();
     for (const f of formCfg.fields) {
       if (f.ref) keys.add(f.ref);
-      if (f.kind === "linkedEntity") Object.values(linkedTypeKey).forEach((k) => keys.add(k));
+      if (f.kind === "linkedEntities")
+        Object.values(linkTypeKey).forEach((k) => k && keys.add(k));
     }
     return [...keys];
   }, [formCfg]);
@@ -613,14 +1071,15 @@ function DefinitionForm({
   const setValue = (key: string, v: unknown) => {
     setValues((prev) => {
       const next = { ...prev, [key]: v };
-      if (formCfg.slugFrom === key && !slugManual) next.slug = slugify(String(v ?? ""));
+      if (formCfg.slugFrom === key && !slugManual)
+        next.slug = slugify(String(v ?? ""));
       return next;
     });
     clearError(key);
     if (formCfg.slugFrom === key) clearError("slug");
   };
 
-  const handleSubmit = async () => {
+   const handleSubmit = async () => {
     const errs = validate(formCfg, values);
     setErrors(errs);
     if (Object.keys(errs).length > 0) {
@@ -631,9 +1090,23 @@ function DefinitionForm({
     try {
       setSaving(true);
       setSubmitError("");
-      const data = normalize(formCfg, values);
+      const normalized = normalize(formCfg, values);
+      const data = formCfg.beforeSave
+        ? formCfg.beforeSave(normalized)
+        : normalized;
 
-      if (formCfg.slugFrom && (await isSlugTaken(config.collection, data.slug, id))) {
+      // YENİ: Boş slug ile kayıt yapılmasın
+      if (formCfg.slugFrom && !String(data.slug ?? "").trim()) {
+        setErrors({ slug: "Slug boş olamaz" });
+        setSubmitError("Lütfen işaretli alanları kontrol edin.");
+        setSaving(false);
+        return;
+      }
+
+      if (
+        formCfg.slugFrom &&
+        (await isSlugTaken(config.collection, data.slug, id))
+      ) {
         setErrors({ slug: "Bu slug başka bir kayıtta kullanılıyor" });
         setSubmitError("Lütfen işaretli alanları kontrol edin.");
         setSaving(false);
@@ -665,7 +1138,7 @@ function DefinitionForm({
         </div>
         <div>
           <p className="text-xs text-muted-foreground">
-            {mode === "create" ? `${config.pluralLabel} › Ekle` : `${config.pluralLabel} › Düzenleniyor`}
+            {config.pluralLabel} › {mode === "create" ? "Yeni" : "Düzenle"}
           </p>
           <p className="text-sm font-medium">{title}</p>
         </div>
@@ -683,7 +1156,12 @@ function DefinitionForm({
               </p>
               <div className="flex flex-col gap-4">
                 {fields.map((f) => (
-                  <FormRow key={f.key} label={f.label} hint={f.hint} required={f.required}>
+                  <FormRow
+                    key={f.key}
+                    label={f.label}
+                    hint={f.hint}
+                    required={f.required}
+                  >
                     <div>
                       <FieldInput
                         field={f}
@@ -694,8 +1172,11 @@ function DefinitionForm({
                         ctx={ctx}
                       />
                       {errors[f.key] && (
-                        <p className="text-[10px] text-destructive mt-1">{errors[f.key]}</p>
+                        <p className="text-[10px] text-destructive mt-1">
+                          {errors[f.key]}
+                        </p>
                       )}
+                      <ReverseLinks field={f} id={id} refDocs={refDocs} />
                     </div>
                   </FormRow>
                 ))}
@@ -715,7 +1196,13 @@ function DefinitionForm({
             {formCfg.slugFrom && (
               <FormRow
                 label="Slug"
-                hint={mode === "create" ? "Otomatik oluşur, değiştirilebilir" : "URL'de görünecek kısım"}
+                hint={
+                  formCfg.slugPrefix === null
+                    ? "İç adres; bu tanımın kendi sayfası yok"
+                    : mode === "create"
+                      ? "Otomatik oluşur, değiştirilebilir"
+                      : "URL'de görünecek kısım"
+                }
                 required
               >
                 <div>
@@ -725,22 +1212,39 @@ function DefinitionForm({
                       errors.slug && "border-destructive",
                     )}
                   >
-                    <span className="px-2.5 text-xs text-muted-foreground bg-muted border-r border-input h-full flex items-center shrink-0">
-                      /{config.key}/
-                    </span>
+                    {formCfg.slugPrefix !== null && (
+                      <span className="px-2.5 text-xs text-muted-foreground bg-muted border-r border-input h-full flex items-center shrink-0">
+                        {formCfg.slugPrefix ?? `/${config.key}/`}
+                      </span>
+                    )}
                     <input
                       value={values.slug ?? ""}
                       onChange={(e) => {
                         setSlugManual(true);
-                        setValues((prev) => ({ ...prev, slug: slugify(e.target.value) }));
+                        setValues((prev) => ({
+                          ...prev,
+                          slug: slugify(e.target.value),
+                        }));
                         clearError("slug");
                       }}
                       className="flex-1 h-full px-2.5 text-sm bg-transparent outline-none font-mono"
                     />
                   </div>
                   {errors.slug && (
-                    <p className="text-[10px] text-destructive mt-1">{errors.slug}</p>
+                    <p className="text-[10px] text-destructive mt-1">
+                      {errors.slug}
+                    </p>
                   )}
+                     {mode === "edit" &&
+                    formCfg.slugPrefix !== null &&
+                    initialDoc?.slug &&
+                    values.slug !== initialDoc.slug && (
+                      <p className="text-[10px] text-amber-600 mt-1">
+                        Slug değişirse sitedeki eski adres (
+                        {formCfg.slugPrefix ?? `/${config.key}/`}
+                        {String(initialDoc.slug)}) çalışmaz.
+                      </p>
+                    )}
                 </div>
               </FormRow>
             )}
@@ -749,7 +1253,10 @@ function DefinitionForm({
               <Select
                 size="xs"
                 withinPortal
-                data={statuses.map((s) => ({ value: s, label: statusOptions[s]?.label ?? s }))}
+                data={statuses.map((s) => ({
+                  value: s,
+                  label: statusOptions[s]?.label ?? s,
+                }))}
                 value={values.status}
                 onChange={(v) => setValue("status", v ?? "draft")}
                 style={{ width: 180 }}
@@ -773,8 +1280,17 @@ function DefinitionForm({
           <X className="w-3.5 h-3.5" />
           İptal
         </Button>
-        <Button size="sm" className="gap-1.5" onClick={handleSubmit} disabled={saving}>
-          {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+        <Button
+          size="sm"
+          className="gap-1.5"
+          onClick={handleSubmit}
+          disabled={saving}
+        >
+          {saving ? (
+            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          ) : (
+            <Save className="w-3.5 h-3.5" />
+          )}
           {saving ? "Kaydediliyor..." : "Kaydet"}
         </Button>
       </div>
@@ -784,7 +1300,11 @@ function DefinitionForm({
 
 // ——— Sayfa sarmalayıcı: URL'den tipi ve ID'yi okur, düzenlemede veriyi yükler ———
 
-export default function DefinitionFormPage({ mode }: { mode: "create" | "edit" }) {
+export default function DefinitionFormPage({
+  mode,
+}: {
+  mode: "create" | "edit";
+}) {
   const router = useRouter();
   const params = useParams();
   const tip = params.tip as DefinitionKey;
@@ -804,15 +1324,23 @@ export default function DefinitionFormPage({ mode }: { mode: "create" | "edit" }
         if (!d) setLoadError(`${config.label} bulunamadı.`);
         setDoc(d);
       })
-      .catch((err) => setLoadError(err instanceof Error ? err.message : "Yüklenemedi"))
+      .catch((err) =>
+        setLoadError(err instanceof Error ? err.message : "Yüklenemedi"),
+      )
       .finally(() => setLoading(false));
   }, [mode, config, id]);
 
   if (!config || !formCfg || loadError) {
     return (
       <div className="flex flex-col items-center justify-center py-20 gap-3">
-        <p className="text-sm text-muted-foreground">{loadError || "Tanım tipi bulunamadı."}</p>
-        <Button variant="outline" size="sm" onClick={() => router.push(BASE_URL)}>
+        <p className="text-sm text-muted-foreground">
+          {loadError || "Tanım tipi bulunamadı."}
+        </p>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => router.push(BASE_URL)}
+        >
           Tanımlamalara Dön
         </Button>
       </div>

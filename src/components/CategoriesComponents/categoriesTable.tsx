@@ -7,16 +7,14 @@ import {
   type MRT_ColumnDef,
 } from "mantine-react-table";
 import { ActionIcon, Badge, Text, Group, Tooltip, Code } from "@mantine/core";
-import { IconPencil, IconTrash, IconPlus, IconDatabaseImport } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
 import { Category, PostType, postTypeConfig } from "@/types/category";
-import { deleteCategory, seedCategories, subscribeCategories } from "@/services/category.service";
-
+import { deleteCategory, migrateDailywordToQuote, subscribeCategories } from "@/services/category.service";
+import { IconPencil, IconTrash, IconPlus, IconArrowsExchange } from "@tabler/icons-react";
 const CategoriesTable = () => {
   const [data, setData] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [seeding, setSeeding] = useState(false);
 
   useEffect(() => {
     const unsubscribe = subscribeCategories(
@@ -57,17 +55,23 @@ const CategoriesTable = () => {
     }
   };
 
-  const handleSeed = async () => {
+  // GEÇİCİ: dailyword → quote. Taşıma bitince fonksiyonu ve butonu silin.
+  const handleMigrateQuote = async () => {
     try {
-      setSeeding(true);
-      await seedCategories();
+      const preview = await migrateDailywordToQuote(true);
+      if (preview.categories.length === 0 && preview.posts === 0) {
+        window.alert("Taşınacak kayıt yok; her şey zaten quote.");
+        return;
+      }
+      const msg =
+        `Kategoriler (${preview.categories.length}): ${preview.categories.join(", ") || "—"}\n` +
+        `Yazılar: ${preview.posts}\n\npost_type "dailyword" → "quote" yapılsın mı?`;
+      if (!window.confirm(msg)) return;
+      await migrateDailywordToQuote(false);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Veriler yüklenemedi");
-    } finally {
-      setSeeding(false);
+      setError(err instanceof Error ? err.message : "Taşıma başarısız");
     }
   };
-
   const columns = useMemo<MRT_ColumnDef<Category>[]>(
     () => [
       {
@@ -160,7 +164,7 @@ const CategoriesTable = () => {
       placeholder: "Kategori ara...",
       style: { width: "240px" },
     },
-    renderTopToolbarCustomActions: () => (
+        renderTopToolbarCustomActions: () => (
       <Group spacing={8} noWrap>
         <Button size="sm" className="h-8 text-xs gap-1.5" asChild>
           <Link href="/icerik-yonetimi/kategoriler/kategori-ekle">
@@ -168,6 +172,13 @@ const CategoriesTable = () => {
             Kategori Ekle
           </Link>
         </Button>
+        {/* GEÇİCİ: taşıma bitince silin */}
+        {process.env.NODE_ENV === "development" && (
+          <Button size="sm" variant="outline" className="h-8 text-xs gap-1.5" onClick={handleMigrateQuote}>
+            <IconArrowsExchange size={14} />
+            dailyword → quote
+          </Button>
+        )}
       </Group>
     ),
     enableRowActions: true,

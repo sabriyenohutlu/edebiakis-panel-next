@@ -13,6 +13,7 @@ import {
   serverTimestamp,
   updateDoc,
   where,
+  writeBatch,
   type DocumentData,
 } from "firebase/firestore";
 import { auth, db } from "../../firebase";
@@ -75,4 +76,50 @@ export async function updateDefinition(collectionName: string, id: string, data:
 
 export async function deleteDefinition(collectionName: string, id: string) {
   await deleteDoc(doc(db, collectionName, id));
+}
+// Tek seferlik: eski serbest metin ülke adını (countryName) Coğrafya'daki Ülke kaydına bağlar,
+// geçersiz ülke kodlarını ("." gibi) temizler. Tekrar çalıştırılabilir; bağlı kayıtlara dokunmaz.
+export async function linkNationalityCountries(dryRun: boolean) {
+  const [nats, geos] = await Promise.all([
+    getDocs(collection(db, "nationalities")),
+    getDocs(collection(db, "geographies")),
+  ]);
+
+  const key = (s: unknown) => String(s ?? "").toLocaleLowerCase("tr").trim();
+  const countries = new Map(
+    geos.docs.filter((d) => d.data().kind === "country").map((d) => [key(d.data().name), d.id]),
+  );
+
+  const batch = writeBatch(db);
+  const linked: string[] = [];
+  const unmatched: string[] = [];
+  let cleaned = 0;
+
+  for (const n of nats.docs) {
+    const data = n.data();
+    const patch: DocumentData = {};
+
+    if (!data.countryId && data.countryName) {
+      const countryId = countries.get(key(data.countryName));
+      if (countryId) {
+        patch.countryId = countryId;
+        linked.push(`${data.name} → ${data.countryName}`);
+      } else {
+        unmatched.push(`${data.name} ("${data.countryName}")`);
+      }
+    }
+
+    const code = data.countryCode;
+    if (code != null && !/^[A-Z]{2}$/.test(String(code).trim())) {
+      patch.countryCode = null;
+      cleaned++;
+    }
+
+    if (Object.keys(patch).length > 0) {
+      batch.update(n.ref, { ...patch, updatedAt: serverTimestamp() });
+    }
+  }
+
+  if (!dryRun && (linked.length > 0 || cleaned > 0)) await batch.commit();
+  return { linked, unmatched, cleaned };
 }

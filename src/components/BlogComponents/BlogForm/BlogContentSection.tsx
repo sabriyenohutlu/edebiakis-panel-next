@@ -1,6 +1,6 @@
 // src/components/BlogComponents/BlogForm/BlogContentSection.tsx
 "use client";
-
+import { SITE_SECTIONS } from "@/config/site-routes";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import RichTextEditor from "@/components/editor/RichTextEditor";
@@ -33,7 +33,7 @@ export default function BlogContentSection({ form }: { form: BlogForm }) {
             )}
           >
             <span className="px-2.5 text-xs text-muted-foreground bg-muted border-r border-input h-full flex items-center shrink-0">
-              /blog/
+                {SITE_SECTIONS.blog}
             </span>
             <input
               value={values.slug}
@@ -84,7 +84,7 @@ export default function BlogContentSection({ form }: { form: BlogForm }) {
         onDescriptionChange={(v) => form.setField("metaDescription", v)}
         fallbackTitle={values.title}
         fallbackDescription={values.excerpt || form.autoExcerpt}
-        path={`/blog/${values.slug || "yazi-adresi"}`}
+        path={`${SITE_SECTIONS.blog}${values.slug || "yazi-adresi"}`}
         disabled={busy}
       />
     </div>

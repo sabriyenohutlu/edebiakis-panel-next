@@ -11,7 +11,7 @@ import type { Category } from "@/types/category";
 import type { DefinitionDoc } from "@/services/definitions.service";
 import AuthorSummary from "./AuthorSummary";
 import { BIOGRAPHY_ROUTES } from "./useBiographyForm";
-
+import { SITE_SECTIONS } from "@/config/site-routes";
 const nameMap = (docs: DefinitionDoc[], field: string) => new Map(docs.map((d) => [d.id, String(d[field] ?? "")]));
 const names = (map: Map<string, string>, ids?: string[] | null) =>
   (ids ?? []).map((id) => map.get(id)).filter(Boolean) as string[];
@@ -45,7 +45,7 @@ export default function BiographyDetailComponents() {
       plural="Biyografiler"
       singular="Biyografi"
       accusative="Biyografiyi"
-      slugPrefix="/biyografi/"
+       slugPrefix={SITE_SECTIONS.biography}
       renderMain={(post) => (
         <Card className="overflow-hidden">
           {post.coverURL && (

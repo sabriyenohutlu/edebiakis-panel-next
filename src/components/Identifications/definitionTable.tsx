@@ -21,6 +21,7 @@ import {
 } from "@/config/definitions.config";
 import {
   deleteDefinition,
+  linkNationalityCountries,
   subscribeDefinitions,
   type DefinitionDoc,
 } from "../../services/definitions.service";
@@ -296,7 +297,27 @@ const handleDelete = async (row: DefinitionDoc) => {
     setError(err instanceof Error ? err.message : "Silme işlemi başarısız");
   }
 };
-
+  // GEÇİCİ: eski milliyet kayıtlarını Coğrafya'ya bağlar. İş bitince bu fonksiyonu ve butonu silin.
+  const handleLinkCountries = async () => {
+    try {
+      const preview = await linkNationalityCountries(true);
+      const lines = [
+        `Bağlanacak: ${preview.linked.length}`,
+        ...preview.linked.map((l) => `  • ${l}`),
+        `Temizlenecek ülke kodu: ${preview.cleaned}`,
+        `Eşleşmeyen (elle seçilecek): ${preview.unmatched.length}`,
+        ...preview.unmatched.map((u) => `  • ${u}`),
+      ];
+      if (preview.linked.length === 0 && preview.cleaned === 0) {
+        window.alert(lines.join("\n"));
+        return;
+      }
+      if (!window.confirm(`${lines.join("\n")}\n\nUygulansın mı?`)) return;
+      await linkNationalityCountries(false);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Eşleştirme başarısız");
+    }
+  };
   const columns = useMemo<MRT_ColumnDef<DefinitionDoc>[]>(
     () =>
       config.columns.map((col) => ({
@@ -349,12 +370,19 @@ const handleDelete = async (row: DefinitionDoc) => {
       style: { width: "240px" },
     },
     renderTopToolbarCustomActions: () => (
-      <Button size="sm" className="h-8 text-xs gap-1.5" asChild>
-        <Link href={`${BASE_URL}/${config.key}/ekle`}>
-          <IconPlus size={14} />
-          {config.label} Ekle
-        </Link>
-      </Button>
+      <div className="flex items-center gap-2">
+        <Button size="sm" className="h-8 text-xs gap-1.5" asChild>
+          <Link href={`${BASE_URL}/${config.key}/ekle`}>
+            <IconPlus size={14} />
+            {config.label} Ekle
+          </Link>
+        </Button>
+        {config.key === "milliyet" && process.env.NODE_ENV === "development" && (
+          <Button size="sm" variant="outline" className="h-8 text-xs" onClick={handleLinkCountries}>
+            Ülkeleri bağla
+          </Button>
+        )}
+      </div>
     ),
     enableRowActions: true,
     positionActionsColumn: "last",

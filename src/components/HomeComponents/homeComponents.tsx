@@ -40,7 +40,7 @@ const activities = [
 ];
 
 const quickLinks = [
-  { label: "Blog Ekle", sub: "Yeni yazı", href: "/icerik-yonetimi/edebiyat-yazilari/tum-yazilar/yazi-ekle", icon: FileText, iconBg: "bg-violet-50", iconColor: "text-violet-600" },
+  { label: "Yazı Ekle", sub: "Yeni yazı", href: "/icerik-yonetimi/edebiyat-yazilari/tum-yazilar/yazi-ekle", icon: FileText, iconBg: "bg-violet-50", iconColor: "text-violet-600" },
   { label: "Şiir Ekle", sub: "Yeni şiir", href: "/icerik-yonetimi/siirler/siir-ekle", icon: Feather, iconBg: "bg-emerald-50", iconColor: "text-emerald-600" },
   { label: "İnceleme Ekle", sub: "Roman inceleme", href: "/icerik-yonetimi/roman/inceleme/inceleme-ekle", icon: BookOpen, iconBg: "bg-orange-50", iconColor: "text-orange-600" },
   { label: "Mesajlar", sub: "5 okunmamış", href: "/icerik-yonetimi/mesajlar", icon: MessageSquare, iconBg: "bg-amber-50", iconColor: "text-amber-600" },

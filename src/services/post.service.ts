@@ -44,9 +44,20 @@ export function subscribePosts(
 
 export const newPostId = () => doc(postsCol).id;
 
-export async function isPostSlugTaken(slug: string, excludeId?: string) {
-  const snap = await getDocs(query(postsCol, where("slug", "==", slug), limit(2)));
-  return snap.docs.some((d) => d.id !== excludeId);
+export async function isPostSlugTaken(
+  slug: string,
+  excludeId?: string,
+  postType?: PostType,
+  bookKind?: "review" | "recommendation",
+) {
+  const filters = [where("slug", "==", slug)];
+  if (postType) filters.push(where("post_type", "==", postType));
+  const snap = await getDocs(query(postsCol, ...filters));
+  return snap.docs.some((d) => {
+    if (d.id === excludeId) return false;
+    if (postType === "book" && bookKind) return (d.data().book_kind ?? "review") === bookKind;
+    return true;
+  });
 }
 
 export type PostInput = Omit<
@@ -137,7 +148,7 @@ export function subscribePost(
 }
 export async function isDisplayDateTaken(date: string, excludeId?: string) {
   const snap = await getDocs(
-    query(postsCol, where("post_type", "==", "dailyword"), where("displayDate", "==", date), limit(2)),
+    query(postsCol, where("post_type", "==", "quote"), where("displayDate", "==", date), limit(2)),
   );
   return snap.docs.some((d) => d.id !== excludeId);
 }

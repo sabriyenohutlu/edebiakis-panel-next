@@ -4,7 +4,17 @@ import { subscribeDefinitions, type DefinitionDoc } from "@/services/definitions
 import type { ComboboxOption } from "@/components/ui/combobox";
 
 export const EXCERPT_LIMIT = 300;
-
+export function resolveTraditionIds(work: DefinitionDoc | null | undefined, authors: DefinitionDoc[]): string[] {
+  if (!work) return [];
+  const own: string[] = work.literaryTraditionIds ?? [];
+  if (own.length > 0) return own;
+  const authorIds: string[] = work.authorIds ?? [];
+  return [...new Set(
+    authors
+      .filter((a) => authorIds.includes(a.id))
+      .flatMap((a) => (a.literaryTraditionIds ?? []) as string[]),
+  )];
+}
 export function slugify(text: string) {
   return text
     .toLowerCase()
@@ -15,7 +25,13 @@ export function slugify(text: string) {
     .trim()
     .replace(/\s+/g, "-");
 }
-
+export function resolveRelatedThemeIds(themeId: string, themes: DefinitionDoc[]): string[] {
+  const own: string[] = themes.find((t) => t.id === themeId)?.relatedThemeIds ?? [];
+  const reverse = themes
+    .filter((t) => t.id !== themeId && (t.relatedThemeIds ?? []).includes(themeId))
+    .map((t) => t.id);
+  return [...new Set([...own, ...reverse])];
+}
 export const countWords = (text: string) => (text.trim() ? text.trim().split(/\s+/).length : 0);
 export const fileExt = (file: File) => file.name.split(".").pop()?.toLowerCase() || "jpg";
 

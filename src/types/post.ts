@@ -3,7 +3,12 @@ import type { Timestamp } from "firebase/firestore";
 import type { PostType } from "@/types/category";
 
 export type PostStatus = "draft" | "pending" | "published";
-
+export type RecommendationListFormat = "ranked" | "reading_order" | "starter_guide" | "thematic";
+export interface RecommendationItem {
+  type: "work" | "poem";  // Eser ya da şiir (Şiir Önerileri)
+  id: string;             // works/{id} veya poems/{id}
+  note: string;           // "Neden bu kitap?"
+}
 export interface Post {
   id: string;
   post_type: PostType;
@@ -12,7 +17,11 @@ export interface Post {
   excerpt: string; // Liste ve kartlarda görünen kısa özet
   content: string; // Yazının gövdesi
   coverURL: string | null;
-
+items?: RecommendationItem[];               // Sıralı liste
+  workIds?: string[];                         // Sorgu için: bu eserin geçtiği listeler
+  poemIds?: string[];                         // Sorgu için: bu şiirin geçtiği listeler
+  listFormat?: RecommendationListFormat | null;
+  literaryTraditionIds?: string[];  
   categoryId: string | null; // categories/{id}
   authorId: string | null; // authors/{id} — yazının ilgili olduğu yazar (opsiyonel)
   tagIds: string[]; // tags/{id}
@@ -33,7 +42,6 @@ meter?: string | null;
   coverPath: string | null;
   workId?: string | null; // works/{id} — incelenen kitap
   periodIds?: string[]; // periods/{id}
-  rating?: number | null; // 1–5 editör puanı
   // users/{uid} — yazıyı panelde ekleyen kişi
   coverAlt: string | null;
   seo: {
@@ -41,6 +49,8 @@ meter?: string | null;
     description: string; // <meta name="description">
   };
   socialPostIds: string[];
+  authorIds?: string[];     // İncelemede eserin tüm yazarları (eserden gelir)
+  rating?: number | null;   // 1–10 editör puanı
 }
 
 export const postStatusConfig: Record<

@@ -76,12 +76,9 @@ export default function ReviewsTable({ posts, loading, error, config }: Props) {
         header: "Puan",
         size: 80,
         accessorFn: (row) => row.rating ?? 0,
-        Cell: ({ row }) =>
+          Cell: ({ row }) =>
           row.original.rating ? (
-            <Group spacing={4} noWrap>
-              <IconStarFilled size={13} style={{ color: "#f59e0b" }} />
-              <Text size="sm">{row.original.rating}</Text>
-            </Group>
+            <Text size="sm" fw={500} className="tabular-nums">{row.original.rating}/10</Text>
           ) : (
             <Text size="xs" c="dimmed">—</Text>
           ),

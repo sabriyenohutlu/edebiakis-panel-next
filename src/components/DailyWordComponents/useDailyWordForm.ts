@@ -89,7 +89,7 @@ export function useDailyWordForm({ post }: { post?: Post } = {}) {
   const categoryOptions = useMemo<ComboboxOption[]>(
     () =>
       categories
-        .filter((c) => c.post_type === "dailyword")
+        .filter((c) => c.post_type === "quote")
         .map((c) => {
           const parent = c.parent_id ? categories.find((p) => p.id === c.parent_id) : null;
           return { value: c.id, label: parent ? `${parent.title} › ${c.title}` : c.title };
@@ -146,7 +146,7 @@ export function useDailyWordForm({ post }: { post?: Post } = {}) {
       const short = makeExcerpt(text, 80);
 
       const data: PostInput = {
-        post_type: "dailyword",
+        post_type: "quote",
         title: short,
         slug: post?.slug ?? `soz-${postId.toLowerCase()}`,
         excerpt: text,

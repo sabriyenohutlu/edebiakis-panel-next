@@ -1,6 +1,6 @@
 // src/components/BiographyComponents/BiographyForm.tsx
 "use client";
-
+import { SITE_SECTIONS } from "@/config/site-routes";
 import Link from "next/link";
 import { AlertTriangle, Eye, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -89,16 +89,17 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
             {form.otherBiographies.length > 0 && (
               <div className="flex gap-2 rounded-md border border-amber-300/60 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                <p>
-                  Bu kişi için zaten biyografi var:{" "}
+                               <p>
+                  Bu kişinin biyografisi zaten var:{" "}
                   {form.otherBiographies.map((p, i) => (
                     <span key={p.id}>
                       {i > 0 && ", "}
-                      <Link href={BIOGRAPHY_ROUTES.detail(p.id)} className="underline font-medium">
+                      <Link href={BIOGRAPHY_ROUTES.edit(p.id)} className="underline font-medium">
                         {p.title}
                       </Link>
                     </span>
                   ))}
+                  . Yenisi eklenemez; mevcut biyografiyi düzenleyin. Farklı bir bakış açısı Edebiyat Yazısı olarak girilir.
                 </p>
               </div>
             )}
@@ -117,21 +118,15 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
               />
             </FormField>
 
-            <FormField label="Slug" required error={errors.slug}>
-              <div
-                className={cn(
-                  "flex items-center h-8 rounded-md border border-input overflow-hidden focus-within:ring-1 focus-within:ring-ring",
-                  errors.slug && "border-destructive",
-                )}
-              >
+                        <FormField label="Slug" required error={errors.slug} description="Yazar tanımından gelir; değiştirilemez">
+              <div className="flex items-center h-8 rounded-md border border-input overflow-hidden bg-muted/40">
                 <span className="px-2.5 text-xs text-muted-foreground bg-muted border-r border-input h-full flex items-center shrink-0">
-                  /biyografi/
+                  {SITE_SECTIONS.biography}
                 </span>
                 <input
-                  value={values.slug}
-                  onChange={(e) => form.setSlug(e.target.value)}
-                  disabled={busy}
-                  placeholder="yazar-adi-kimdir"
+                  value={String(selectedAuthor?.slug ?? values.slug ?? "")}
+                  readOnly
+                  placeholder="Önce kişiyi seçin"
                   className="flex-1 h-full px-2.5 text-sm bg-transparent outline-none font-mono"
                 />
               </div>
@@ -176,7 +171,7 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
             onDescriptionChange={(v) => form.setField("metaDescription", v)}
             fallbackTitle={values.title}
             fallbackDescription={values.excerpt || form.autoExcerpt}
-            path={`/biyografi/${values.slug || "biyografi-adresi"}`}
+             path={`${SITE_SECTIONS.biography}${values.slug || "yazar-adi"}`}
             disabled={busy}
           />
         </div>
@@ -215,28 +210,6 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
                 placeholder="Kategori seçin"
                 emptyText="Biyografi kategorisi bulunamadı"
                 error={!!errors.categoryId}
-                disabled={busy}
-              />
-            </FormField>
-            <FormField label="Dönem / Akım" description="Kişi seçilince otomatik dolar">
-              <Combobox
-                multiple
-                options={options.periods}
-                value={values.periodIds}
-                onChange={(v) => form.setField("periodIds", v)}
-                placeholder="Dönem seçin"
-                emptyText="Dönem bulunamadı"
-                disabled={busy}
-              />
-            </FormField>
-            <FormField label="Temalar">
-              <Combobox
-                multiple
-                options={options.themes}
-                value={values.themeIds}
-                onChange={(v) => form.setField("themeIds", v)}
-                placeholder="Tema seçin"
-                emptyText="Tema bulunamadı"
                 disabled={busy}
               />
             </FormField>

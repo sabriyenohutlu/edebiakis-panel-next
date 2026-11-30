@@ -1,13 +1,25 @@
 // src/components/ReviewComponents/ReviewForm/ReviewBookCard.tsx
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { BookOpen, Star } from "lucide-react";
+import { AlertTriangle, BookOpen } from "lucide-react";
 import { Combobox } from "@/components/ui/combobox";
 import { FormField, SectionCard } from "@/components/content/form-parts";
 import { cn } from "@/apilib/utils";
-import type { ReviewForm } from "./useReviewForm";
+import { RATING_MAX, type ReviewForm } from "./useReviewForm";
+
+// Eserden gelen, salt okunur liste
+function InheritedChips({ ids, names }: { ids: string[]; names: Map<string, string> }) {
+  const items = ids.map((id) => names.get(id)).filter(Boolean) as string[];
+  if (items.length === 0) return <p className="text-xs text-muted-foreground">—</p>;
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {items.map((n) => (
+        <span key={n} className="text-[11px] rounded-full bg-muted px-2 py-0.5">{n}</span>
+      ))}
+    </div>
+  );
+}
 
 function RatingInput({
   value,
@@ -18,52 +30,55 @@ function RatingInput({
   onChange: (v: number | null) => void;
   disabled?: boolean;
 }) {
-  const [hover, setHover] = useState<number | null>(null);
-  const shown = hover ?? value ?? 0;
-
   return (
-    <div className="flex items-center gap-0.5" onMouseLeave={() => setHover(null)}>
-      {[1, 2, 3, 4, 5].map((n) => (
+    <div className="flex flex-wrap items-center gap-1">
+      {Array.from({ length: RATING_MAX }, (_, i) => i + 1).map((n) => (
         <button
           key={n}
           type="button"
           disabled={disabled}
-          aria-label={`${n} puan`}
-          onMouseEnter={() => setHover(n)}
-          onClick={() => onChange(value === n ? null : n)} // Aynı yıldıza tekrar tıklamak puanı kaldırır
-          className="p-0.5 disabled:opacity-50"
+          onClick={() => onChange(value === n ? null : n)} // Aynı puana tekrar tıklamak kaldırır
+          className={cn(
+            "h-7 w-7 rounded-md border text-xs font-medium tabular-nums transition-colors disabled:opacity-50",
+            value !== null && n <= value
+              ? "bg-foreground text-background border-foreground"
+              : "border-input text-muted-foreground hover:bg-muted",
+          )}
         >
-          <Star
-            className={cn(
-              "w-5 h-5 transition-colors",
-              n <= shown ? "fill-amber-400 text-amber-400" : "text-muted-foreground/40",
-            )}
-          />
+          {n}
         </button>
       ))}
-      <span className="ml-2 text-xs text-muted-foreground tabular-nums">{value ? `${value}/5` : "Puan verilmedi"}</span>
+      <span className="ml-2 text-xs text-muted-foreground tabular-nums">
+        {value ? `${value}/${RATING_MAX}` : "Puan verilmedi"}
+      </span>
     </div>
   );
 }
 
+const WORKS_URL = "/icerik-yonetimi/tanimlamalar?tip=eser";
+
 export default function ReviewBookCard({ form }: { form: ReviewForm }) {
-  const { values, errors, options, busy, selectedWork } = form;
+  const { values, errors, options, busy, selectedWork, isReview, inherited, names, config } = form;
   const year = selectedWork?.firstPublished?.year;
 
   return (
-    <SectionCard title="İncelenen Kitap">
+    <SectionCard title={config.workLabel}>
       <FormField
         label="Kitap"
         required
         error={errors.workId}
         description={
-          <>
-            Listede yoksa{" "}
-            <Link href="/icerik-yonetimi/tanimlamalar?tip=eser" className="underline hover:text-foreground">
-              Tanımlamalar › Eserler
-            </Link>{" "}
-            bölümünden ekleyin.
-          </>
+          form.workLocked ? (
+            "Yayındaki incelemenin eseri değiştirilemez (adresi değişirdi)."
+          ) : (
+            <>
+              Listede yoksa{" "}
+              <Link href={WORKS_URL} target="_blank" className="underline hover:text-foreground">
+                Tanımlamalar › Eserler
+              </Link>{" "}
+              bölümünden ekleyin (yeni sekmede açılır; liste kendiliğinden yenilenir).
+            </>
+          )
         }
       >
         <Combobox
@@ -71,15 +86,27 @@ export default function ReviewBookCard({ form }: { form: ReviewForm }) {
           options={options.works}
           value={values.workId}
           onChange={form.setWork}
-          placeholder="İncelenen kitabı seçin"
+          placeholder="Kitap seçin"
           searchPlaceholder="Kitap ara..."
           emptyText="Kitap bulunamadı"
           error={!!errors.workId}
-          disabled={busy}
+          disabled={busy || form.workLocked}
         />
       </FormField>
 
-      {/* Seçilen kitabın özeti */}
+      {form.existingReview && (
+        <div className="flex gap-2 rounded-md border border-amber-300/60 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+          <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+          <p>
+            Bu esere ait bir inceleme var:{" "}
+            <Link href={config.routes.edit(form.existingReview.id)} className="underline font-medium">
+              {form.existingReview.title}
+            </Link>
+            . İkinci bir bakış açısı Edebiyat Yazısı olarak girilir.
+          </p>
+        </div>
+      )}
+
       {selectedWork && (
         <div className="flex items-center gap-3 rounded-md border bg-muted/30 p-2.5">
           {selectedWork.coverURL ? (
@@ -93,41 +120,108 @@ export default function ReviewBookCard({ form }: { form: ReviewForm }) {
           <div className="min-w-0">
             <p className="text-sm font-medium truncate">{selectedWork.title}</p>
             <p className="text-xs text-muted-foreground">
-              {[selectedWork.originalTitle, year].filter(Boolean).join(" · ") || "Kitap tanımı"}
+              {[selectedWork.originalTitle, year && (year < 0 ? `MÖ ${Math.abs(year)}` : year)]
+                .filter(Boolean)
+                .join(" · ") || "Eser tanımı"}
             </p>
           </div>
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <FormField label="Kitabın Yazarı" description="Kitap seçilince otomatik dolar">
-          <Combobox
-            clearable
-            options={options.authors}
-            value={values.authorId}
-            onChange={(v) => form.setField("authorId", v)}
-            placeholder="Yazar seçin"
-            emptyText="Yazar bulunamadı"
-            disabled={busy}
-          />
-        </FormField>
+      {isReview ? (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField label="Yazar" description="Eserden gelir">
+              <InheritedChips ids={inherited.authorIds} names={names.authors} />
+            </FormField>
+            <FormField label="Tür" description="Eserden gelir">
+              <InheritedChips ids={inherited.genreIds} names={names.genres} />
+            </FormField>
+          </div>
 
-        <FormField label="Dönem / Akım" description="Opsiyonel">
-          <Combobox
-            multiple
-            options={options.periods}
-            value={values.periodIds}
-            onChange={(v) => form.setField("periodIds", v)}
-            placeholder="Dönem seçin"
-            emptyText="Dönem bulunamadı"
-            disabled={busy}
-          />
-        </FormField>
-      </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <FormField
+              label="Dönem / Akım"
+              description={
+                inherited.periodIds.length
+                  ? "Eserden gelir"
+                  : selectedWork
+                    ? "Eserde dönem yok. Seçtiğiniz dönem eser kaydına yazılır"
+                    : undefined
+              }
+            >
+              {inherited.periodIds.length || !selectedWork ? (
+                <InheritedChips ids={inherited.periodIds} names={names.periods} />
+              ) : (
+                <Combobox
+                  multiple
+                  options={options.periods}
+                  value={values.periodIds}
+                  onChange={(v) => form.setField("periodIds", v)}
+                  placeholder="Dönem seçin"
+                  emptyText="Dönem bulunamadı"
+                  disabled={busy}
+                />
+              )}
+            </FormField>
 
-      <FormField label="Editör Puanı" description="Opsiyonel">
-        <RatingInput value={values.rating} onChange={(v) => form.setField("rating", v)} disabled={busy} />
-      </FormField>
+            <FormField
+              label="Edebiyat Geleneği"
+              description={
+                inherited.traditionIds.length
+                  ? selectedWork?.literaryTraditionIds?.length ? "Eserden gelir" : "Yazardan gelir"
+                  : selectedWork
+                    ? "Eserde ve yazarda yok. Seçtiğiniz gelenek eser kaydına yazılır"
+                    : undefined
+              }
+            >
+              {inherited.traditionIds.length || !selectedWork ? (
+                <InheritedChips ids={inherited.traditionIds} names={names.traditions} />
+              ) : (
+                <Combobox
+                  multiple
+                  options={options.traditions}
+                  value={values.literaryTraditionIds}
+                  onChange={(v) => form.setField("literaryTraditionIds", v)}
+                  placeholder="Gelenek seçin"
+                  emptyText="Gelenek bulunamadı"
+                  disabled={busy}
+                />
+              )}
+            </FormField>
+          </div>
+
+          <FormField label="Editör Puanı" description={`İsteğe bağlı, ${RATING_MAX} üzerinden`}>
+            <RatingInput value={values.rating} onChange={(v) => form.setField("rating", v)} disabled={busy} />
+          </FormField>
+        </>
+      ) : (
+        // Kitap Önerisi: kendi ekranına ayrılana kadar eski alanlar
+        <div className="grid gap-4 sm:grid-cols-2">
+          <FormField label="Kitabın Yazarı" description="Kitap seçilince otomatik dolar">
+            <Combobox
+              clearable
+              options={options.authors}
+              value={values.authorId}
+              onChange={(v) => form.setField("authorId", v)}
+              placeholder="Yazar seçin"
+              emptyText="Yazar bulunamadı"
+              disabled={busy}
+            />
+          </FormField>
+          <FormField label="Dönem / Akım" description="İsteğe bağlı">
+            <Combobox
+              multiple
+              options={options.periods}
+              value={values.periodIds}
+              onChange={(v) => form.setField("periodIds", v)}
+              placeholder="Dönem seçin"
+              emptyText="Dönem bulunamadı"
+              disabled={busy}
+            />
+          </FormField>
+        </div>
+      )}
     </SectionCard>
   );
 }

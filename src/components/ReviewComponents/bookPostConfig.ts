@@ -1,6 +1,6 @@
 // src/components/ReviewComponents/bookPostConfig.ts
 export type BookKind = "review" | "recommendation";
-
+import { SITE_SECTIONS } from "@/config/site-routes";
 export type BookPostConfig = {
   kind: BookKind;
   singular: string;         // "İnceleme"
@@ -22,7 +22,7 @@ export const BOOK_CONFIGS: Record<BookKind, BookPostConfig> = {
     accusative: "İncelemeyi",
     workLabel: "İncelenen Kitap",
     titleSuffix: "üzerine bir inceleme",
-    slugPrefix: "/inceleme/",
+     slugPrefix: SITE_SECTIONS.bookReview,
     routes: {
       list: "/icerik-yonetimi/kitap/inceleme/tum-incelemeler",
       create: "/icerik-yonetimi/kitap/inceleme/inceleme-ekle",
@@ -35,9 +35,10 @@ export const BOOK_CONFIGS: Record<BookKind, BookPostConfig> = {
     plural: "Kitap Önerileri",
     newTitle: "Yeni Kitap Önerisi",
     accusative: "Öneriyi",
-    workLabel: "Önerilen Kitap",
-    titleSuffix: "neden okunmalı?",
-    slugPrefix: "/oneri/",
+        workLabel: "Önerilen Kitaplar",
+    titleSuffix: "",
+
+       slugPrefix: SITE_SECTIONS.bookRecommendation,
     routes: {
       list: "/icerik-yonetimi/kitap/oneri/tum-oneriler",
       create: "/icerik-yonetimi/kitap/oneriler/oneri-ekle",

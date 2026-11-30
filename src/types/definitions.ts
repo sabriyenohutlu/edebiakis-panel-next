@@ -30,7 +30,7 @@ export interface Author extends BaseDefinition {
   shortBio: string;              // Liste ve kartlarda görünen 1-2 cümle
   biography: string;             // Uzun biyografi (zengin metin)
   photoURL: string | null;
-
+  literaryTraditionIds: string[];
   birthDate: LiteraryDate | null;
   deathDate: LiteraryDate | null;
   birthPlaceId: string | null;   // geographies/{id}
@@ -45,6 +45,7 @@ export interface Author extends BaseDefinition {
   occupations: string[];         // "şair", "romancı", "gazeteci"
   externalLinks: { label: string; url: string }[]; // Vikipedi vb.
   isFeatured: boolean;
+   awards?: AwardEntry[];
 }
 
 // ——— 2. Eser / Kitap ———
@@ -54,7 +55,7 @@ export interface Work extends BaseDefinition {
   originalTitle: string | null;  // Çeviri eserlerde özgün adı
   authorIds: string[];           // Ortak yazarlı eserler için dizi
   translators: string[];
-
+  literaryTraditionIds: string[];
   genreIds: string[];            // roman, hikâye kitabı, deneme, tiyatro…
   periodIds: string[];
   themeIds: string[];
@@ -67,7 +68,7 @@ export interface Work extends BaseDefinition {
   publisher: string | null;
   pageCount: number | null;
   isbn: string | null;
-
+   awards?: AwardEntry[];
   summary: string;
   coverURL: string | null;
   isFeatured: boolean;
@@ -127,11 +128,20 @@ export interface Period extends BaseDefinition {
   parentId: string | null;       // "Tanzimat 1. Dönem" → "Tanzimat"
   startYear: number | null;
   endYear: number | null;
-  geographyIds: string[];        // Hangi edebiyatlara ait
+  literaryTraditionIds: string[];  
   description: string;
   characteristics: string[];     // Dönemin/akımın temel özellikleri
-}
 
+}
+// ——— Edebiyat Geleneği ———
+
+export type TraditionScope = "country" | "region";
+
+export interface LiteraryTradition extends BaseDefinition {
+  name: string;                 // "Rus Edebiyatı"
+  scope: TraditionScope | null; // Ülke / Bölge
+  description: string | null;
+}
 // ——— 7. Edebiyat Coğrafyası ———
 
 export type GeographyKind = "continent" | "country" | "region" | "city";
@@ -147,16 +157,17 @@ export interface Geography extends BaseDefinition {
 // ——— 8. Milliyet ———
 
 export interface Nationality extends BaseDefinition {
-  name: string;                  // "Türk", "Rus", "Fransız"
-  countryName: string;           // "Türkiye"
-  countryCode: string;           // ISO-3166 alpha-2: "TR"
+  name: string;                // "Türk", "Rus", "Fransız"
+  countryId: string;           // geographies/{id} — Ülke tipi
+  countryCode: string | null;  // ISO 3166-1 alpha-2: "TR"; halklarda boş
 }
-
 // ——— 9. Etiket ———
 
 export interface Tag extends BaseDefinition {
   name: string;
-  color: string | null;
+  group: "okuma-rehberi" | "uyarlama" | "eserin-oykusu" | "seri" | "site-dizisi" | "okur-ilgisi";
+  color: string;          // Gruptan türetilir (hex)
+  usage: string | null;   // "Ne zaman kullanılır" notu
 }
 
 // ——— 10. Sosyal Medya İçeriği ———
@@ -189,4 +200,24 @@ export interface SocialPost extends Omit<BaseDefinition, "status"> {
   scheduledAt: Timestamp | null;
   publishedAt: Timestamp | null;
   postURLs: Partial<Record<SocialPlatform, string>>; // Yayından sonra linkler
+}
+// ——— Ödül ———
+
+export type AwardTarget = "work" | "author" | "both";
+
+export interface Award extends BaseDefinition {
+  name: string;
+  originalName: string | null;
+  givenTo: AwardTarget;
+  categories: string[];        // Dallar
+  placeId: string | null;      // geographies/{id}
+  description: string | null;
+  externalLinks: { label: string; url: string }[];
+}
+
+// Yazar ve Eser kayıtlarındaki ödül satırı
+export interface AwardEntry {
+  awardId: string;             // awards/{id}
+  year?: number;
+  category?: string;
 }

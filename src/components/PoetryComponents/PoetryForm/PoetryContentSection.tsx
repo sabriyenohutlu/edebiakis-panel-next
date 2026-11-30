@@ -11,7 +11,7 @@ import { CharCount, FormField, SectionCard } from "@/components/content/form-par
 import { EXCERPT_LIMIT } from "@/lib/content-utils";
 import { cn } from "@/apilib/utils";
 import type { PoetryForm } from "./usePoetryForm";
-
+import { SITE_SECTIONS } from "@/config/site-routes";
 export default function PoetryContentSection({ form }: { form: PoetryForm }) {
   const { values, errors, busy, options } = form;
 
@@ -100,7 +100,7 @@ export default function PoetryContentSection({ form }: { form: PoetryForm }) {
             )}
           >
             <span className="px-2.5 text-xs text-muted-foreground bg-muted border-r border-input h-full flex items-center shrink-0">
-              /siir/
+                   {SITE_SECTIONS.poetry}
             </span>
             <input
               value={values.slug}
@@ -152,7 +152,7 @@ export default function PoetryContentSection({ form }: { form: PoetryForm }) {
         onDescriptionChange={(v) => form.setField("metaDescription", v)}
         fallbackTitle={values.title}
         fallbackDescription={values.excerpt || form.autoExcerpt}
-        path={`/siir/${values.slug || "siir-adresi"}`}
+         path={`${SITE_SECTIONS.poetry}${values.slug || "siir-adresi"}`}
         disabled={busy}
       />
     </div>

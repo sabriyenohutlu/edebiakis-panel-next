@@ -15,7 +15,7 @@ import type { PostRoutes } from "@/components/content/PostsTable";
 import type { ComboboxOption } from "@/components/ui/combobox";
 import {
   EXCERPT_LIMIT, countImagesWithoutAlt, countWords, fileExt, htmlToText, makeExcerpt,
-  slugify, toOptions, useDefinitionDocs, useDefinitionOptions,
+  toOptions, useDefinitionDocs, useDefinitionOptions,
 } from "@/lib/content-utils";
 import type { Category } from "@/types/category";
 import type { Post, PostStatus } from "@/types/post";
@@ -28,6 +28,7 @@ export const BIOGRAPHY_ROUTES: PostRoutes = {
   edit: (id) => `/icerik-yonetimi/biyografi/${id}/duzenle`,
 };
 
+// Dönem ve temalar yazının değil yazar tanımının bilgisi; sayfa onları tanımdan okur
 export type BiographyValues = {
   title: string;
   slug: string;
@@ -36,10 +37,8 @@ export type BiographyValues = {
   seoTitle: string;
   metaDescription: string;
   authorId: string | null; // Biyografisi yazılan kişi
-  periodIds: string[];
   categoryId: string | null;
   tagIds: string[];
-  themeIds: string[];
   socialPostIds: string[];
   isFeatured: boolean;
 };
@@ -48,7 +47,7 @@ type Errors = Partial<Record<keyof BiographyValues | "coverAlt", string>>;
 
 const emptyValues: BiographyValues = {
   title: "", slug: "", excerpt: "", content: "", seoTitle: "", metaDescription: "",
-  authorId: null, periodIds: [], categoryId: null, tagIds: [], themeIds: [], socialPostIds: [], isFeatured: false,
+  authorId: null, categoryId: null, tagIds: [], socialPostIds: [], isFeatured: false,
 };
 
 function valuesFromPost(post: Post): BiographyValues {
@@ -61,10 +60,8 @@ function valuesFromPost(post: Post): BiographyValues {
     seoTitle: post.seo?.title && post.seo.title !== post.title ? post.seo.title : "",
     metaDescription: post.seo?.description && post.seo.description !== autoMeta ? post.seo.description : "",
     authorId: post.authorId ?? null,
-    periodIds: post.periodIds ?? [],
     categoryId: post.categoryId ?? null,
     tagIds: post.tagIds ?? [],
-    themeIds: post.themeIds ?? [],
     socialPostIds: post.socialPostIds ?? [],
     isFeatured: post.isFeatured ?? false,
   };
@@ -82,7 +79,6 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
       ? { file: null, url: post.coverURL, path: post.coverPath ?? null, alt: post.coverAlt ?? "" }
       : emptyImage,
   );
-  const [slugManual, setSlugManual] = useState(mode === "edit");
   const [errors, setErrors] = useState<Errors>({});
   const [saving, setSaving] = useState<PostStatus | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -95,9 +91,7 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
 
   const authorDocs = useDefinitionDocs("authors");
   const authorOptions = useMemo(() => toOptions(authorDocs, "fullName"), [authorDocs]);
-  const periodOptions = useDefinitionOptions("periods", "name");
   const tagOptions = useDefinitionOptions("tags", "name");
-  const themeOptions = useDefinitionOptions("themes", "name");
   const socialOptions = useDefinitionOptions("socialPosts", "title");
 
   const categoryOptions = useMemo<ComboboxOption[]>(
@@ -113,7 +107,7 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
 
   const selectedAuthor = authorDocs.find((a) => a.id === values.authorId) ?? null;
 
-  // Aynı yazar için yazılmış diğer biyografiler (uyarı için)
+  // Bir yazara tek biyografi
   const { posts: allBiographies } = usePostsList("biography");
   const otherBiographies = useMemo(
     () => (values.authorId ? allBiographies.filter((p) => p.authorId === values.authorId && p.id !== postId) : []),
@@ -134,25 +128,20 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
   };
 
   const setTitle = (title: string) => {
-    setValues((prev) => ({ ...prev, title, slug: slugManual ? prev.slug : slugify(title) }));
+    setValues((prev) => ({ ...prev, title }));
     clearError("title");
-    clearError("slug");
   };
 
-  const setSlug = (slug: string) => {
-    setSlugManual(true);
-    setField("slug", slugify(slug));
-  };
+  // Slug elle değiştirilmez; formdaki kutu salt okunur
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const setSlug = (_slug: string) => {};
 
-  // Kişi seçilince boş olan dönem alanı yazarın tanımından dolar
+  // Kişi seçilince slug yazar tanımından gelir
   const setSubject = (authorId: string | null) => {
     const author = authorDocs.find((a) => a.id === authorId);
-    setValues((prev) => ({
-      ...prev,
-      authorId,
-      periodIds: prev.periodIds.length ? prev.periodIds : (author?.periodIds ?? []),
-    }));
+    setValues((prev) => ({ ...prev, authorId, slug: (author?.slug as string) ?? "" }));
     clearError("authorId");
+    clearError("slug");
   };
 
   const setContent = (html: string, text: string) => {
@@ -168,7 +157,12 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
 
   const applyAuthorPhoto = () => {
     if (!selectedAuthor?.photoURL) return;
-    updateCover({ file: null, url: selectedAuthor.photoURL, path: null, alt: `${selectedAuthor.fullName} portresi` });
+    updateCover({
+      file: null,
+      url: selectedAuthor.photoURL as string,
+      path: null,
+      alt: (selectedAuthor.photoAlt as string) || `${selectedAuthor.fullName} portresi`,
+    });
   };
 
   const uploadContentImage = async (file: File) => {
@@ -182,11 +176,14 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
   const validate = (status: PostStatus) => {
     const e: Errors = {};
     if (!values.title.trim()) e.title = "Başlık zorunludur";
-    if (!values.slug.trim()) e.slug = "Slug zorunludur";
     if (values.excerpt.length > EXCERPT_LIMIT) e.excerpt = `Özet en fazla ${EXCERPT_LIMIT} karakter olabilir`;
 
+    // Slug yazardan geldiği için kişi taslakta da zorunlu; bir yazara tek biyografi
+    if (!values.authorId) e.authorId = "Biyografisi yazılan kişiyi seçin; adres yazardan oluşur";
+    else if (selectedAuthor && !selectedAuthor.slug) e.authorId = "Seçilen yazarın slug'ı yok; önce yazar tanımını tamamlayın";
+    else if (otherBiographies.length > 0) e.authorId = "Bu yazarın biyografisi zaten var";
+
     if (status !== "draft") {
-      if (!values.authorId) e.authorId = "Biyografisi yazılan kişiyi seçin";
       if (!values.categoryId) e.categoryId = "Kategori seçin";
       if (!contentText.trim()) {
         e.content = "Biyografi içeriği gerekli";
@@ -209,13 +206,14 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
     }
 
     let uploadedPath: string | null = null;
+    const slug = String(selectedAuthor?.slug ?? values.slug);
 
     try {
       setSaving(status);
       setSubmitError("");
 
-      if (await isPostSlugTaken(values.slug, post?.id)) {
-        setErrors((prev) => ({ ...prev, slug: "Bu slug başka bir yazıda kullanılıyor" }));
+      if (await isPostSlugTaken(slug, post?.id, "biography")) {
+        setErrors((prev) => ({ ...prev, authorId: "Bu yazarın biyografisi zaten var" }));
         setSubmitError("Lütfen işaretli alanları kontrol edin.");
         return;
       }
@@ -236,7 +234,7 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
       const data: PostInput = {
         post_type: "biography",
         title,
-        slug: values.slug,
+        slug,
         excerpt,
         content: values.content,
         coverURL,
@@ -247,10 +245,9 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
           description: values.metaDescription.trim() || makeExcerpt(excerpt, META_DESC.max),
         },
         authorId: values.authorId,
-        periodIds: values.periodIds,
         categoryId: values.categoryId,
         tagIds: values.tagIds,
-        themeIds: values.themeIds,
+        themeIds: [], // Post tipinde zorunlu; temalar yazar tanımından okunur
         socialPostIds: values.socialPostIds,
         status,
         isFeatured: values.isFeatured,
@@ -305,10 +302,8 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
     otherBiographies,
     options: {
       authors: authorOptions,
-      periods: periodOptions,
       categories: categoryOptions,
       tags: tagOptions,
-      themes: themeOptions,
       social: socialOptions,
     },
     setField,

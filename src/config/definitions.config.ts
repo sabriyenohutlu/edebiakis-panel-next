@@ -1,12 +1,12 @@
 // src/config/definitions.config.ts
 import type { LucideIcon } from "lucide-react";
 import {
-  User, BookOpen, Feather, Shapes, Lightbulb, Hourglass, Globe, Flag, Tag, Share2,
+  User, BookOpen, Feather, Shapes, Lightbulb, Hourglass, Globe, Flag, Tag, Share2,Library,Award
 } from "lucide-react";
 
 export type DefinitionKey =
   | "yazar" | "eser" | "siir" | "tur" | "tema"
-  | "donem" | "cografya" | "milliyet" | "etiket" | "sosyal-medya";
+  | "donem" | "cografya" | "milliyet" | "etiket" | "sosyal-medya"|"gelenek"|"odul" ;
 
 export type ColumnKind =
   | "title"      // Ana alan + ikincil alan + (varsa) görsel
@@ -17,7 +17,9 @@ export type ColumnKind =
   | "date"       // LiteraryDate
   | "timestamp"  // Firestore Timestamp
   | "ref"        // Başka koleksiyona tek referans
+    | "day" 
   | "refs";      // Başka koleksiyona çoklu referans
+
 
 type BadgeOptions = Record<string, { label: string; color: string }>;
 
@@ -71,7 +73,24 @@ export const periodKindOptions: BadgeOptions = {
   period:   { label: "Dönem", color: "indigo" },
   movement: { label: "Akım",  color: "orange" },
 };
-
+export const traditionScopeOptions: BadgeOptions = {
+  country: { label: "Ülke",  color: "blue" },
+  region:  { label: "Bölge", color: "teal" },
+};
+export const awardTargetOptions: BadgeOptions = {
+  work:   { label: "Eser",          color: "violet" },
+  author: { label: "Yazar",         color: "grape" },
+  both:   { label: "Eser ve Yazar", color: "gray" },
+};
+export type TagGroup = keyof typeof tagGroups;
+export const tagGroups = {
+  "okuma-rehberi":  { label: "Okuma Rehberi",  hex: "#2563eb", color: "blue" },
+  "uyarlama":       { label: "Uyarlama",       hex: "#db2777", color: "pink" },
+  "eserin-oykusu":  { label: "Eserin Öyküsü",  hex: "#d97706", color: "orange" },
+  "seri":           { label: "Seri",           hex: "#059669", color: "green" },
+  "site-dizisi":    { label: "Site Dizisi",    hex: "#7c3aed", color: "violet" },
+  "okur-ilgisi":    { label: "Okur İlgisi",    hex: "#6b7280", color: "gray" },
+} as const;
 export const geographyKindOptions: BadgeOptions = {
   continent: { label: "Kıta",  color: "grape" },
   country:   { label: "Ülke",  color: "blue" },
@@ -89,18 +108,30 @@ export const platformOptions: BadgeOptions = {
 };
 
 export const socialContentTypeOptions: BadgeOptions = {
-  quote:               { label: "Alıntı",          color: "violet" },
-  poem_excerpt:        { label: "Şiir Kesiti",     color: "teal" },
-  author_anniversary:  { label: "Yıl Dönümü",      color: "yellow" },
-  book_recommendation: { label: "Kitap Önerisi",   color: "blue" },
-  daily_word:          { label: "Günün Sözü",      color: "pink" },
-  other:               { label: "Diğer",           color: "gray" },
+  quote:               { label: "Alıntı",           color: "violet" },
+  poem_excerpt:        { label: "Şiir Kesiti",      color: "teal" },
+  author_anniversary:  { label: "Yıl Dönümü",       color: "yellow" },
+  author_portrait:     { label: "Yazar Portresi",   color: "grape" },
+  book_recommendation: { label: "Kitap Önerisi",    color: "blue" },
+  book_review:         { label: "Kitap İncelemesi", color: "indigo" },
+  daily_quote:         { label: "Günün Alıntısı",   color: "pink" },
+  other:               { label: "Diğer",            color: "gray" },
 };
-
+export const socialFormatOptions: BadgeOptions = {
+  single:   { label: "Tek Gönderi", color: "gray" },
+  carousel: { label: "Carousel",    color: "violet" },
+  reels:    { label: "Reels",       color: "pink" },
+  shorts:   { label: "Shorts",      color: "red" },
+  video:    { label: "Video",       color: "orange" },
+  story:    { label: "Hikâye",      color: "yellow" },
+  x_post:   { label: "X Gönderisi", color: "dark" },
+};
 const statusColumn: DefinitionColumn = { key: "status", header: "Durum", kind: "status", size: 90 };
 
 // ——— Tanımlar ———
-
+export const tagGroupOptions: BadgeOptions = Object.fromEntries(
+  Object.entries(tagGroups).map(([k, g]) => [k, { label: g.label, color: g.color }]),
+);
 export const definitionConfigs: DefinitionConfig[] = [
   {
     key: "yazar",
@@ -119,14 +150,16 @@ export const definitionConfigs: DefinitionConfig[] = [
       { key: "periodIds", header: "Dönem / Akım", kind: "refs", ref: "donem", size: 170 },
       { key: "birthDate", header: "Doğum", kind: "date", size: 110 },
       { key: "deathDate", header: "Ölüm", kind: "date", size: 110 },
+            { key: "literaryTraditionIds", header: "Gelenek", kind: "refs", ref: "gelenek", size: 150 },
       statusColumn,
     ],
   },
   {
     key: "eser",
-    label: "Eser",
+    label: "Eserler",
     pluralLabel: "Eserler / Kitaplar",
-    description: "Kitaplar ve eserler; yazar, tür, dönem ve yayın bilgileriyle.",
+      description: "Romanlar, öykü ve şiir kitapları, oyunlar; yazar, tür, dönem ve baskı bilgileriyle.",
+
     icon: BookOpen,
     collection: "works",
     group: "Temel",
@@ -208,14 +241,32 @@ export const definitionConfigs: DefinitionConfig[] = [
       { key: "parentId", header: "Üst Dönem", kind: "ref", ref: "donem", size: 150 },
       { key: "startYear", header: "Başlangıç", kind: "number", size: 90 },
       { key: "endYear", header: "Bitiş", kind: "number", size: 90 },
+            { key: "literaryTraditionIds", header: "Gelenek", kind: "refs", ref: "gelenek", size: 170 },
+      statusColumn,
+    ],
+  },
+    {
+    key: "gelenek",
+    label: "Edebiyat Geleneği",
+    pluralLabel: "Edebiyat Gelenekleri",
+    description: "Yazarın ve eserin ait olduğu edebiyat geleneği (Rus Edebiyatı, Latin Amerika Edebiyatı). Yazar ve eser sınıflandırması için kullanılır.",
+    icon: Library,
+    collection: "literaryTraditions",
+    group: "Sınıflandırma",
+    labelField: "name",
+    secondaryField: "description",
+    columns: [
+      { key: "name", header: "Gelenek", kind: "title", size: 260 },
+      { key: "scope", header: "Kapsam", kind: "badge", options: traditionScopeOptions, size: 100 },
+      { key: "slug", header: "Slug", kind: "mono", size: 200 },
       statusColumn,
     ],
   },
   {
     key: "cografya",
     label: "Coğrafya",
-    pluralLabel: "Edebiyat Coğrafyası",
-    description: "Kıta, ülke, bölge ve şehirler. Yazar doğum yeri ve eser mekânı için kullanılır.",
+    pluralLabel: "Coğrafya",
+        description: "Kıta, ülke, bölge ve şehirler. Yazarın doğum ve ölüm yeri ile eserin geçtiği yer için kullanılır.",
     icon: Globe,
     collection: "geographies",
     group: "Sınıflandırma",
@@ -237,24 +288,47 @@ export const definitionConfigs: DefinitionConfig[] = [
     group: "Sınıflandırma",
     labelField: "name",
     secondaryField: "countryName",
-    columns: [
+      columns: [
       { key: "name", header: "Milliyet", kind: "title", size: 200 },
-      { key: "countryCode", header: "Ülke Kodu", kind: "mono", size: 100 },
+      { key: "countryId", header: "Ülke", kind: "ref", ref: "cografya", size: 170 },
+      { key: "countryCode", header: "Kod", kind: "mono", size: 80 },
       statusColumn,
     ],
   },
-  {
+    {
+    key: "odul",
+    label: "Ödül",
+    pluralLabel: "Ödüller",
+    description:
+      "Edebiyat ödülleri. Kitaba verilen ödül esere, kişiye verilen ödül yazara girilir; yazar sayfası eserlerinin ödüllerini kendiliğinden toplar.",
+    icon: Award,
+    collection: "awards",
+    group: "Sınıflandırma",
+    labelField: "name",
+    secondaryField: "originalName",
+    columns: [
+      { key: "name", header: "Ödül", kind: "title", size: 260 },
+      { key: "givenTo", header: "Kime Verilir", kind: "badge", options: awardTargetOptions, size: 120 },
+      { key: "placeId", header: "Ülke / Bölge", kind: "ref", ref: "cografya", size: 160 },
+      { key: "slug", header: "Slug", kind: "mono", size: 200 },
+      statusColumn,
+    ],
+  },
+    {
     key: "etiket",
     label: "Etiket",
     pluralLabel: "Etiketler",
-    description: "Tüm içeriklerde serbestçe kullanılabilen etiketler.",
+    description:
+      "Okuma rehberi, uyarlama, seri gibi başka tanımların karşılamadığı başlıklar. Yazar, eser, tür, tema, dönem ve ödül etiket olarak girilmez.",
     icon: Tag,
     collection: "tags",
     group: "Sınıflandırma",
     labelField: "name",
+    secondaryField: "usage",
     columns: [
-      { key: "name", header: "Etiket", kind: "title", size: 220 },
-      { key: "slug", header: "Slug", kind: "mono", size: 160 },
+      { key: "name", header: "Etiket", kind: "title", size: 240 },
+      { key: "group", header: "Grup", kind: "badge", options: tagGroupOptions, size: 130 },
+      { key: "slug", header: "Slug", kind: "mono", size: 180 },
       statusColumn,
     ],
   },
@@ -262,17 +336,20 @@ export const definitionConfigs: DefinitionConfig[] = [
     key: "sosyal-medya",
     label: "Sosyal Medya İçeriği",
     pluralLabel: "Sosyal Medya İçerikleri",
-    description: "Platformlarda paylaşılacak içerikler; planlama ve yayın durumuyla.",
+    description:
+      "Yayımlanmış paylaşımların arşivi. Bir paylaşım yalnızca sitede karşılığı varsa (yazar, eser ya da yazı) eklenir.",
     icon: Share2,
     collection: "socialPosts",
     group: "Yayın",
     labelField: "title",
     secondaryField: "caption",
+    imageField: "coverURL",
     columns: [
-      { key: "title", header: "İçerik", kind: "title", size: 220 },
-      { key: "platforms", header: "Platform", kind: "badges", options: platformOptions, size: 170 },
-      { key: "contentType", header: "Tip", kind: "badge", options: socialContentTypeOptions, size: 120 },
-      { key: "scheduledAt", header: "Planlanan", kind: "timestamp", size: 130 },
+      { key: "title", header: "Paylaşım", kind: "title", size: 240 },
+      { key: "platforms", header: "Platform", kind: "badges", options: platformOptions, size: 150 },
+      { key: "format", header: "Format", kind: "badge", options: socialFormatOptions, size: 110 },
+      { key: "contentType", header: "Tür", kind: "badge", options: socialContentTypeOptions, size: 120 },
+      { key: "publishedOn", header: "Yayın Tarihi", kind: "day", size: 110 },
       statusColumn,
     ],
   },

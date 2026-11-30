@@ -18,7 +18,7 @@ const renderQuote = (p: Post) => (
 );
 
 export default function AllDailyWordsComponents() {
-  const { posts, loading, error } = usePostsList("dailyword");
+  const { posts, loading, error } = usePostsList("quote");
   const authors = useDefinitionDocs("authors");
   const authorNames = useMemo(() => new Map(authors.map((a) => [a.id, String(a.fullName ?? "")])), [authors]);
 

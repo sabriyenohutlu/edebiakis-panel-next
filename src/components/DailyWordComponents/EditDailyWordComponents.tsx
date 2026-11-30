@@ -13,7 +13,7 @@ function EditForm({ post }: { post: Post }) {
 
 export default function EditDailyWordComponents() {
   return (
-    <PostEditLoader postType="dailyword" listUrl={DAILY_WORD_ROUTES.list} notFoundText="Söz bulunamadı.">
+    <PostEditLoader postType="quote" listUrl={DAILY_WORD_ROUTES.list} notFoundText="Söz bulunamadı.">
       {(post) => <EditForm key={post.id} post={post} />}
     </PostEditLoader>
   );

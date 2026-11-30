@@ -1,6 +1,6 @@
 // src/components/BlogComponents/BlogForm/useBlogForm.ts
 "use client";
-
+import { PostRoutes } from "@/components/content/PostsTable";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { subscribeCategories } from "@/services/category.service";
@@ -23,7 +23,12 @@ import type { Post, PostStatus } from "@/types/post";
 // Liste sayfanın gerçek adresi; tablo linkleri de buradan okunuyor
 export const LIST_URL = "/icerik-yonetimi/edebiyat-yazilari/tum-yazilar";
 export const EXCERPT_LIMIT = 300;
-
+export const BIOGRAPHY_ROUTES: PostRoutes = {
+  list: "/icerik-yonetimi/biyografi/tum-biyografiler",
+  create: "/icerik-yonetimi/biyografi/biyografi-ekle",
+  detail: (id) => `/icerik-yonetimi/biyografi/${id}`,
+  edit: (id) => `/icerik-yonetimi/biyografi/${id}/duzenle`,
+};
 // ——— Yardımcılar ———
 
 export function slugify(text: string) {
@@ -237,9 +242,7 @@ export function useBlogForm({ post }: { post?: Post } = {}) {
     return Object.keys(e).length === 0;
   };
 
-  // ——— Kaydetme (ekleme ve güncelleme) ———
-
-  const submit = async (status: PostStatus) => {
+     const submit = async (status: PostStatus) => {
     if (!validate(status)) {
       setSubmitError("Lütfen işaretli alanları kontrol edin.");
       return;
@@ -251,8 +254,8 @@ export function useBlogForm({ post }: { post?: Post } = {}) {
       setSaving(status);
       setSubmitError("");
 
-      if (await isPostSlugTaken(values.slug, post?.id)) {
-        setErrors((prev) => ({ ...prev, slug: "Bu slug başka bir yazıda kullanılıyor" }));
+      if (await isPostSlugTaken(values.slug, post?.id, "blog")) {
+        setErrors((prev) => ({ ...prev, slug: "Bu slug başka bir edebiyat yazısında kullanılıyor" }));
         setSubmitError("Lütfen işaretli alanları kontrol edin.");
         return;
       }
@@ -309,6 +312,7 @@ export function useBlogForm({ post }: { post?: Post } = {}) {
 
       router.push(LIST_URL);
     } catch (err) {
+      // Yazı kaydedilemediyse kapak görseli sahipsiz kalmasın
       if (uploadedPath) await deleteImage(uploadedPath).catch(() => {});
       setSubmitError(err instanceof Error ? err.message : "Yazı kaydedilemedi");
     } finally {

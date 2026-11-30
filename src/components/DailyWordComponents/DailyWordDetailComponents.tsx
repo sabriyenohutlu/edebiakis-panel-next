@@ -16,7 +16,7 @@ const names = (map: Map<string, string>, ids?: string[] | null) =>
   (ids ?? []).map((id) => map.get(id)).filter(Boolean) as string[];
 
 export default function DailyWordDetailComponents() {
-  const detail = usePostDetail("dailyword", DAILY_WORD_ROUTES.list);
+  const detail = usePostDetail("quote", DAILY_WORD_ROUTES.list);
 
   const [categories, setCategories] = useState<Category[]>([]);
   useEffect(() => subscribeCategories(setCategories, () => {}), []);

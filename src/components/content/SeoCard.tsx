@@ -4,11 +4,12 @@
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { CharCount, FormField, SectionCard } from "./form-parts";
+import { SITE_URL } from "@/config/site-routes";
 
 export const SEO_TITLE = { min: 30, max: 60 };
 export const META_DESC = { min: 70, max: 160 };
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL?.replace(/^https?:\/\//, "") || "edebiakis.com";
+const SITE = SITE_URL.replace(/^https?:\/\//, "");
 
 type Props = {
   title: string;
