@@ -7,9 +7,11 @@ import { subscribeCategories } from "@/services/category.service";
 import {
   createPost, deletePost, isPostSlugTaken, newPostId, updatePost, type PostInput,
 } from "@/services/post.service";
+import { createDefinition, updateDefinition } from "@/services/definitions.service";
 import { deleteImage, uploadImage, validateImage } from "@/services/storage.service";
 import { emptyImage, type ImageValue } from "@/components/ui/image-upload";
 import { META_DESC } from "@/components/content/SeoCard";
+import { usePostsList } from "@/components/content/PostsList";
 import type { ComboboxOption } from "@/components/ui/combobox";
 import {
   EXCERPT_LIMIT, countImagesWithoutAlt, countWords, fileExt, htmlToText, makeExcerpt,
@@ -32,15 +34,44 @@ export const METER_OPTIONS: ComboboxOption[] = Object.entries(meterOptions).map(
   label: o.label,
 }));
 
+// ——— Şiir metni: tanımda düz metin (satır sonları), yazıda HTML ———
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// Boş satırla ayrılan kıtalar <p>, dizeler <br>
+export function poemTextToHtml(text: string) {
+  return text
+    .trim()
+    .split(/\n\s*\n/)
+    .map((stanza) => `<p>${stanza.split("\n").map((l) => escapeHtml(l.trim())).join("<br>")}</p>`)
+    .join("");
+}
+
+export function poemHtmlToText(html: string) {
+  return html
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>\s*/gi, "\n\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+// ——— Form ———
+
 export type PoetryFormValues = {
+  poemId: string | null;    // Bağlı şiir tanımı
   title: string;
   slug: string;
   excerpt: string;
   content: string;
   seoTitle: string;
   metaDescription: string;
-  authorId: string | null; // Şair
-  formId: string | null;   // Nazım şekli
+  authorId: string | null;  // Şair (tanımlı)
+  newPoetName: string;      // Şair tanımlı değilse adı; kaydedince yazar tanımı açılır
+  formId: string | null;    // Nazım şekli
   meter: string | null;
   periodIds: string[];
   categoryId: string | null;
@@ -53,14 +84,15 @@ export type PoetryFormValues = {
 export type PoetryFormErrors = Partial<Record<keyof PoetryFormValues | "coverAlt", string>>;
 
 const emptyValues: PoetryFormValues = {
-  title: "", slug: "", excerpt: "", content: "", seoTitle: "", metaDescription: "",
-  authorId: null, formId: null, meter: null, periodIds: [],
+  poemId: null, title: "", slug: "", excerpt: "", content: "", seoTitle: "", metaDescription: "",
+  authorId: null, newPoetName: "", formId: null, meter: null, periodIds: [],
   categoryId: null, tagIds: [], themeIds: [], socialPostIds: [], isFeatured: false,
 };
 
 function valuesFromPost(post: Post): PoetryFormValues {
   const autoMeta = makeExcerpt(post.excerpt ?? "", META_DESC.max);
   return {
+    poemId: post.poemId ?? null,
     title: post.title ?? "",
     slug: post.slug ?? "",
     excerpt: post.excerpt ?? "",
@@ -68,6 +100,7 @@ function valuesFromPost(post: Post): PoetryFormValues {
     seoTitle: post.seo?.title && post.seo.title !== post.title ? post.seo.title : "",
     metaDescription: post.seo?.description && post.seo.description !== autoMeta ? post.seo.description : "",
     authorId: post.authorId ?? null,
+    newPoetName: "",
     formId: post.formId ?? null,
     meter: post.meter ?? null,
     periodIds: post.periodIds ?? [],
@@ -78,6 +111,8 @@ function valuesFromPost(post: Post): PoetryFormValues {
     isFeatured: post.isFeatured ?? false,
   };
 }
+
+const asList = (v: unknown) => (Array.isArray(v) ? (v as string[]) : []);
 
 export function usePoetryForm({ post }: { post?: Post } = {}) {
   const router = useRouter();
@@ -102,14 +137,30 @@ export function usePoetryForm({ post }: { post?: Post } = {}) {
   const [categories, setCategories] = useState<Category[]>([]);
   useEffect(() => subscribeCategories(setCategories, () => {}), []);
 
-  const poetOptions = useDefinitionOptions("authors", "fullName");
+  const authorDocs = useDefinitionDocs("authors");
+  const poemDocs = useDefinitionDocs("poems");
+  const genreDocs = useDefinitionDocs("genres");
   const periodOptions = useDefinitionOptions("periods", "name");
   const tagOptions = useDefinitionOptions("tags", "name");
   const themeOptions = useDefinitionOptions("themes", "name");
   const socialOptions = useDefinitionOptions("socialPosts", "title");
 
+  const authorNames = useMemo(() => new Map(authorDocs.map((a) => [a.id, String(a.fullName ?? "")])), [authorDocs]);
+  const poetOptions = useMemo(() => toOptions(authorDocs, "fullName"), [authorDocs]);
+
+  // Aynı adlı şiirler karışmasın diye şairin adı da yazılır
+  const poemOptions = useMemo<ComboboxOption[]>(
+    () =>
+      poemDocs
+        .map((p) => {
+          const poet = authorNames.get(String(p.authorId ?? ""));
+          return { value: p.id, label: `${String(p.title || "(adsız)")}${poet ? ` — ${poet}` : ""}` };
+        })
+        .sort((a, b) => a.label.localeCompare(b.label, "tr")),
+    [poemDocs, authorNames],
+  );
+
   // Sadece şiirde kullanılabilen türler (gazel, koşma, sone…)
-  const genreDocs = useDefinitionDocs("genres");
   const formOptions = useMemo(
     () => toOptions(genreDocs.filter((g) => g.scope === "poem" || g.scope === "both"), "name"),
     [genreDocs],
@@ -126,6 +177,30 @@ export function usePoetryForm({ post }: { post?: Post } = {}) {
     [categories],
   );
 
+  const selectedPoem = poemDocs.find((p) => p.id === values.poemId) ?? null;
+
+  // Tanımda dolu olan alanlar kilitli; boş olanlar elle seçilir ve tanıma yazılır
+  const fromPoem = {
+    authorId: !!selectedPoem?.authorId,
+    formId: !!selectedPoem?.formId,
+    meter: !!selectedPoem?.meter,
+    periodIds: asList(selectedPoem?.periodIds).length > 0,
+    text: !!String(selectedPoem?.text ?? "").trim(),
+  };
+
+  // ——— Bir şiire tek sayfa ———
+  const { posts: poetryPosts } = usePostsList("poetry");
+  const existingPoemPost = useMemo(
+    () =>
+      values.poemId
+        ? poetryPosts.find((p) => p.poemId === values.poemId && p.id !== postId) ?? null
+        : null,
+    [poetryPosts, values.poemId, postId],
+  );
+
+  // Yayındaki bir şiir sayfasının bağlı olduğu şiir değiştirilemez (adresi değişirdi)
+  const poemLocked = mode === "edit" && post?.status === "published" && !!post?.poemId;
+
   const wordCount = countWords(contentText);
   const readingTime = Math.max(1, Math.round(wordCount / 200));
   const autoExcerpt = makeExcerpt(contentText);
@@ -140,14 +215,49 @@ export function usePoetryForm({ post }: { post?: Post } = {}) {
   };
 
   const setTitle = (title: string) => {
-    setValues((prev) => ({ ...prev, title, slug: slugManual ? prev.slug : slugify(title) }));
+    setValues((prev) => ({
+      ...prev,
+      title,
+      // Tanımlı şiirde slug tanımdan gelir
+      slug: prev.poemId || slugManual ? prev.slug : slugify(title),
+    }));
     clearError("title");
     clearError("slug");
   };
 
   const setSlug = (slug: string) => {
+    if (values.poemId) return;
     setSlugManual(true);
     setField("slug", slugify(slug));
+  };
+
+  // Tanımlı şiir seçilince bilgiler tanımdan dolar
+  const selectPoem = (poemId: string | null) => {
+    const poem = poemDocs.find((p) => p.id === poemId);
+    if (!poem) {
+      setValues((prev) => ({ ...prev, poemId: null }));
+      setSlugManual(false);
+      clearError("poemId");
+      return;
+    }
+    const text = String(poem.text ?? "").trim();
+    const html = text ? poemTextToHtml(text) : null;
+    setValues((prev) => ({
+      ...prev,
+      poemId: poem.id,
+      title: String(poem.title ?? prev.title),
+      slug: String(poem.slug ?? ""),
+      authorId: (poem.authorId as string) || prev.authorId,
+      newPoetName: "",
+      formId: (poem.formId as string) || prev.formId,
+      meter: (poem.meter as string) || prev.meter,
+      periodIds: asList(poem.periodIds).length ? asList(poem.periodIds) : prev.periodIds,
+      themeIds: prev.themeIds.length ? prev.themeIds : asList(poem.themeIds),
+      tagIds: prev.tagIds.length ? prev.tagIds : asList(poem.tagIds),
+      content: html ?? prev.content,
+    }));
+    if (html) setContentText(text);
+    ["poemId", "title", "slug", "authorId", "content"].forEach((k) => clearError(k as keyof PoetryFormErrors));
   };
 
   const setContent = (html: string, text: string) => {
@@ -171,12 +281,25 @@ export function usePoetryForm({ post }: { post?: Post } = {}) {
   // ——— Doğrulama ———
   const validate = (status: PostStatus) => {
     const e: PoetryFormErrors = {};
-    if (!values.title.trim()) e.title = "Başlık zorunludur";
+    if (!values.title.trim()) e.title = "Şiir başlığı zorunludur";
     if (!values.slug.trim()) e.slug = "Slug zorunludur";
     if (values.excerpt.length > EXCERPT_LIMIT) e.excerpt = `Özet en fazla ${EXCERPT_LIMIT} karakter olabilir`;
 
+    if (values.poemId) {
+      if (existingPoemPost) e.poemId = "Bu şiirin sayfası zaten var";
+      else if (selectedPoem && !selectedPoem.slug) e.poemId = "Seçilen şiirin slug'ı yok; önce şiir tanımını tamamlayın";
+    } else {
+      // Tanımsız şiir: aynı slug'la tanımlı bir şiir varsa onu seçmek gerekir
+      const twin = poemDocs.find((p) => p.slug === values.slug);
+      if (twin) e.poemId = `"${twin.title}" tanımlı; listeden seçin`;
+      const name = values.newPoetName.trim();
+      if (!values.authorId && name) {
+        const known = authorDocs.find((a) => a.slug === slugify(name));
+        if (known) e.authorId = `${known.fullName} tanımlı; listeden seçin`;
+      }
+    }
+
     if (status !== "draft") {
-      if (!values.authorId) e.authorId = "Şairi seçin";
       if (!values.categoryId) e.categoryId = "Kategori seçin";
       if (!contentText.trim()) {
         e.content = "Şiir metni gerekli";
@@ -199,13 +322,15 @@ export function usePoetryForm({ post }: { post?: Post } = {}) {
     }
 
     let uploadedPath: string | null = null;
+    const slug = values.poemId ? String(selectedPoem?.slug ?? values.slug) : values.slug;
 
     try {
       setSaving(status);
       setSubmitError("");
 
-      if (await isPostSlugTaken(values.slug, post?.id)) {
-        setErrors((prev) => ({ ...prev, slug: "Bu slug başka bir yazıda kullanılıyor" }));
+      if (await isPostSlugTaken(slug, post?.id, "poetry")) {
+        const msg = values.poemId ? "Bu şiirin sayfası zaten var" : "Bu slug başka bir şiirde kullanılıyor";
+        setErrors((prev) => ({ ...prev, [values.poemId ? "poemId" : "slug"]: msg }));
         setSubmitError("Lütfen işaretli alanları kontrol edin.");
         return;
       }
@@ -221,12 +346,62 @@ export function usePoetryForm({ post }: { post?: Post } = {}) {
       }
 
       const title = values.title.trim();
+      const poemText = poemHtmlToText(values.content);
+
+      // 1) Şair tanımlı değilse yazar tanımı açılır
+      let authorId = values.authorId;
+      const newPoet = values.newPoetName.trim();
+      if (!authorId && newPoet && !(values.poemId && fromPoem.authorId)) {
+        authorId = await createDefinition("authors", {
+          fullName: newPoet,
+          slug: slugify(newPoet),
+          status: "published",
+          penNames: [], occupations: ["şair"], shortBio: "", photoURL: null, photoAlt: null, photoCredit: null,
+          birthDate: null, deathDate: null, birthPlaceId: null, deathPlaceId: null,
+          nationalityIds: [], literaryTraditionIds: [], periodIds: [], genreIds: [], themeIds: [], tagIds: [],
+          awards: [], externalLinks: [], isFeatured: false,
+        });
+        setValues((prev) => ({ ...prev, authorId, newPoetName: "" })); // Tekrar denemede ikinci kez açılmasın
+      }
+
+      // 2) Şiir tanımı: seçiliyse boş alanları tamamlanır, değilse arka planda açılır
+      let poemId = values.poemId;
+      if (poemId && selectedPoem) {
+        const patch: Record<string, unknown> = {};
+        if (!fromPoem.authorId && authorId) patch.authorId = authorId;
+        if (!fromPoem.formId && values.formId) patch.formId = values.formId;
+        if (!fromPoem.meter && values.meter) patch.meter = values.meter;
+        if (!fromPoem.periodIds && values.periodIds.length) patch.periodIds = values.periodIds;
+        if (!fromPoem.text && poemText) patch.text = poemText;
+        if (Object.keys(patch).length) await updateDefinition("poems", poemId, patch);
+      } else if (!poemId) {
+        poemId = await createDefinition("poems", {
+          title,
+          slug,
+          authorId: authorId ?? null,
+          workId: null,
+          text: poemText,
+          formId: values.formId,
+          meter: values.meter,
+          meterDetail: null,
+          rhymeScheme: null,
+          stanzaCount: null,
+          writtenDate: null,
+          periodIds: values.periodIds,
+          themeIds: values.themeIds,
+          tagIds: values.tagIds,
+          note: null,
+          status: "published",
+        });
+        setValues((prev) => ({ ...prev, poemId })); // Tekrar denemede ikinci tanım açılmasın
+      }
+
       const excerpt = values.excerpt.trim() || autoExcerpt;
 
       const data: PostInput = {
         post_type: "poetry",
         title,
-        slug: values.slug,
+        slug,
         excerpt,
         content: values.content,
         coverURL,
@@ -236,7 +411,8 @@ export function usePoetryForm({ post }: { post?: Post } = {}) {
           title: values.seoTitle.trim() || title,
           description: values.metaDescription.trim() || makeExcerpt(excerpt, META_DESC.max),
         },
-        authorId: values.authorId,
+        poemId,
+        authorId,
         formId: values.formId,
         meter: values.meter,
         periodIds: values.periodIds,
@@ -260,7 +436,12 @@ export function usePoetryForm({ post }: { post?: Post } = {}) {
       router.push(POETRY_ROUTES.detail(postId));
     } catch (err) {
       if (uploadedPath) await deleteImage(uploadedPath).catch(() => {});
-      setSubmitError(err instanceof Error ? err.message : "Şiir kaydedilemedi");
+      const msg = err instanceof Error ? err.message : "Şiir kaydedilemedi";
+      setSubmitError(
+        /permission/i.test(msg)
+          ? "Yetki hatası: yeni şair ya da şiir tanımı açma izniniz yok. Yöneticiden tanımı eklemesini isteyin."
+          : msg,
+      );
     } finally {
       setSaving(null);
       setUploadProgress(null);
@@ -295,7 +476,12 @@ export function usePoetryForm({ post }: { post?: Post } = {}) {
     wordCount,
     readingTime,
     autoExcerpt,
+    selectedPoem,
+    fromPoem,
+    existingPoemPost,
+    poemLocked,
     options: {
+      poems: poemOptions,
       poets: poetOptions,
       forms: formOptions,
       meters: METER_OPTIONS,
@@ -308,6 +494,7 @@ export function usePoetryForm({ post }: { post?: Post } = {}) {
     setField,
     setTitle,
     setSlug,
+    selectPoem,
     setContent,
     setCover: updateCover,
     uploadContentImage,

@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Eye } from "lucide-react";
+import { CalendarClock, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -14,17 +14,22 @@ import RelatedSocialCard from "@/components/content/RelatedSocialCard";
 import { CharCount, FormField, SectionCard } from "@/components/content/form-parts";
 import { cn } from "@/apilib/utils";
 import QuotePreview from "./QuotePreview";
-import { DAILY_WORD_ROUTES, QUOTE_LIMIT, useDailyWordForm, type DailyWordForm } from "./useDailyWordForm";
+import {
+  DAILY_WORD_ROUTES, QUOTE_LIMIT, quoteStatus, useDailyWordForm, type DailyWordForm,
+} from "./useDailyWordForm";
+
+const AUTHORS_URL = "/icerik-yonetimi/tanimlamalar?tip=yazar";
 
 export function DailyWordFormLayout({ form }: { form: DailyWordForm }) {
   const { values, errors, options, busy } = form;
   const isEdit = form.mode === "edit";
+  const scheduled = form.post ? quoteStatus(form.post) : null;
 
   return (
     <div className="flex flex-col gap-5">
       <PostFormHeader
-        breadcrumb={`Günün Sözü › ${isEdit ? "Düzenle" : "Yeni Söz"}`}
-        title={isEdit ? form.post?.title || "Sözü Düzenle" : "Yeni Söz"}
+        breadcrumb={`Günün Alıntısı › ${isEdit ? "Düzenle" : "Yeni Alıntı"}`}
+        title={isEdit ? form.post?.title || "Alıntıyı Düzenle" : "Yeni Alıntı"}
         status={form.post?.status}
         saving={form.saving}
         deleting={form.deleting}
@@ -34,24 +39,32 @@ export function DailyWordFormLayout({ form }: { form: DailyWordForm }) {
         onSubmit={form.submit}
         onCancel={form.cancel}
         onDelete={isEdit ? form.remove : undefined}
-        deleteTitle="Sözü sil"
+        deleteTitle="Alıntıyı sil"
         extra={
-          isEdit && (
-            <Button variant="ghost" size="sm" className="gap-1.5" asChild>
-              <Link href={DAILY_WORD_ROUTES.detail(form.postId)}>
-                <Eye className="w-3.5 h-3.5" />
-                Görüntüle
-              </Link>
-            </Button>
-          )
+          <>
+            {scheduled && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-medium text-sky-700 dark:bg-sky-950/40 dark:text-sky-300">
+                <CalendarClock className="w-3 h-3" />
+                {scheduled.label} · {values.displayDate}
+              </span>
+            )}
+            {isEdit && (
+              <Button variant="ghost" size="sm" className="gap-1.5" asChild>
+                <Link href={DAILY_WORD_ROUTES.detail(form.postId)}>
+                  <Eye className="w-3.5 h-3.5" />
+                  Görüntüle
+                </Link>
+              </Button>
+            )}
+          </>
         }
       />
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] items-start">
         <div className="flex flex-col gap-5 min-w-0">
-          <SectionCard title="Söz">
+          <SectionCard title="Alıntı">
             <FormField
-              label="Söz"
+              label="Alıntı Metni"
               required
               hint={<CharCount count={values.text.length} min={20} max={QUOTE_LIMIT} />}
               error={errors.text}
@@ -60,14 +73,41 @@ export function DailyWordFormLayout({ form }: { form: DailyWordForm }) {
                 value={values.text}
                 onChange={(e) => form.setField("text", e.target.value)}
                 rows={5}
-                placeholder="Sözü buraya yazın..."
+                placeholder="Alıntıyı buraya yazın..."
                 disabled={busy}
                 className={cn("text-base leading-relaxed", errors.text && "border-destructive")}
               />
             </FormField>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <FormField label="Söz Sahibi" description="Boş bırakılırsa anonim gösterilir">
+              <FormField
+                label="Eser"
+                description="Alıntının geçtiği eser. Seçilince yazar kendiliğinden dolar"
+              >
+                <Combobox
+                  clearable
+                  options={options.works}
+                  value={values.workId}
+                  onChange={form.setWork}
+                  placeholder="Eser seçin"
+                  searchPlaceholder="Eser ara..."
+                  emptyText={values.authorId ? "Bu yazara ait eser yok" : "Eser bulunamadı"}
+                  disabled={busy}
+                />
+              </FormField>
+              <FormField
+                label="Yazar"
+                required
+                error={errors.authorId}
+                description={
+                  <>
+                    Listede yoksa{" "}
+                    <Link href={AUTHORS_URL} target="_blank" className="underline hover:text-foreground">
+                      Tanımlamalar › Yazarlar
+                    </Link>
+                  </>
+                }
+              >
                 <Combobox
                   clearable
                   options={options.authors}
@@ -76,40 +116,59 @@ export function DailyWordFormLayout({ form }: { form: DailyWordForm }) {
                   placeholder="Yazar seçin"
                   searchPlaceholder="Yazar ara..."
                   emptyText="Yazar bulunamadı"
-                  disabled={busy}
-                />
-              </FormField>
-              <FormField label="Kaynak Eser" description="Sözün geçtiği eser (opsiyonel)">
-                <Combobox
-                  clearable
-                  options={options.works}
-                  value={values.workId}
-                  onChange={(v) => form.setField("workId", v)}
-                  placeholder="Eser seçin"
-                  searchPlaceholder="Eser ara..."
-                  emptyText={values.authorId ? "Bu yazara ait eser yok" : "Eser bulunamadı"}
+                  error={!!errors.authorId}
                   disabled={busy}
                 />
               </FormField>
             </div>
 
-            <FormField
-              label="Yayın Günü"
-              error={errors.displayDate}
-              description="Sözün sitede gösterileceği gün. Her güne bir söz atanabilir."
-            >
-              <Input
-                type="date"
-                value={values.displayDate}
-                onChange={(e) => form.setField("displayDate", e.target.value)}
-                disabled={busy}
-                className={cn("h-8 text-sm w-48", errors.displayDate && "border-destructive")}
-              />
-            </FormField>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <FormField
+                label="Çevirmen"
+                description={
+                  form.translatorSuggestions.length
+                    ? `Eserde kayıtlı: ${form.translatorSuggestions.join(", ")}`
+                    : "Çeviriyse; isteğe bağlı"
+                }
+              >
+                <Input
+                  list="quote-translators"
+                  value={values.translator}
+                  onChange={(e) => form.setField("translator", e.target.value)}
+                  placeholder="Çevirmenin adı"
+                  disabled={busy}
+                  className="h-8 text-sm"
+                />
+                <datalist id="quote-translators">
+                  {form.translatorSuggestions.map((t) => (
+                    <option key={t} value={t} />
+                  ))}
+                </datalist>
+              </FormField>
+
+              <FormField
+                label="Gösterim Tarihi"
+                error={errors.displayDate}
+                description="Alıntının sitede gösterileceği gün. İleri bir tarihle yayınlanırsa Planlandı olur"
+              >
+                <Input
+                  type="date"
+                  value={values.displayDate}
+                  onChange={(e) => form.setField("displayDate", e.target.value)}
+                  disabled={busy}
+                  className={cn("h-8 text-sm w-48", errors.displayDate && "border-destructive")}
+                />
+              </FormField>
+            </div>
           </SectionCard>
 
           <SectionCard title="Önizleme">
-            <QuotePreview text={values.text.trim()} author={form.authorName} work={form.workTitle} />
+            <QuotePreview
+              text={values.text.trim()}
+              author={form.authorName}
+              work={form.workTitle}
+              translator={values.translator.trim() || undefined}
+            />
           </SectionCard>
         </div>
 
@@ -121,7 +180,7 @@ export function DailyWordFormLayout({ form }: { form: DailyWordForm }) {
                 value={values.categoryId}
                 onChange={(v) => form.setField("categoryId", v)}
                 placeholder="Kategori seçin"
-                emptyText="Günün Sözü kategorisi bulunamadı"
+                emptyText="Günün Alıntısı kategorisi bulunamadı"
                 error={!!errors.categoryId}
                 disabled={busy}
               />
@@ -160,7 +219,7 @@ export function DailyWordFormLayout({ form }: { form: DailyWordForm }) {
           <SectionCard title="Ayarlar">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <Label htmlFor="isFeatured" className="text-xs font-medium">Öne çıkan söz</Label>
+                <Label htmlFor="isFeatured" className="text-xs font-medium">Öne çıkan alıntı</Label>
                 <p className="text-[10px] text-muted-foreground mt-0.5">Öne çıkanlarda gösterilir</p>
               </div>
               <Switch

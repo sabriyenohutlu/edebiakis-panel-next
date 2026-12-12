@@ -17,6 +17,7 @@ import { deletePost, setPostFeatured, setPostStatus, subscribePost } from "@/ser
 import { postStatusConfig, type Post } from "@/types/post";
 import type { PostType } from "@/types/category";
 import type { PostRoutes } from "./PostsTable";
+import { useBreadcrumbTitle } from "@/apilib/breadcrumb-labels";
 
 export const formatDateTime = (t?: Timestamp | null) =>
   t?.toDate ? t.toDate().toLocaleString("tr-TR", { dateStyle: "medium", timeStyle: "short" }) : "—";
@@ -59,7 +60,7 @@ export function usePostDetail(postType: PostType, listUrl: string) {
   const [post, setPost] = useState<Post | null | undefined>(undefined); // undefined = yükleniyor
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-
+  useBreadcrumbTitle(post?.title);
   useEffect(() => {
     if (!id) return;
     return subscribePost(id, (p) => setPost(p && p.post_type === postType ? p : null), (e) => setError(e.message));

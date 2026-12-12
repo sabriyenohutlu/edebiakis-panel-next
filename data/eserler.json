@@ -1,0 +1,2654 @@
+{
+  "collection": "works",
+  "matchBy": "slug",
+  "count": 109,
+  "note": "Sheet 'Eserler' sekmesinden (revizyon 89). Yazar, tür, dönem, gelenek, tema, yer ve ödüller slug olarak; betik 2. turda belge kimliğine çevirir. Ödül parantezi: (yıl) ya da (yıl, dal). Okuma, Not ve Karar aktarılmaz. Sheet'te boş bırakılan alanlar paneldeki değeri silmez; paneldeki ilk yayın tarihi aynı yıldaysa korunur.",
+  "items": [
+    {
+      "title": "Bülbül",
+      "slug": "bulbul",
+      "originalTitle": "The Nightingale",
+      "firstYear": 2015,
+      "authors": [
+        "kristin-hannah"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman",
+        "savas-romani"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "savas",
+        "kadin",
+        "fedakarlik",
+        "hayatta-kalma"
+      ],
+      "settings": [
+        "fransa"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Taşların Anlattığı",
+      "slug": "taslarin-anlattigi",
+      "originalTitle": "S'adapter",
+      "firstYear": 2021,
+      "authors": [
+        "clara-dupont-monod"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "aile",
+        "kayip-ve-yas",
+        "cocukluk"
+      ],
+      "settings": [
+        "fransa"
+      ],
+      "awards": [
+        {
+          "award": "femina-odulu",
+          "year": 2021
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "title": "Bilinmeyen Bir Kadının Mektubu",
+      "slug": "bilinmeyen-bir-kadinin-mektubu",
+      "originalTitle": "Brief einer Unbekannten",
+      "firstYear": 1922,
+      "authors": [
+        "stefan-zweig"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "yalnizlik"
+      ],
+      "settings": [
+        "viyana"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Mürebbiye",
+      "slug": "murebbiye",
+      "originalTitle": "Die Gouvernante",
+      "firstYear": 1911,
+      "authors": [
+        "stefan-zweig"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "cocukluk",
+        "masumiyet",
+        "buyumek"
+      ],
+      "settings": [
+        "viyana"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Beni Asla Bırakma",
+      "slug": "beni-asla-birakma",
+      "originalTitle": "Never Let Me Go",
+      "firstYear": 2005,
+      "authors": [
+        "kazuo-ishiguro"
+      ],
+      "genres": [
+        "roman",
+        "distopya",
+        "bilim-kurgu"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "kimlik",
+        "olum",
+        "hafiza-ve-hatira",
+        "dostluk"
+      ],
+      "settings": [
+        "ingiltere"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Sırça Fanus",
+      "slug": "sirca-fanus",
+      "originalTitle": "The Bell Jar",
+      "firstYear": 1963,
+      "authors": [
+        "sylvia-plath"
+      ],
+      "genres": [
+        "roman",
+        "otobiyografik-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ruh-sagligi",
+        "kimlik",
+        "kadin"
+      ],
+      "settings": [
+        "new-york"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Kendime Düşünceler",
+      "slug": "kendime-dusunceler",
+      "originalTitle": "Ta eis heauton",
+      "firstYear": 180,
+      "authors": [
+        "marcus-aurelius"
+      ],
+      "genres": [
+        "dusunce-ve-felsefe"
+      ],
+      "periods": [
+        "stoacilik"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "erdem",
+        "olum",
+        "felsefe"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Kuzeye Giden İnce Yol",
+      "slug": "kuzeye-giden-ince-yol",
+      "originalTitle": "Oku no Hosomichi",
+      "firstYear": 1702,
+      "authors": [
+        "matsuo-basho"
+      ],
+      "genres": [
+        "gezi-yazisi",
+        "haiku"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yolculuk",
+        "doga",
+        "zaman"
+      ],
+      "settings": [
+        "japonya"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Kızıl Elma / Oğulla Buluşma",
+      "slug": "kizil-elma-ogulla-bulusma",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "aile",
+        "baba-ve-ogul"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Dorian Gray'in Portresi",
+      "slug": "dorian-gray-in-portresi",
+      "originalTitle": "The Picture of Dorian Gray",
+      "firstYear": 1890,
+      "authors": [
+        "oscar-wilde"
+      ],
+      "genres": [
+        "roman",
+        "gotik",
+        "felsefi-roman"
+      ],
+      "periods": [
+        "estetizm"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "sanat-ve-sanatci",
+        "kibir",
+        "iyilik-ve-kotuluk"
+      ],
+      "settings": [
+        "londra"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Yaşamak",
+      "slug": "yasamak",
+      "originalTitle": "Huozhe",
+      "firstYear": 1993,
+      "authors": [
+        "yu-hua"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "aile",
+        "kayip-ve-yas",
+        "hayatta-kalma",
+        "yoksulluk-ve-sinif"
+      ],
+      "settings": [
+        "cin"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Bir İdam Mahkûmunun Son Günü",
+      "slug": "bir-idam-mahkumunun-son-gunu",
+      "originalTitle": "Le Dernier Jour d'un condamné",
+      "firstYear": 1829,
+      "authors": [
+        "victor-hugo"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "olum",
+        "adalet",
+        "suc-ve-ceza"
+      ],
+      "settings": [
+        "paris"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Anna Karenina",
+      "slug": "anna-karenina",
+      "originalTitle": "Анна Каренина",
+      "firstYear": 1878,
+      "authors": [
+        "lev-tolstoy"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "evlilik",
+        "aile",
+        "ihanet"
+      ],
+      "settings": [
+        "moskova",
+        "st-petersburg"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Otomatik Portakal",
+      "slug": "otomatik-portakal",
+      "originalTitle": "A Clockwork Orange",
+      "firstYear": 1962,
+      "authors": [
+        "anthony-burgess"
+      ],
+      "genres": [
+        "roman",
+        "distopya"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "siddet",
+        "ozgurluk",
+        "iyilik-ve-kotuluk"
+      ],
+      "settings": [
+        "londra"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Demir Ökçe",
+      "slug": "demir-okce",
+      "originalTitle": "The Iron Heel",
+      "firstYear": 1908,
+      "authors": [
+        "jack-london"
+      ],
+      "genres": [
+        "roman",
+        "distopya"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yoksulluk-ve-sinif",
+        "iktidar-ve-otorite",
+        "totaliterlik"
+      ],
+      "settings": [
+        "amerika-birlesik-devletleri"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Milena'ya Mektuplar",
+      "slug": "milena-ya-mektuplar",
+      "originalTitle": "Briefe an Milena",
+      "firstYear": 1952,
+      "authors": [
+        "franz-kafka"
+      ],
+      "genres": [
+        "mektup"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "yalnizlik"
+      ],
+      "settings": [
+        "prag",
+        "viyana"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Gece Yarısı Kütüphanesi",
+      "slug": "gece-yarisi-kutuphanesi",
+      "originalTitle": "The Midnight Library",
+      "firstYear": 2020,
+      "authors": [
+        "matt-haig"
+      ],
+      "genres": [
+        "roman",
+        "fantastik"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "pismanlik",
+        "anlam-arayisi",
+        "ruh-sagligi",
+        "kitaplar-ve-okuma"
+      ],
+      "settings": [
+        "ingiltere"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "İnsanlığımı Yitirirken",
+      "slug": "insanligimi-yitirirken",
+      "originalTitle": "Ningen Shikkaku",
+      "firstYear": 1948,
+      "authors": [
+        "osamu-dazai"
+      ],
+      "genres": [
+        "roman",
+        "otobiyografik-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yabancilasma",
+        "ruh-sagligi",
+        "intihar",
+        "bagimlilik"
+      ],
+      "settings": [
+        "tokyo"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Ermişin Bahçesi",
+      "slug": "ermisin-bahcesi",
+      "originalTitle": "The Garden of the Prophet",
+      "firstYear": 1933,
+      "authors": [
+        "halil-cibran"
+      ],
+      "genres": [
+        "mensur-siir"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "inanc",
+        "felsefe",
+        "doga"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Zehra",
+      "slug": "zehra",
+      "originalTitle": "",
+      "firstYear": 1896,
+      "authors": [
+        "nabizade-nazim"
+      ],
+      "genres": [
+        "roman",
+        "psikolojik-roman"
+      ],
+      "periods": [
+        "tanzimat-edebiyati",
+        "realizm"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "kiskanclik",
+        "evlilik"
+      ],
+      "settings": [
+        "istanbul"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Ermiş",
+      "slug": "ermis",
+      "originalTitle": "The Prophet",
+      "firstYear": 1923,
+      "authors": [
+        "halil-cibran"
+      ],
+      "genres": [
+        "mensur-siir"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "ozgurluk",
+        "inanc",
+        "felsefe"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Dönüşüm",
+      "slug": "donusum",
+      "originalTitle": "Die Verwandlung",
+      "firstYear": 1915,
+      "authors": [
+        "franz-kafka"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yabancilasma",
+        "aile",
+        "kimlik"
+      ],
+      "settings": [
+        "prag"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Yıldırım Sesli Manasçı / Asker Çocuğu / Beyaz Yağmur",
+      "slug": "yildirim-sesli-manasci-asker-cocugu-beyaz-yagmur",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "savas",
+        "cocukluk",
+        "gelenek"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Kırmızı ve Siyah",
+      "slug": "kirmizi-ve-siyah",
+      "originalTitle": "Le Rouge et le Noir",
+      "firstYear": 1830,
+      "authors": [
+        "stendhal"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [
+        "realizm"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "hirs-ve-para",
+        "ask",
+        "yoksulluk-ve-sinif"
+      ],
+      "settings": [
+        "fransa"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Yabancı",
+      "slug": "yabanci",
+      "originalTitle": "L'Étranger",
+      "firstYear": 1942,
+      "authors": [
+        "albert-camus"
+      ],
+      "genres": [
+        "roman",
+        "felsefi-roman"
+      ],
+      "periods": [
+        "absurdizm"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "yabancilasma",
+        "varolus",
+        "olum",
+        "suc-ve-ceza"
+      ],
+      "settings": [
+        "cezayir"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Olağanüstü Bir Gece",
+      "slug": "olaganustu-bir-gece",
+      "originalTitle": "Phantastische Nacht",
+      "firstYear": 1922,
+      "authors": [
+        "stefan-zweig"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "anlam-arayisi",
+        "vicdan"
+      ],
+      "settings": [
+        "viyana"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Açlık",
+      "slug": "aclik",
+      "originalTitle": "Sult",
+      "firstYear": 1890,
+      "authors": [
+        "knut-hamsun"
+      ],
+      "genres": [
+        "roman",
+        "psikolojik-roman"
+      ],
+      "periods": [
+        "modernizm"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "yoksulluk-ve-sinif",
+        "delilik",
+        "yalnizlik"
+      ],
+      "settings": [
+        "oslo"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Kızıl Veba",
+      "slug": "kizil-veba",
+      "originalTitle": "The Scarlet Plague",
+      "firstYear": 1912,
+      "authors": [
+        "jack-london"
+      ],
+      "genres": [
+        "novella",
+        "kiyamet-sonrasi"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "hayatta-kalma",
+        "hastalik"
+      ],
+      "settings": [
+        "san-francisco"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Karamazov Kardeşler",
+      "slug": "karamazov-kardesler",
+      "originalTitle": "Братья Карамазовы",
+      "firstYear": 1880,
+      "authors": [
+        "fyodor-dostoyevski"
+      ],
+      "genres": [
+        "roman",
+        "felsefi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "baba-ve-ogul",
+        "inanc",
+        "vicdan",
+        "suc-ve-ceza"
+      ],
+      "settings": [
+        "rusya"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Sırça Köşk",
+      "slug": "sirca-kosk",
+      "originalTitle": "",
+      "firstYear": 1947,
+      "authors": [
+        "sabahattin-ali"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "toplumsal-elestiri",
+        "iktidar-ve-otorite",
+        "yoksulluk-ve-sinif"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Anneler ve Kudüsler",
+      "slug": "anneler-ve-kudusler",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "nuri-pakdil"
+      ],
+      "genres": [
+        "siir"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "annelik",
+        "inanc",
+        "ulus-ve-vatan"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Oyun",
+      "slug": "oyun",
+      "originalTitle": "The Game",
+      "firstYear": 1905,
+      "authors": [
+        "jack-london"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "olum"
+      ],
+      "settings": [
+        "san-francisco"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Dişi Kurdun Rüyaları",
+      "slug": "disi-kurdun-ruyalari",
+      "originalTitle": "Плаха",
+      "firstYear": 1986,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "doga",
+        "hayvanlar",
+        "bagimlilik",
+        "inanc"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Momo",
+      "slug": "momo",
+      "originalTitle": "Momo",
+      "firstYear": 1973,
+      "authors": [
+        "michael-ende"
+      ],
+      "genres": [
+        "roman",
+        "fantastik",
+        "cocuk-ve-genclik"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "zaman",
+        "dostluk"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": 1984,
+      "slug": 1984,
+      "originalTitle": "Nineteen Eighty-Four",
+      "firstYear": 1949,
+      "authors": [
+        "george-orwell"
+      ],
+      "genres": [
+        "roman",
+        "distopya"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "totaliterlik",
+        "ozgurluk",
+        "iktidar-ve-otorite"
+      ],
+      "settings": [
+        "londra"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "İnsanın Anlam Arayışı",
+      "slug": "insanin-anlam-arayisi",
+      "originalTitle": "… trotzdem Ja zum Leben sagen",
+      "firstYear": 1946,
+      "authors": [
+        "viktor-e-frankl"
+      ],
+      "genres": [
+        "psikoloji"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "anlam-arayisi",
+        "holokost",
+        "hayatta-kalma",
+        "esaret-ve-hapishane"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Cesur Yeni Dünya",
+      "slug": "cesur-yeni-dunya",
+      "originalTitle": "Brave New World",
+      "firstYear": 1932,
+      "authors": [
+        "aldous-huxley"
+      ],
+      "genres": [
+        "roman",
+        "distopya"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "teknoloji-ve-insan",
+        "ozgurluk",
+        "totaliterlik"
+      ],
+      "settings": [
+        "londra"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Aya Yolculuk",
+      "slug": "aya-yolculuk",
+      "originalTitle": "De la Terre à la Lune",
+      "firstYear": 1865,
+      "authors": [
+        "jules-verne"
+      ],
+      "genres": [
+        "roman",
+        "bilim-kurgu",
+        "macera-romani"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "teknoloji-ve-insan",
+        "yolculuk"
+      ],
+      "settings": [
+        "amerika-birlesik-devletleri"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Vahşetin Çağrısı",
+      "slug": "vahsetin-cagrisi",
+      "originalTitle": "The Call of the Wild",
+      "firstYear": 1903,
+      "authors": [
+        "jack-london"
+      ],
+      "genres": [
+        "roman",
+        "macera-romani"
+      ],
+      "periods": [
+        "naturalizm"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "hayvanlar",
+        "doga",
+        "hayatta-kalma"
+      ],
+      "settings": [
+        "kanada"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Üç Ölüm",
+      "slug": "uc-olum",
+      "originalTitle": "Три смерти",
+      "firstYear": 1859,
+      "authors": [
+        "lev-tolstoy"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "olum",
+        "doga"
+      ],
+      "settings": [
+        "rusya"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Madame Bovary",
+      "slug": "madame-bovary",
+      "originalTitle": "Madame Bovary",
+      "firstYear": 1857,
+      "authors": [
+        "gustave-flaubert"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [
+        "realizm"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "evlilik",
+        "hayal-ve-gercek",
+        "ihanet"
+      ],
+      "settings": [
+        "fransa"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Yaban",
+      "slug": "yaban",
+      "originalTitle": "",
+      "firstYear": 1932,
+      "authors": [
+        "yakup-kadri-karaosmanoglu"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [
+        "cumhuriyet-donemi-edebiyati"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "aydin-sorunu",
+        "tasra-ve-koy",
+        "savas"
+      ],
+      "settings": [
+        "anadolu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Tatar Çölü",
+      "slug": "tatar-colu",
+      "originalTitle": "Il deserto dei Tartari",
+      "firstYear": 1940,
+      "authors": [
+        "dino-buzzati"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "zaman",
+        "anlam-arayisi",
+        "yalnizlik"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Acımak",
+      "slug": "acimak",
+      "originalTitle": "",
+      "firstYear": 1928,
+      "authors": [
+        "resat-nuri-guntekin"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "vicdan",
+        "merhamet",
+        "aile"
+      ],
+      "settings": [
+        "anadolu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Kör Baykuş",
+      "slug": "kor-baykus",
+      "originalTitle": "Buf-e Kur",
+      "firstYear": 1937,
+      "authors": [
+        "sadik-hidayet"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [
+        "modernizm",
+        "surrealizm"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "olum",
+        "delilik",
+        "bagimlilik"
+      ],
+      "settings": [
+        "iran"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Semaver",
+      "slug": "semaver",
+      "originalTitle": "",
+      "firstYear": 1936,
+      "authors": [
+        "sait-faik-abasiyanik"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "annelik",
+        "yoksulluk-ve-sinif"
+      ],
+      "settings": [
+        "istanbul"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Yedi Güzel Adam",
+      "slug": "yedi-guzel-adam",
+      "originalTitle": "",
+      "firstYear": 1973,
+      "authors": [
+        "cahit-zarifoglu"
+      ],
+      "genres": [
+        "siir"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "inanc",
+        "din-ve-tasavvuf"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Beyhude Ömrüm",
+      "slug": "beyhude-omrum",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "mustafa-kutlu"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "tasra-ve-koy",
+        "modernlesme"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Uzun Hikâye",
+      "slug": "uzun-hikaye",
+      "originalTitle": "",
+      "firstYear": 2000,
+      "authors": [
+        "mustafa-kutlu"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "tasra-ve-koy",
+        "modernlesme",
+        "ask"
+      ],
+      "settings": [
+        "anadolu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Doğu'dan Uzakta",
+      "slug": "dogu-dan-uzakta",
+      "originalTitle": "Les Désorientés",
+      "firstYear": 2012,
+      "authors": [
+        "amin-maalouf"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "goc",
+        "dostluk",
+        "kimlik",
+        "savas"
+      ],
+      "settings": [
+        "lubnan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Afrikalı Leo",
+      "slug": "afrikali-leo",
+      "originalTitle": "Léon l'Africain",
+      "firstYear": 1986,
+      "authors": [
+        "amin-maalouf"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yolculuk",
+        "kimlik",
+        "goc"
+      ],
+      "settings": [
+        "endulus"
+      ],
+      "awards": [
+        {
+          "award": "fransiz-arap-dostluk-odulu",
+          "year": 1986
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "title": "Semerkant",
+      "slug": "semerkant",
+      "originalTitle": "Samarcande",
+      "firstYear": 1988,
+      "authors": [
+        "amin-maalouf"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "kitaplar-ve-okuma",
+        "iktidar-ve-otorite"
+      ],
+      "settings": [
+        "semerkant",
+        "iran"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Mahur Beste",
+      "slug": "mahur-beste",
+      "originalTitle": "",
+      "firstYear": 1975,
+      "authors": [
+        "ahmet-hamdi-tanpinar"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "dogu-ve-bati",
+        "hafiza-ve-hatira",
+        "zaman"
+      ],
+      "settings": [
+        "istanbul"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Beş Şehir",
+      "slug": "bes-sehir",
+      "originalTitle": "",
+      "firstYear": 1946,
+      "authors": [
+        "ahmet-hamdi-tanpinar"
+      ],
+      "genres": [
+        "deneme"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "sehir",
+        "hafiza-ve-hatira",
+        "gelenek"
+      ],
+      "settings": [
+        "ankara",
+        "erzurum",
+        "konya",
+        "bursa",
+        "istanbul"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Saatleri Ayarlama Enstitüsü",
+      "slug": "saatleri-ayarlama-enstitusu",
+      "originalTitle": "",
+      "firstYear": 1961,
+      "authors": [
+        "ahmet-hamdi-tanpinar"
+      ],
+      "genres": [
+        "roman",
+        "satirik-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "dogu-ve-bati",
+        "burokrasi",
+        "modernlesme",
+        "zaman"
+      ],
+      "settings": [
+        "istanbul"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Fareler ve İnsanlar",
+      "slug": "fareler-ve-insanlar",
+      "originalTitle": "Of Mice and Men",
+      "firstYear": 1937,
+      "authors": [
+        "john-steinbeck"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "dostluk",
+        "yoksulluk-ve-sinif",
+        "yalnizlik"
+      ],
+      "settings": [
+        "amerika-birlesik-devletleri"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Babaya Mektup",
+      "slug": "babaya-mektup",
+      "originalTitle": "Brief an den Vater",
+      "firstYear": 1952,
+      "authors": [
+        "franz-kafka"
+      ],
+      "genres": [
+        "mektup"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "baba-ve-ogul",
+        "aile"
+      ],
+      "settings": [
+        "prag"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "İstanbul Hatırası",
+      "slug": "istanbul-hatirasi",
+      "originalTitle": "",
+      "firstYear": 2010,
+      "authors": [
+        "ahmet-umit"
+      ],
+      "genres": [
+        "roman",
+        "polisiye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "sehir",
+        "hafiza-ve-hatira"
+      ],
+      "settings": [
+        "istanbul"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Eylembilim",
+      "slug": "eylembilim",
+      "originalTitle": "",
+      "firstYear": 1985,
+      "authors": [
+        "oguz-atay"
+      ],
+      "genres": [
+        "deneme"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yazmak-ve-yazarlik",
+        "aydin-sorunu"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Oyunlarla Yaşayanlar",
+      "slug": "oyunlarla-yasayanlar",
+      "originalTitle": "",
+      "firstYear": 1975,
+      "authors": [
+        "oguz-atay"
+      ],
+      "genres": [
+        "tiyatro"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yabancilasma",
+        "hayal-ve-gercek"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Korkuyu Beklerken",
+      "slug": "korkuyu-beklerken",
+      "originalTitle": "",
+      "firstYear": 1975,
+      "authors": [
+        "oguz-atay"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yalnizlik",
+        "yabancilasma",
+        "kaygi"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Tehlikeli Oyunlar",
+      "slug": "tehlikeli-oyunlar",
+      "originalTitle": "",
+      "firstYear": 1973,
+      "authors": [
+        "oguz-atay"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yabancilasma",
+        "hayal-ve-gercek",
+        "aydin-sorunu"
+      ],
+      "settings": [
+        "ankara"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Tutunamayanlar",
+      "slug": "tutunamayanlar",
+      "originalTitle": "",
+      "firstYear": 1972,
+      "authors": [
+        "oguz-atay"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [
+        "postmodernizm"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "yabancilasma",
+        "aydin-sorunu",
+        "uyumsuzluk"
+      ],
+      "settings": [
+        "ankara",
+        "istanbul"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Gurur ve Önyargı",
+      "slug": "gurur-ve-onyargi",
+      "originalTitle": "Pride and Prejudice",
+      "firstYear": 1813,
+      "authors": [
+        "jane-austen"
+      ],
+      "genres": [
+        "roman",
+        "ask-romani"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "evlilik",
+        "yoksulluk-ve-sinif"
+      ],
+      "settings": [
+        "ingiltere"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Jane Eyre",
+      "slug": "jane-eyre",
+      "originalTitle": "Jane Eyre",
+      "firstYear": 1847,
+      "authors": [
+        "charlotte-bronte"
+      ],
+      "genres": [
+        "roman",
+        "gelisim-romani",
+        "gotik"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "kadin",
+        "ask",
+        "ozgurluk"
+      ],
+      "settings": [
+        "ingiltere"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Yüzyüze",
+      "slug": "yuzyuze",
+      "originalTitle": "Лицом к лицу",
+      "firstYear": 1957,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "savas",
+        "vicdan",
+        "evlilik"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Sultanmurat",
+      "slug": "sultanmurat",
+      "originalTitle": "Ранние журавли",
+      "firstYear": 1975,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "cocukluk",
+        "savas",
+        "buyumek"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "İlk Öğretmenim",
+      "slug": "ilk-ogretmenim",
+      "originalTitle": "Первый учитель",
+      "firstYear": 1962,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "cocukluk",
+        "kadin",
+        "modernlesme"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Cengiz Han'a Küsen Bulut",
+      "slug": "cengiz-han-a-kusen-bulut",
+      "originalTitle": "Белое облако Чингисхана",
+      "firstYear": 1990,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "iktidar-ve-otorite",
+        "sadakat"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Elveda Gülsarı",
+      "slug": "elveda-gulsari",
+      "originalTitle": "Прощай, Гульсары!",
+      "firstYear": 1966,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "hayvanlar",
+        "yaslilik",
+        "toplumsal-elestiri"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Cemile",
+      "slug": "cemile",
+      "originalTitle": "Джамиля",
+      "firstYear": 1958,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "ozgurluk",
+        "gelenek"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Gün Olur Asra Bedel",
+      "slug": "gun-olur-asra-bedel",
+      "originalTitle": "И дольше века длится день",
+      "firstYear": 1980,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "hafiza-ve-hatira",
+        "gelenek",
+        "kimlik"
+      ],
+      "settings": [
+        "kazakistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Toprak Ana",
+      "slug": "toprak-ana",
+      "originalTitle": "Материнское поле",
+      "firstYear": 1963,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "annelik",
+        "savas",
+        "kayip-ve-yas"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Beyaz Gemi",
+      "slug": "beyaz-gemi",
+      "originalTitle": "Белый пароход",
+      "firstYear": 1970,
+      "authors": [
+        "cengiz-aytmatov"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "cocukluk",
+        "masumiyet",
+        "gelenek",
+        "doga"
+      ],
+      "settings": [
+        "kirgizistan"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Aylak Adam",
+      "slug": "aylak-adam",
+      "originalTitle": "",
+      "firstYear": 1959,
+      "authors": [
+        "yusuf-atilgan"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [
+        "bunalim-edebiyati"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "yalnizlik",
+        "yabancilasma",
+        "sehir"
+      ],
+      "settings": [
+        "istanbul"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "İçimizdeki Şeytan",
+      "slug": "icimizdeki-seytan",
+      "originalTitle": "",
+      "firstYear": 1940,
+      "authors": [
+        "sabahattin-ali"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "aydin-sorunu",
+        "vicdan"
+      ],
+      "settings": [
+        "istanbul"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Kuyucaklı Yusuf",
+      "slug": "kuyucakli-yusuf",
+      "originalTitle": "",
+      "firstYear": 1937,
+      "authors": [
+        "sabahattin-ali"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "tasra-ve-koy",
+        "adalet"
+      ],
+      "settings": [
+        "anadolu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Macellan",
+      "slug": "macellan",
+      "originalTitle": "Magellan",
+      "firstYear": 1938,
+      "authors": [
+        "stefan-zweig"
+      ],
+      "genres": [
+        "biyografi"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yolculuk",
+        "cesaret"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Yeraltından Notlar",
+      "slug": "yeraltindan-notlar",
+      "originalTitle": "Записки из подполья",
+      "firstYear": 1864,
+      "authors": [
+        "fyodor-dostoyevski"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yabancilasma",
+        "varolus"
+      ],
+      "settings": [
+        "st-petersburg"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Satranç",
+      "slug": "satranc",
+      "originalTitle": "Schachnovelle",
+      "firstYear": 1942,
+      "authors": [
+        "stefan-zweig"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "totaliterlik",
+        "delilik",
+        "esaret-ve-hapishane"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Çalıkuşu",
+      "slug": "calikusu",
+      "originalTitle": "",
+      "firstYear": 1922,
+      "authors": [
+        "resat-nuri-guntekin"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "kadin",
+        "tasra-ve-koy"
+      ],
+      "settings": [
+        "anadolu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Hayvan Çiftliği",
+      "slug": "hayvan-ciftligi",
+      "originalTitle": "Animal Farm",
+      "firstYear": 1945,
+      "authors": [
+        "george-orwell"
+      ],
+      "genres": [
+        "roman",
+        "alegorik-roman",
+        "satirik-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "totaliterlik",
+        "iktidar-ve-otorite",
+        "hayvanlar"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Kürk Mantolu Madonna",
+      "slug": "kurk-mantolu-madonna",
+      "originalTitle": "",
+      "firstYear": 1943,
+      "authors": [
+        "sabahattin-ali"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "yalnizlik"
+      ],
+      "settings": [
+        "berlin",
+        "ankara"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Suç ve Ceza",
+      "slug": "suc-ve-ceza",
+      "originalTitle": "Преступление и наказание",
+      "firstYear": 1866,
+      "authors": [
+        "fyodor-dostoyevski"
+      ],
+      "genres": [
+        "roman",
+        "psikolojik-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "suc-ve-ceza",
+        "vicdan",
+        "yoksulluk-ve-sinif"
+      ],
+      "settings": [
+        "st-petersburg"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Gazap Üzümleri",
+      "slug": "gazap-uzumleri",
+      "originalTitle": "The Grapes of Wrath",
+      "firstYear": 1939,
+      "authors": [
+        "john-steinbeck"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yoksulluk-ve-sinif",
+        "goc",
+        "aile"
+      ],
+      "settings": [
+        "amerika-birlesik-devletleri"
+      ],
+      "awards": [
+        {
+          "award": "pulitzer-odulu",
+          "year": 1940,
+          "category": "Roman"
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "title": "Martin Eden",
+      "slug": "martin-eden",
+      "originalTitle": "Martin Eden",
+      "firstYear": 1909,
+      "authors": [
+        "jack-london"
+      ],
+      "genres": [
+        "roman",
+        "otobiyografik-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yazmak-ve-yazarlik",
+        "yoksulluk-ve-sinif",
+        "ask"
+      ],
+      "settings": [
+        "san-francisco"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Sevgili Arsız Ölüm",
+      "slug": "sevgili-arsiz-olum",
+      "originalTitle": "",
+      "firstYear": 1983,
+      "authors": [
+        "latife-tekin"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [
+        "buyulu-gercekcilik"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "goc",
+        "tasra-ve-koy",
+        "aile"
+      ],
+      "settings": [
+        "anadolu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Kolera Günlerinde Aşk",
+      "slug": "kolera-gunlerinde-ask",
+      "originalTitle": "El amor en los tiempos del cólera",
+      "firstYear": 1985,
+      "authors": [
+        "gabriel-garcia-marquez"
+      ],
+      "genres": [
+        "roman",
+        "ask-romani"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "yaslilik",
+        "zaman"
+      ],
+      "settings": [
+        "kolombiya"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Yüzyıllık Yalnızlık",
+      "slug": "yuzyillik-yalnizlik",
+      "originalTitle": "Cien años de soledad",
+      "firstYear": 1967,
+      "authors": [
+        "gabriel-garcia-marquez"
+      ],
+      "genres": [
+        "roman",
+        "aile-romani"
+      ],
+      "periods": [
+        "buyulu-gercekcilik"
+      ],
+      "literaryTraditions": [],
+      "themes": [
+        "aile",
+        "yalnizlik",
+        "zaman"
+      ],
+      "settings": [
+        "kolombiya"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Albaya Mektup Yok",
+      "slug": "albaya-mektup-yok",
+      "originalTitle": "El coronel no tiene quien le escriba",
+      "firstYear": 1961,
+      "authors": [
+        "gabriel-garcia-marquez"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "yoksulluk-ve-sinif",
+        "yaslilik",
+        "umut"
+      ],
+      "settings": [
+        "kolombiya"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Bize Göre",
+      "slug": "bize-gore",
+      "originalTitle": "",
+      "firstYear": 1928,
+      "authors": [
+        "ahmet-hasim"
+      ],
+      "genres": [
+        "deneme"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "toplumsal-elestiri",
+        "sanat-ve-sanatci"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Hastalar ve Işıklar",
+      "slug": "hastalar-ve-isiklar",
+      "originalTitle": "",
+      "firstYear": 1967,
+      "authors": [
+        "rasim-ozdenoren"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "hastalik",
+        "inanc"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Cem: Tahtına Kavuşamayan Bir İmparator",
+      "slug": "cem-tahtina-kavusamayan-bir-imparator",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "hakan-kagan"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "iktidar-ve-otorite",
+        "surgun"
+      ],
+      "settings": [
+        "osmanli-imparatorlugu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Yeniçeri",
+      "slug": "yeniceri",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "hakan-kagan"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "savas",
+        "iktidar-ve-otorite"
+      ],
+      "settings": [
+        "osmanli-imparatorlugu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Âdem'den Önce",
+      "slug": "adem-den-once",
+      "originalTitle": "Before Adam",
+      "firstYear": 1907,
+      "authors": [
+        "jack-london"
+      ],
+      "genres": [
+        "roman",
+        "fantastik"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "hafiza-ve-hatira",
+        "hayatta-kalma"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Gül Yetiştiren Adam",
+      "slug": "gul-yetistiren-adam",
+      "originalTitle": "",
+      "firstYear": 1987,
+      "authors": [
+        "rasim-ozdenoren"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "inanc",
+        "kimlik",
+        "dogu-ve-bati"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Taif'te Ölüm",
+      "slug": "taif-te-olum",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "hifzi-topuz"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "surgun",
+        "iktidar-ve-otorite",
+        "olum"
+      ],
+      "settings": [
+        "osmanli-imparatorlugu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Günahın Rengi",
+      "slug": "gunahin-rengi",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "ahmed-gunbay-yildiz"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Çok Sesli Bir Ölüm",
+      "slug": "cok-sesli-bir-olum",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "rasim-ozdenoren"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "olum",
+        "inanc"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Aşkın Diyalektiği",
+      "slug": "askin-diyalektigi",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "rasim-ozdenoren"
+      ],
+      "genres": [
+        "hikaye"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "ask",
+        "inanc"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Hasan Sabbah: Cennet Fedaileri",
+      "slug": "hasan-sabbah-cennet-fedaileri",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "omer-riza-dogrul"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "inanc",
+        "iktidar-ve-otorite",
+        "siddet"
+      ],
+      "settings": [
+        "iran"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "İmparatorluğun Son Akşamı",
+      "slug": "imparatorlugun-son-aksami",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "hakan-kagan"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "iktidar-ve-otorite"
+      ],
+      "settings": [
+        "osmanli-imparatorlugu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Kırmızı Pazartesi",
+      "slug": "kirmizi-pazartesi",
+      "originalTitle": "Crónica de una muerte anunciada",
+      "firstYear": 1981,
+      "authors": [
+        "gabriel-garcia-marquez"
+      ],
+      "genres": [
+        "novella"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "olum",
+        "adalet",
+        "kader"
+      ],
+      "settings": [
+        "kolombiya"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Vezir Gambiti",
+      "slug": "vezir-gambiti",
+      "originalTitle": "The Queen's Gambit",
+      "firstYear": 1983,
+      "authors": [
+        "walter-tevis"
+      ],
+      "genres": [
+        "roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "bagimlilik",
+        "kadin",
+        "yalnizlik"
+      ],
+      "settings": [
+        "amerika-birlesik-devletleri"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Abdülaziz",
+      "slug": "abdulaziz",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "hakan-kagan"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "iktidar-ve-otorite"
+      ],
+      "settings": [
+        "istanbul",
+        "osmanli-imparatorlugu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Devlet Ana",
+      "slug": "devlet-ana",
+      "originalTitle": "",
+      "firstYear": 1967,
+      "authors": [
+        "kemal-tahir"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "iktidar-ve-otorite",
+        "ulus-ve-vatan"
+      ],
+      "settings": [
+        "anadolu"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Gizli Yapraklar",
+      "slug": "gizli-yapraklar",
+      "originalTitle": "",
+      "firstYear": null,
+      "authors": [
+        "v-c-andrews",
+        "andrew-neiderman"
+      ],
+      "genres": [
+        "roman",
+        "gerilim"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "aile"
+      ],
+      "settings": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Cerrah",
+      "slug": "cerrah",
+      "originalTitle": "The Surgeon",
+      "firstYear": 2001,
+      "authors": [
+        "tess-gerritsen"
+      ],
+      "genres": [
+        "roman",
+        "polisiye",
+        "gerilim"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "siddet",
+        "suc-ve-ceza"
+      ],
+      "settings": [
+        "amerika-birlesik-devletleri"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "title": "Alamut",
+      "slug": "alamut",
+      "originalTitle": "Alamut",
+      "firstYear": null,
+      "authors": [
+        "james-boschert"
+      ],
+      "genres": [
+        "roman",
+        "tarihi-roman"
+      ],
+      "periods": [],
+      "literaryTraditions": [],
+      "themes": [
+        "inanc",
+        "iktidar-ve-otorite"
+      ],
+      "settings": [
+        "iran"
+      ],
+      "awards": [],
+      "status": "published"
+    }
+  ]
+}

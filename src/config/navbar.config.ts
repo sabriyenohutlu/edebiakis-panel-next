@@ -5,6 +5,9 @@ import {
   MessageSquareMore,
   Package,
   Store,
+  Quote,
+  Feather,
+  UserRound,
 } from "lucide-react";
 
 export type NavbarNestItem = {
@@ -47,8 +50,8 @@ export const navbarItems: NavbarItem[] = [
   },
   {
     id: 2,
-    title: "Edebiyat Yazıları",
-    breadcrumpTitle: "Blog",
+    title:  "Yazılar",
+    breadcrumpTitle: "Edebiyat Yazıları",
     url: "/icerik-yonetimi/edebiyat-yazilari",
     icon: Boxes,
     nested: true,
@@ -68,7 +71,7 @@ export const navbarItems: NavbarItem[] = [
     title: "Kitap",
     url: "/icerik-yonetimi/kitap/inceleme",
     icon: Store,
-    breadcrumpTitle: "",
+    breadcrumpTitle: "Kitap",
     nested: true,
     nest: [
       {
@@ -90,8 +93,8 @@ export const navbarItems: NavbarItem[] = [
     id: 5,
     title: "Şiirler",
     url: "/icerik-yonetimi/siir",
-    breadcrumpTitle: "",
-    icon: Package,
+    breadcrumpTitle: "Şiirler",
+    icon: Feather,
     nested: true,
     nest: [
       {
@@ -104,23 +107,41 @@ export const navbarItems: NavbarItem[] = [
     notification: false,
     meta: { count: 134, label: "şiir" },
   },
-   {
+  {
     id: 6,
-    title: "Biyografiler",
-    url: "/biyografi/tum-biyografiler",
-    breadcrumpTitle: "",
-    icon: Package,
+    title: "Yazarlar",
+    url: "/icerik-yonetimi/biyografi",
+    breadcrumpTitle: "Yazarlar",
+    icon: UserRound,
     nested: true,
     nest: [
       {
         title: "Tüm Biyografiler",
-        url: "/biyografi/tum-biyografiler",
+        url: "/icerik-yonetimi/biyografi/tum-biyografiler",
         breadcrumpTitle: "Tüm Biyografiler",
       },
     ],
     localization: "navbar-content",
     notification: false,
     meta: { count: 134, label: "biyografi" },
+  },
+  {
+    id: 10,
+    title: "Alıntılar",
+    url: "/icerik-yonetimi/gunluk-soz",
+    breadcrumpTitle: "Günün Alıntısı",
+    icon: Quote,
+    nested: true,
+    nest: [
+      {
+        title: "Tüm Alıntılar",
+        url: "/icerik-yonetimi/gunluk-soz/tum-sozler",
+        breadcrumpTitle: "Tüm Alıntılar",
+      },
+    ],
+    localization: "navbar-content",
+    notification: false,
+    meta: { count: 0, label: "alıntı" },
   },
   {
     id: 7,
@@ -142,7 +163,7 @@ export const navbarItems: NavbarItem[] = [
     nested: false,
     localization: "navbar-content",
     notification: false,
-    meta: { count: 12, label: "tanımalamalar" },
+    meta: { count: 12, label: "tanımlama" },
   },
   {
     id: 9,
@@ -156,10 +177,36 @@ export const navbarItems: NavbarItem[] = [
     meta: { count: 5, label: "okunmamış mesaj" },
   },
 ];
+
+// Breadcrumb etiketleri: burada olmayan sayfaların adı adresten üretilir
+// ("yazi-ekle" → "Yazi Ekle"), bu yüzden Türkçe karakterli sayfalar buraya yazılır.
 export const routeLabels: Record<string, string> = {
   "/icerik-yonetimi/profil-ayarlari": "Profil Ayarları",
   "/icerik-yonetimi/genel-ayarlar": "Genel Ayarlar",
   "/icerik-yonetimi/genel-ayarlar/site-ayarlari": "Site Ayarları",
-  "/icerik-yonetimi/genel-ayarlar/editorler":     "Editörler",
-  "/icerik-yonetimi/bildirimler":"Bildirimler"
+  "/icerik-yonetimi/genel-ayarlar/editorler": "Editörler",
+  "/icerik-yonetimi/bildirimler": "Bildirimler",
+
+  // Edebiyat Yazıları
+  "/icerik-yonetimi/edebiyat-yazilari": "Edebiyat Yazıları",
+  "/icerik-yonetimi/edebiyat-yazilari/yazi-ekle": "Yeni Edebiyat Yazısı",
+
+  // Kitap
+  "/icerik-yonetimi/kitap": "Kitap",
+  "/icerik-yonetimi/kitap/inceleme": "Kitap İncelemeleri",
+  "/icerik-yonetimi/kitap/inceleme/inceleme-ekle": "Yeni İnceleme",
+  "/icerik-yonetimi/kitap/oneriler": "Kitap Önerileri",
+  "/icerik-yonetimi/kitap/oneriler/oneri-ekle": "Yeni Öneri",
+
+  // Şiir
+  "/icerik-yonetimi/siir": "Şiirler",
+  "/icerik-yonetimi/siir/siir-ekle": "Yeni Şiir",
+
+  // Yazar biyografileri
+  "/icerik-yonetimi/biyografi": "Yazarlar",
+  "/icerik-yonetimi/biyografi/biyografi-ekle": "Yeni Biyografi",
+
+  // Günün Alıntısı
+  "/icerik-yonetimi/gunluk-soz": "Günün Alıntısı",
+  "/icerik-yonetimi/gunluk-soz/soz-ekle": "Yeni Alıntı",
 };

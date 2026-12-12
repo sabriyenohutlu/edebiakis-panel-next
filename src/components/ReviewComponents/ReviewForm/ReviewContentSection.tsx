@@ -1,28 +1,22 @@
 // src/components/ReviewComponents/ReviewForm/ReviewContentSection.tsx
 "use client";
 
+import type { ReactNode } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import RichTextEditor from "@/components/editor/RichTextEditor";
 import SeoCard from "@/components/content/SeoCard";
-import {
-  CharCount,
-  FormField,
-  SectionCard,
-} from "@/components/content/form-parts";
+import { CharCount, FormField, SectionCard } from "@/components/content/form-parts";
 import { EXCERPT_LIMIT } from "@/lib/content-utils";
 import { cn } from "@/apilib/utils";
 import { SITE_SECTIONS } from "@/config/site-routes";
 import type { ReviewForm } from "./useReviewForm";
 
-export default function ReviewContentSection({ form }: { form: ReviewForm }) {
+// children: içerikle SEO arasına gelen bölüm (öneride kitap listesi)
+export default function ReviewContentSection({ form, children }: { form: ReviewForm; children?: ReactNode }) {
   const { values, errors, busy, selectedWork, isReview } = form;
-  const slugPrefix = isReview
-    ? SITE_SECTIONS.bookReview
-    : SITE_SECTIONS.bookRecommendation;
-  const slugValue = isReview
-    ? String(selectedWork?.slug ?? values.slug ?? "")
-    : values.slug;
+  const slugPrefix = isReview ? SITE_SECTIONS.bookReview : SITE_SECTIONS.bookRecommendation;
+  const slugValue = isReview ? String(selectedWork?.slug ?? values.slug ?? "") : values.slug;
 
   return (
     <>
@@ -38,16 +32,11 @@ export default function ReviewContentSection({ form }: { form: ReviewForm }) {
             onChange={(e) => form.setTitle(e.target.value)}
             placeholder={
               isReview
-                ? selectedWork
-                  ? `${selectedWork.title} üzerine bir inceleme`
-                  : "İncelemenin başlığı"
+                ? selectedWork ? `${selectedWork.title} üzerine bir inceleme` : "İncelemenin başlığı"
                 : "Örn. Rus Edebiyatına Başlamak İçin 5 Kitap"
             }
             disabled={busy}
-            className={cn(
-              "h-10 text-base font-medium",
-              errors.title && "border-destructive",
-            )}
+            className={cn("h-10 text-base font-medium", errors.title && "border-destructive")}
           />
         </FormField>
 
@@ -58,7 +47,7 @@ export default function ReviewContentSection({ form }: { form: ReviewForm }) {
           description={
             isReview
               ? "Eserden gelir; değiştirilemez"
-              : "Başlıktan otomatik oluşur, değiştirilebilir"
+              : "Başlıktan otomatik oluşur, değiştirilebilir. Sayı kullanmayın (rus-edebiyatina-baslamak-icin-kitaplar)"
           }
         >
           <div
@@ -84,55 +73,37 @@ export default function ReviewContentSection({ form }: { form: ReviewForm }) {
 
         <FormField
           label="Özet"
-          hint={
-            <CharCount
-              count={values.excerpt.length}
-              min={50}
-              max={EXCERPT_LIMIT}
-            />
-          }
+          hint={<CharCount count={values.excerpt.length} min={50} max={EXCERPT_LIMIT} />}
           error={errors.excerpt}
           description="Liste ve kartlarda görünür. Boşsa içeriğin başından otomatik oluşturulur."
         >
           <Textarea
             value={values.excerpt}
             onChange={(e) => form.setField("excerpt", e.target.value)}
-            placeholder={
-              form.autoExcerpt ||
-              (isReview ? "İncelemenin kısa özeti" : "Listenin kısa özeti")
-            }
+            placeholder={form.autoExcerpt || (isReview ? "İncelemenin kısa özeti" : "Listenin kısa özeti")}
             rows={4}
             disabled={busy}
-            className={cn(
-              "text-sm resize-none",
-              errors.excerpt && "border-destructive",
-            )}
+            className={cn("text-sm resize-none", errors.excerpt && "border-destructive")}
           />
         </FormField>
       </SectionCard>
 
       <FormField
-        label={isReview ? "İnceleme İçeriği" : "Giriş Metni"}
-        hint={
-          form.wordCount > 0
-            ? `${form.wordCount} kelime · ~${form.readingTime} dk okuma`
-            : undefined
-        }
+        label={isReview ? "İnceleme İçeriği" : "Öneri İçeriği"}
+        hint={form.wordCount > 0 ? `${form.wordCount} kelime · ~${form.readingTime} dk okuma` : undefined}
         error={errors.content}
       >
         <RichTextEditor
           value={values.content}
           onChange={form.setContent}
           onUploadImage={form.uploadContentImage}
-          placeholder={
-            isReview
-              ? "İncelemenizi buraya yazın..."
-              : "Listeyi tanıtan giriş metni..."
-          }
+          placeholder={isReview ? "İncelemenizi buraya yazın..." : "Öneri yazınızı buraya yazın..."}
           error={!!errors.content}
           disabled={busy}
         />
       </FormField>
+
+      {children}
 
       <SeoCard
         title={values.seoTitle}

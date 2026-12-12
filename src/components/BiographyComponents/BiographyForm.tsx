@@ -1,6 +1,6 @@
 // src/components/BiographyComponents/BiographyForm.tsx
 "use client";
-import { SITE_SECTIONS } from "@/config/site-routes";
+
 import Link from "next/link";
 import { AlertTriangle, Eye, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,19 +16,21 @@ import PostFormHeader from "@/components/content/PostFormHeader";
 import RelatedSocialCard from "@/components/content/RelatedSocialCard";
 import { CharCount, FormField, SectionCard } from "@/components/content/form-parts";
 import { EXCERPT_LIMIT } from "@/lib/content-utils";
+import { SITE_SECTIONS } from "@/config/site-routes";
 import { cn } from "@/apilib/utils";
-import AuthorSummary from "./AuthorSummary";
+import AuthorDefinitionCard from "./AuthorDefinitionCard";
 import { BIOGRAPHY_ROUTES, useBiographyForm, type BiographyForm } from "./useBiographyForm";
 
 export function BiographyFormLayout({ form }: { form: BiographyForm }) {
   const { values, errors, options, busy, selectedAuthor, cover } = form;
   const isEdit = form.mode === "edit";
   const canUsePhoto = !!selectedAuthor?.photoURL && !cover.file && cover.url !== selectedAuthor.photoURL;
+  const slugValue = String(selectedAuthor?.slug ?? values.slug ?? "");
 
   return (
     <div className="flex flex-col gap-5">
       <PostFormHeader
-        breadcrumb={`Biyografiler › ${isEdit ? "Düzenle" : "Yeni Biyografi"}`}
+        breadcrumb={`Yazarlar › ${isEdit ? "Düzenle" : "Yeni Biyografi"}`}
         title={isEdit ? form.post?.title || "Biyografiyi Düzenle" : "Yeni Biyografi"}
         status={form.post?.status}
         saving={form.saving}
@@ -56,18 +58,18 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] items-start">
         {/* ——— Sol ——— */}
         <div className="flex flex-col gap-5 min-w-0">
-          <SectionCard title="Biyografisi Yazılan Kişi">
+          <SectionCard title="Yazar">
             <FormField
-              label="Kişi"
+              label="Yazar"
               required
               error={errors.authorId}
               description={
                 <>
                   Listede yoksa{" "}
-                  <Link href="/icerik-yonetimi/tanimlamalar?tip=yazar" className="underline hover:text-foreground">
+                  <Link href="/icerik-yonetimi/tanimlamalar?tip=yazar" target="_blank" className="underline hover:text-foreground">
                     Tanımlamalar › Yazarlar
                   </Link>{" "}
-                  bölümünden ekleyin. Doğum, ölüm ve eser bilgileri oradan gelir.
+                  bölümünden ekleyin (yeni sekmede açılır).
                 </>
               }
             >
@@ -84,12 +86,10 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
               />
             </FormField>
 
-            <AuthorSummary authorId={values.authorId} />
-
             {form.otherBiographies.length > 0 && (
               <div className="flex gap-2 rounded-md border border-amber-300/60 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                               <p>
+                <p>
                   Bu kişinin biyografisi zaten var:{" "}
                   {form.otherBiographies.map((p, i) => (
                     <span key={p.id}>
@@ -103,6 +103,8 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
                 </p>
               </div>
             )}
+
+            <AuthorDefinitionCard form={form} />
           </SectionCard>
 
           <SectionCard title="Biyografi Bilgileri">
@@ -118,15 +120,15 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
               />
             </FormField>
 
-                        <FormField label="Slug" required error={errors.slug} description="Yazar tanımından gelir; değiştirilemez">
+            <FormField label="Slug" required error={errors.slug} description="Yazar tanımından gelir; değiştirilemez">
               <div className="flex items-center h-8 rounded-md border border-input overflow-hidden bg-muted/40">
                 <span className="px-2.5 text-xs text-muted-foreground bg-muted border-r border-input h-full flex items-center shrink-0">
                   {SITE_SECTIONS.biography}
                 </span>
                 <input
-                  value={String(selectedAuthor?.slug ?? values.slug ?? "")}
+                  value={slugValue}
                   readOnly
-                  placeholder="Önce kişiyi seçin"
+                  placeholder="Önce yazarı seçin"
                   className="flex-1 h-full px-2.5 text-sm bg-transparent outline-none font-mono"
                 />
               </div>
@@ -151,6 +153,7 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
 
           <FormField
             label="Biyografi İçeriği"
+            required
             hint={form.wordCount > 0 ? `${form.wordCount} kelime · ~${form.readingTime} dk okuma` : undefined}
             error={errors.content}
           >
@@ -171,7 +174,7 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
             onDescriptionChange={(v) => form.setField("metaDescription", v)}
             fallbackTitle={values.title}
             fallbackDescription={values.excerpt || form.autoExcerpt}
-             path={`${SITE_SECTIONS.biography}${values.slug || "yazar-adi"}`}
+            path={`${SITE_SECTIONS.biography}${slugValue || "yazar-adi"}`}
             disabled={busy}
           />
         </div>
@@ -210,6 +213,17 @@ export function BiographyFormLayout({ form }: { form: BiographyForm }) {
                 placeholder="Kategori seçin"
                 emptyText="Biyografi kategorisi bulunamadı"
                 error={!!errors.categoryId}
+                disabled={busy}
+              />
+            </FormField>
+            <FormField label="Temalar">
+              <Combobox
+                multiple
+                options={options.themes}
+                value={values.themeIds}
+                onChange={(v) => form.setField("themeIds", v)}
+                placeholder="Tema seçin"
+                emptyText="Tema bulunamadı"
                 disabled={busy}
               />
             </FormField>

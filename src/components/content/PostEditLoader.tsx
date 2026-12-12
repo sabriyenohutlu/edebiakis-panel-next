@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { getPost } from "@/services/post.service";
 import type { Post } from "@/types/post";
 import type { PostType } from "@/types/category";
+import { useBreadcrumbTitle } from "@/apilib/breadcrumb-labels";
 
 type Props = {
   postType: PostType;
@@ -23,6 +24,7 @@ export default function PostEditLoader({ postType, listUrl, notFoundText, childr
   const [post, setPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+    useBreadcrumbTitle(post?.title);
 
   useEffect(() => {
     if (!id) return;

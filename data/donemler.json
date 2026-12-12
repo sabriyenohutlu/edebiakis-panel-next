@@ -1,0 +1,831 @@
+{
+  "collection": "periods",
+  "matchBy": "slug",
+  "count": 72,
+  "note": "Sheet 'Dönem ve Akım' sekmesinden (revizyon 86). kind: period=Dönem, movement=Akım. parent: üst dönemin slug'ı. literaryTraditions: gelenek slug'ları (Edebiyat Gelenekleri sekmesindeki Ad → Slug). Kapsam (Türk/Dünya), Not ve Karar aktarılmaz; açıklama ve özellikler sheet'te yok, mevcut kayıtlarda korunur.",
+  "items": [
+    {
+      "name": "İslamiyet Öncesi Türk Edebiyatı",
+      "slug": "islamiyet-oncesi-turk-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Geçiş Dönemi Edebiyatı",
+      "slug": "gecis-donemi-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Divan Edebiyatı",
+      "slug": "divan-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Halk Edebiyatı",
+      "slug": "halk-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Tekke ve Tasavvuf Edebiyatı",
+      "slug": "tekke-ve-tasavvuf-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Tanzimat Edebiyatı",
+      "slug": "tanzimat-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1860,
+      "endYear": 1896,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Servet-i Fünun Edebiyatı",
+      "slug": "servet-i-funun-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1896,
+      "endYear": 1901,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Fecr-i Âti",
+      "slug": "fecr-i-ati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1909,
+      "endYear": 1912,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Milli Edebiyat",
+      "slug": "milli-edebiyat",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1911,
+      "endYear": 1923,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Cumhuriyet Dönemi Edebiyatı",
+      "slug": "cumhuriyet-donemi-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1923,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Çağdaş Türk Edebiyatı",
+      "slug": "cagdas-turk-edebiyati",
+      "kind": "period",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1980,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Sebk-i Hindi",
+      "slug": "sebk-i-hindi",
+      "kind": "movement",
+      "parent": "divan-edebiyati",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Mahallileşme",
+      "slug": "mahallilesme",
+      "kind": "movement",
+      "parent": "divan-edebiyati",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Türki-i Basit",
+      "slug": "turki-i-basit",
+      "kind": "movement",
+      "parent": "divan-edebiyati",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Beş Hececiler",
+      "slug": "bes-hececiler",
+      "kind": "movement",
+      "parent": "milli-edebiyat",
+      "startYear": 1917,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Yedi Meşaleciler",
+      "slug": "yedi-mesaleciler",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1928,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Memleket Edebiyatı",
+      "slug": "memleket-edebiyati",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Neoklasik Şiir",
+      "slug": "neoklasik-siir",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Saf (Öz) Şiir",
+      "slug": "saf-oz-siir",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Toplumcu Gerçekçilik",
+      "slug": "toplumcu-gercekcilik",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Garip Akımı",
+      "slug": "garip-akimi",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1941,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Hisarcılar",
+      "slug": "hisarcilar",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1950,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Maviciler",
+      "slug": "maviciler",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1952,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "İkinci Yeni",
+      "slug": "ikinci-yeni",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1955,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Köy Edebiyatı",
+      "slug": "koy-edebiyati",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1950,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Bunalım Edebiyatı",
+      "slug": "bunalim-edebiyati",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1950,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "1940 Kuşağı",
+      "slug": "1940-kusagi",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1940,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "1960 Kuşağı",
+      "slug": "1960-kusagi",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1960,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "1970 Kuşağı",
+      "slug": "1970-kusagi",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1970,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "1980 Kuşağı",
+      "slug": "1980-kusagi",
+      "kind": "movement",
+      "parent": "cumhuriyet-donemi-edebiyati",
+      "startYear": 1980,
+      "endYear": null,
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Antik Çağ Edebiyatı",
+      "slug": "antik-cag-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": -800,
+      "endYear": 476,
+      "literaryTraditions": [
+        "antik-yunan-edebiyati",
+        "latin-antik-roma-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Orta Çağ Edebiyatı",
+      "slug": "orta-cag-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 476,
+      "endYear": 1453,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Rönesans Edebiyatı",
+      "slug": "ronesans-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1400,
+      "endYear": 1600,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Elizabeth Dönemi Edebiyatı",
+      "slug": "elizabeth-donemi-edebiyati",
+      "kind": "period",
+      "parent": "ronesans-edebiyati",
+      "startYear": 1558,
+      "endYear": 1603,
+      "literaryTraditions": [
+        "ingiliz-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Aydınlanma Çağı Edebiyatı",
+      "slug": "aydinlanma-cagi-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1700,
+      "endYear": 1800,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Viktorya Dönemi Edebiyatı",
+      "slug": "viktorya-donemi-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1837,
+      "endYear": 1901,
+      "literaryTraditions": [
+        "ingiliz-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Rus Edebiyatının Altın Çağı",
+      "slug": "rus-edebiyatinin-altin-cagi",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1820,
+      "endYear": 1890,
+      "literaryTraditions": [
+        "rus-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Rus Edebiyatının Gümüş Çağı",
+      "slug": "rus-edebiyatinin-gumus-cagi",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1890,
+      "endYear": 1920,
+      "literaryTraditions": [
+        "rus-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Sovyet Dönemi Edebiyatı",
+      "slug": "sovyet-donemi-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1917,
+      "endYear": 1991,
+      "literaryTraditions": [
+        "rus-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Savaş Sonrası Edebiyatı",
+      "slug": "savas-sonrasi-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1945,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Çağdaş Dünya Edebiyatı",
+      "slug": "cagdas-dunya-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1980,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Klasisizm",
+      "slug": "klasisizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Stoacılık",
+      "slug": "stoacilik",
+      "kind": "movement",
+      "parent": "antik-cag-edebiyati",
+      "startYear": -300,
+      "endYear": null,
+      "literaryTraditions": [
+        "antik-yunan-edebiyati",
+        "latin-antik-roma-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Barok",
+      "slug": "barok",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1600,
+      "endYear": 1750,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Sturm und Drang",
+      "slug": "sturm-und-drang",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1767,
+      "endYear": 1785,
+      "literaryTraditions": [
+        "alman-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Romantizm",
+      "slug": "romantizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1790,
+      "endYear": 1850,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Karanlık Romantizm",
+      "slug": "karanlik-romantizm",
+      "kind": "movement",
+      "parent": "romantizm",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Realizm",
+      "slug": "realizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1850,
+      "endYear": 1900,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Natüralizm",
+      "slug": "naturalizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1870,
+      "endYear": 1900,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Parnasizm",
+      "slug": "parnasizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1866,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Sembolizm",
+      "slug": "sembolizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1886,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Empresyonizm",
+      "slug": "empresyonizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Ekspresyonizm",
+      "slug": "ekspresyonizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1905,
+      "endYear": 1925,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Fütürizm",
+      "slug": "futurizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1909,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Dadaizm",
+      "slug": "dadaizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1916,
+      "endYear": 1924,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Sürrealizm",
+      "slug": "surrealizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1924,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Modernizm",
+      "slug": "modernizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1900,
+      "endYear": 1945,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "İmgecilik",
+      "slug": "imgecilik",
+      "kind": "movement",
+      "parent": "modernizm",
+      "startYear": 1912,
+      "endYear": 1917,
+      "literaryTraditions": [
+        "amerikan-edebiyati",
+        "ingiliz-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Akmeizm",
+      "slug": "akmeizm",
+      "kind": "movement",
+      "parent": "rus-edebiyatinin-gumus-cagi",
+      "startYear": 1911,
+      "endYear": null,
+      "literaryTraditions": [
+        "rus-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Kayıp Kuşak",
+      "slug": "kayip-kusak",
+      "kind": "movement",
+      "parent": "modernizm",
+      "startYear": 1920,
+      "endYear": null,
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Harlem Rönesansı",
+      "slug": "harlem-ronesansi",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1920,
+      "endYear": null,
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Varoluşçuluk",
+      "slug": "varolusculuk",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1940,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Absürdizm",
+      "slug": "absurdizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Beat Kuşağı",
+      "slug": "beat-kusagi",
+      "kind": "movement",
+      "parent": "savas-sonrasi-edebiyati",
+      "startYear": 1950,
+      "endYear": null,
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "İtirafçı Şiir",
+      "slug": "itirafci-siir",
+      "kind": "movement",
+      "parent": "savas-sonrasi-edebiyati",
+      "startYear": 1959,
+      "endYear": null,
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Yeni Roman",
+      "slug": "yeni-roman",
+      "kind": "movement",
+      "parent": "savas-sonrasi-edebiyati",
+      "startYear": 1950,
+      "endYear": null,
+      "literaryTraditions": [
+        "fransiz-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Büyülü Gerçekçilik",
+      "slug": "buyulu-gercekcilik",
+      "kind": "movement",
+      "parent": "",
+      "startYear": null,
+      "endYear": null,
+      "literaryTraditions": [
+        "latin-amerika-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Latin Amerika Patlaması",
+      "slug": "latin-amerika-patlamasi",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1960,
+      "endYear": 1970,
+      "literaryTraditions": [
+        "latin-amerika-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Postmodernizm",
+      "slug": "postmodernizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1960,
+      "endYear": null,
+      "literaryTraditions": [],
+      "status": "published"
+    },
+    {
+      "name": "Minimalizm",
+      "slug": "minimalizm",
+      "kind": "movement",
+      "parent": "",
+      "startYear": 1970,
+      "endYear": null,
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Estetizm",
+      "slug": "estetizm",
+      "kind": "movement",
+      "parent": "viktorya-donemi-edebiyati",
+      "startYear": 1860,
+      "endYear": 1900,
+      "literaryTraditions": [
+        "ingiliz-edebiyati"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Edo Dönemi Edebiyatı",
+      "slug": "edo-donemi-edebiyati",
+      "kind": "period",
+      "parent": "",
+      "startYear": 1603,
+      "endYear": 1868,
+      "literaryTraditions": [
+        "japon-edebiyati"
+      ],
+      "status": "published"
+    }
+  ]
+}

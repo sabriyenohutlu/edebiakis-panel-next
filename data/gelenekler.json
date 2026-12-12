@@ -1,0 +1,222 @@
+{
+  "collection": "literaryTraditions",
+  "matchBy": "slug",
+  "count": 35,
+  "skippedRemove": [
+    "kurt-edebiyati",
+    "ibrani-ve-yidis-edebiyati"
+  ],
+  "note": "Sheet 'Edebiyat Gelenekleri' sekmesinden (revizyon 84). Karar 'Çıkar' olan 2 satır alınmadı. scope: country=Ülke, region=Bölge. Not ve Karar aktarılmaz; açıklama sheet'te yok, mevcut kayıtlarda korunur.",
+  "items": [
+    {
+      "name": "Türk Edebiyatı",
+      "slug": "turk-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Türk Dünyası Edebiyatı",
+      "slug": "turk-dunyasi-edebiyati",
+      "scope": "region",
+      "status": "published"
+    },
+    {
+      "name": "Rus Edebiyatı",
+      "slug": "rus-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Ukrayna Edebiyatı",
+      "slug": "ukrayna-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "İngiliz Edebiyatı",
+      "slug": "ingiliz-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "İrlanda Edebiyatı",
+      "slug": "irlanda-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Amerikan Edebiyatı",
+      "slug": "amerikan-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Kanada Edebiyatı",
+      "slug": "kanada-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Avustralya ve Yeni Zelanda Edebiyatı",
+      "slug": "avustralya-ve-yeni-zelanda-edebiyati",
+      "scope": "region",
+      "status": "published"
+    },
+    {
+      "name": "Fransız Edebiyatı",
+      "slug": "fransiz-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Alman Edebiyatı",
+      "slug": "alman-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Avusturya Edebiyatı",
+      "slug": "avusturya-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "İsviçre Edebiyatı",
+      "slug": "isvicre-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Çek Edebiyatı",
+      "slug": "cek-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Polonya Edebiyatı",
+      "slug": "polonya-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Macar Edebiyatı",
+      "slug": "macar-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Balkan Edebiyatı",
+      "slug": "balkan-edebiyati",
+      "scope": "region",
+      "status": "published"
+    },
+    {
+      "name": "Yunan Edebiyatı",
+      "slug": "yunan-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Antik Yunan Edebiyatı",
+      "slug": "antik-yunan-edebiyati",
+      "scope": "region",
+      "status": "published"
+    },
+    {
+      "name": "Latin (Antik Roma) Edebiyatı",
+      "slug": "latin-antik-roma-edebiyati",
+      "scope": "region",
+      "status": "published"
+    },
+    {
+      "name": "İtalyan Edebiyatı",
+      "slug": "italyan-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "İspanyol Edebiyatı",
+      "slug": "ispanyol-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Portekiz Edebiyatı",
+      "slug": "portekiz-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "İskandinav Edebiyatı",
+      "slug": "iskandinav-edebiyati",
+      "scope": "region",
+      "status": "published"
+    },
+    {
+      "name": "Hollanda Edebiyatı",
+      "slug": "hollanda-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Belçika Edebiyatı",
+      "slug": "belcika-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Latin Amerika Edebiyatı",
+      "slug": "latin-amerika-edebiyati",
+      "scope": "region",
+      "status": "published"
+    },
+    {
+      "name": "Arap Edebiyatı",
+      "slug": "arap-edebiyati",
+      "scope": "region",
+      "status": "published"
+    },
+    {
+      "name": "Fars Edebiyatı",
+      "slug": "fars-edebiyati",
+      "scope": "region",
+      "status": "published"
+    },
+    {
+      "name": "Hint Edebiyatı",
+      "slug": "hint-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Çin Edebiyatı",
+      "slug": "cin-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Japon Edebiyatı",
+      "slug": "japon-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Kore Edebiyatı",
+      "slug": "kore-edebiyati",
+      "scope": "country",
+      "status": "published"
+    },
+    {
+      "name": "Afrika Edebiyatı",
+      "slug": "afrika-edebiyati",
+      "scope": "region",
+      "status": "published"
+    },
+    {
+      "name": "Kafkas Edebiyatı",
+      "slug": "kafkas-edebiyati",
+      "scope": "region",
+      "status": "published"
+    }
+  ]
+}

@@ -24,9 +24,9 @@ export const BOOK_CONFIGS: Record<BookKind, BookPostConfig> = {
     titleSuffix: "üzerine bir inceleme",
      slugPrefix: SITE_SECTIONS.bookReview,
     routes: {
-      list: "/icerik-yonetimi/kitap/inceleme/tum-incelemeler",
-      create: "/icerik-yonetimi/kitap/inceleme/inceleme-ekle",
-      edit: (id) => `/icerik-yonetimi/kitap/inceleme/${id}/duzenle`,
+            list: "/icerik-yonetimi/kitap/oneri/tum-oneriler",
+      create: "/icerik-yonetimi/kitap/oneriler/oneri-ekle",   // ← "oneriler"
+      edit: (id) => `/icerik-yonetimi/kitap/oneri/${id}/duzenle`,
     },
   },
   recommendation: {

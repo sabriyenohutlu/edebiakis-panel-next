@@ -91,7 +91,7 @@ export default function ReviewSidebar({ form }: { form: ReviewForm }) {
       <SectionCard title="Ayarlar">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <Label htmlFor="isFeatured" className="text-xs font-medium">Öne çıkan inceleme</Label>
+                        <Label htmlFor="isFeatured" className="text-xs font-medium">Öne çıkan {form.config.singular.toLocaleLowerCase("tr")}</Label>
             <p className="text-[10px] text-muted-foreground mt-0.5">Ana sayfadaki öne çıkanlarda gösterilir</p>
           </div>
           <Switch

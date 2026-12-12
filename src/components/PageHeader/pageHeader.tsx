@@ -1,15 +1,15 @@
 "use client"
-import { getActiveMeta, getAddLabel, getAddUrl, getBreadcrumbs } from "@/apilib/breadcrumpUtils";
+import {  getAddLabel, getAddUrl, useActiveMeta, useBreadcrumbs } from "@/apilib/breadcrumpUtils";
 import { Home, List, Plus, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const PageHeader = () => {
   const pathname = usePathname();
-  const crumbs = getBreadcrumbs(pathname);
+  const crumbs = useBreadcrumbs(pathname);
   const isHome = pathname === "/icerik-yonetimi";
   const pageTitle = isHome ? "Panel" : (crumbs.at(-1)?.title ?? "");
-  const meta = getActiveMeta(pathname);
+  const meta = useActiveMeta(pathname);
   const addUrl = getAddUrl(pathname);
   const addLabel = getAddLabel(pathname);
 

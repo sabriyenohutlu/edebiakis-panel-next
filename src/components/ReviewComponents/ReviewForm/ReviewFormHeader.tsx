@@ -14,7 +14,7 @@ import type { ReviewForm } from "./useReviewForm";
 const spin = <Loader2 className="w-3.5 h-3.5 animate-spin" />;
 
 export default function ReviewFormHeader({ form }: { form: ReviewForm }) {
-  const { mode, post, saving, deleting, busy, uploadProgress, submitError } = form;
+  const { config, mode, post, saving, deleting, busy, uploadProgress, submitError } = form;
   const isEdit = mode === "edit";
   const wasPublished = post?.status === "published";
   const statusCfg = post ? postStatusConfig[post.status] : null;
@@ -23,10 +23,12 @@ export default function ReviewFormHeader({ form }: { form: ReviewForm }) {
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <p className="text-xs text-muted-foreground">Kitap İncelemeleri › {isEdit ? "Düzenle" : "Yeni İnceleme"}</p>
+          <p className="text-xs text-muted-foreground">
+            {config.plural} › {isEdit ? "Düzenle" : `Yeni ${config.singular}`}
+          </p>
           <div className="flex items-center gap-2">
             <h1 className="text-base font-semibold tracking-tight truncate">
-              {isEdit ? post?.title || "İncelemeyi Düzenle" : "Yeni Kitap İncelemesi"}
+              {isEdit ? post?.title || `${config.accusative} Düzenle` : config.newTitle}
             </h1>
             {statusCfg && (
               <span className={cn("inline-flex shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full", statusCfg.color)}>
@@ -52,7 +54,7 @@ export default function ReviewFormHeader({ form }: { form: ReviewForm }) {
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>İncelemeyi sil</AlertDialogTitle>
+                  <AlertDialogTitle>{config.accusative} sil</AlertDialogTitle>
                   <AlertDialogDescription>
                     <strong>{post?.title}</strong> kalıcı olarak silinecek. Bu işlem geri alınamaz.
                   </AlertDialogDescription>

@@ -134,8 +134,29 @@ export default function ReviewBookCard({ form }: { form: ReviewForm }) {
             <FormField label="Yazar" description="Eserden gelir">
               <InheritedChips ids={inherited.authorIds} names={names.authors} />
             </FormField>
-            <FormField label="Tür" description="Eserden gelir">
-              <InheritedChips ids={inherited.genreIds} names={names.genres} />
+                                   <FormField
+              label="Tür"
+              description={
+                inherited.genreIds.length
+                  ? "Eserden gelir"
+                  : selectedWork
+                    ? "Eserde tür yok. Seçtiğiniz tür eser kaydına yazılır"
+                    : undefined
+              }
+            >
+              {inherited.genreIds.length || !selectedWork ? (
+                <InheritedChips ids={inherited.genreIds} names={names.genres} />
+              ) : (
+                <Combobox
+                  multiple
+                  options={options.genres}
+                  value={values.genreIds}
+                  onChange={(v) => form.setField("genreIds", v)}
+                  placeholder="Tür seçin"
+                  emptyText="Tür bulunamadı"
+                  disabled={busy}
+                />
+              )}
             </FormField>
           </div>
 

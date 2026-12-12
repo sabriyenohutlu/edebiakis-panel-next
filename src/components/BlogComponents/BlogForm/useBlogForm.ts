@@ -1,6 +1,6 @@
 // src/components/BlogComponents/BlogForm/useBlogForm.ts
 "use client";
-import { PostRoutes } from "@/components/content/PostsTable";
+
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { subscribeCategories } from "@/services/category.service";
@@ -16,19 +16,15 @@ import {
 import { deleteImage, uploadImage, validateImage } from "@/services/storage.service";
 import { emptyImage, type ImageValue } from "@/components/ui/image-upload";
 import { META_DESC } from "@/components/content/SeoCard";
+import { useDefinitionDocs } from "@/lib/content-utils";
 import type { ComboboxOption } from "@/components/ui/combobox";
 import type { Category } from "@/types/category";
 import type { Post, PostStatus } from "@/types/post";
 
-// Liste sayfanın gerçek adresi; tablo linkleri de buradan okunuyor
+// Liste sayfasının gerçek adresi; tablo linkleri de buradan okunuyor
 export const LIST_URL = "/icerik-yonetimi/edebiyat-yazilari/tum-yazilar";
 export const EXCERPT_LIMIT = 300;
-export const BIOGRAPHY_ROUTES: PostRoutes = {
-  list: "/icerik-yonetimi/biyografi/tum-biyografiler",
-  create: "/icerik-yonetimi/biyografi/biyografi-ekle",
-  detail: (id) => `/icerik-yonetimi/biyografi/${id}`,
-  edit: (id) => `/icerik-yonetimi/biyografi/${id}/duzenle`,
-};
+
 // ——— Yardımcılar ———
 
 export function slugify(text: string) {
@@ -90,9 +86,12 @@ export type BlogFormValues = {
   seoTitle: string;
   metaDescription: string;
   categoryId: string | null;
+  periodIds: string[];
   tagIds: string[];
   themeIds: string[];
-  authorId: string | null;
+  authorIds: string[]; // İlgili yazarlar (çoklu)
+  workIds: string[];   // İlgili eserler
+  poemIds: string[];   // İlgili şiirler
   socialPostIds: string[];
   isFeatured: boolean;
 };
@@ -107,9 +106,12 @@ const initialValues: BlogFormValues = {
   seoTitle: "",
   metaDescription: "",
   categoryId: null,
+  periodIds: [],
   tagIds: [],
   themeIds: [],
-  authorId: null,
+  authorIds: [],
+  workIds: [],
+  poemIds: [],
   socialPostIds: [],
   isFeatured: false,
 };
@@ -127,9 +129,13 @@ function valuesFromPost(post: Post): BlogFormValues {
     metaDescription:
       post.seo?.description && post.seo.description !== autoMeta ? post.seo.description : "",
     categoryId: post.categoryId ?? null,
+    periodIds: post.periodIds ?? [],
     tagIds: post.tagIds ?? [],
     themeIds: post.themeIds ?? [],
-    authorId: post.authorId ?? null,
+    // Eski yazılarda tek yazar ve tek eser tutuluyordu; listeye çevrilir
+    authorIds: post.authorIds?.length ? post.authorIds : post.authorId ? [post.authorId] : [],
+    workIds: post.workIds?.length ? post.workIds : post.workId ? [post.workId] : [],
+    poemIds: post.poemIds ?? [],
     socialPostIds: post.socialPostIds ?? [],
     isFeatured: post.isFeatured ?? false,
   };
@@ -158,13 +164,36 @@ export function useBlogForm({ post }: { post?: Post } = {}) {
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
   const [submitError, setSubmitError] = useState("");
 
-  // Seçim listeleri
+  // ——— Seçim listeleri ———
   const [categories, setCategories] = useState<Category[]>([]);
   useEffect(() => subscribeCategories(setCategories, () => {}), []);
   const tagOptions = useDefinitionOptions("tags", "name");
   const themeOptions = useDefinitionOptions("themes", "name");
-  const authorOptions = useDefinitionOptions("authors", "fullName");
+  const periodOptions = useDefinitionOptions("periods", "name");
+  const workOptions = useDefinitionOptions("works", "title");
   const socialOptions = useDefinitionOptions("socialPosts", "title");
+
+  const authorDocs = useDefinitionDocs("authors");
+  const poemDocs = useDefinitionDocs("poems");
+
+  const authorOptions = useMemo<ComboboxOption[]>(
+    () =>
+      authorDocs
+        .map((a) => ({ value: a.id, label: String(a.fullName || "(adsız)") }))
+        .sort((a, b) => a.label.localeCompare(b.label, "tr")),
+    [authorDocs],
+  );
+
+  // Aynı adlı şiirler karışmasın diye şairin adı da yazılır
+  const poemOptions = useMemo<ComboboxOption[]>(() => {
+    const names = new Map(authorDocs.map((a) => [a.id, String(a.fullName ?? "")]));
+    return poemDocs
+      .map((p) => {
+        const poet = names.get(String(p.authorId ?? ""));
+        return { value: p.id, label: `${String(p.title || "(adsız)")}${poet ? ` — ${poet}` : ""}` };
+      })
+      .sort((a, b) => a.label.localeCompare(b.label, "tr"));
+  }, [poemDocs, authorDocs]);
 
   const categoryOptions = useMemo<ComboboxOption[]>(() => {
     return categories
@@ -242,7 +271,9 @@ export function useBlogForm({ post }: { post?: Post } = {}) {
     return Object.keys(e).length === 0;
   };
 
-     const submit = async (status: PostStatus) => {
+  // ——— Kaydetme ———
+
+  const submit = async (status: PostStatus) => {
     if (!validate(status)) {
       setSubmitError("Lütfen işaretli alanları kontrol edin.");
       return;
@@ -291,9 +322,14 @@ export function useBlogForm({ post }: { post?: Post } = {}) {
           description: values.metaDescription.trim() || makeExcerpt(excerpt, META_DESC.max),
         },
         categoryId: values.categoryId,
-        authorId: values.authorId,
+        periodIds: values.periodIds,
         tagIds: values.tagIds,
         themeIds: values.themeIds,
+        // İlgili kayıtlar; authorId eski ekranlar ve sorgular için ilk yazarla doldurulur
+        authorIds: values.authorIds,
+        authorId: values.authorIds[0] ?? null,
+        workIds: values.workIds,
+        poemIds: values.poemIds,
         socialPostIds: values.socialPostIds,
         status,
         isFeatured: values.isFeatured,
@@ -352,9 +388,12 @@ export function useBlogForm({ post }: { post?: Post } = {}) {
     autoExcerpt,
     options: {
       categories: categoryOptions,
+      periods: periodOptions,
       tags: tagOptions,
       themes: themeOptions,
       authors: authorOptions,
+      works: workOptions,
+      poems: poemOptions,
       social: socialOptions,
     },
     setField,

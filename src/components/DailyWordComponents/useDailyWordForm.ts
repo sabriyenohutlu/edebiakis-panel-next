@@ -23,10 +23,21 @@ export const DAILY_WORD_ROUTES: PostRoutes = {
 
 export const QUOTE_LIMIT = 500;
 
+const today = () => new Date().toLocaleDateString("sv-SE"); // "YYYY-MM-DD" (yerel gün)
+
+// Yayında ama gösterim günü ileride olan alıntı "Planlandı" sayılır
+export function quoteStatus(post: Pick<Post, "status" | "displayDate">) {
+  if (post.status === "published" && post.displayDate && post.displayDate > today()) {
+    return { key: "scheduled", label: "Planlandı" } as const;
+  }
+  return null;
+}
+
 export type DailyWordValues = {
   text: string;
   authorId: string | null;
   workId: string | null;
+  translator: string;
   displayDate: string; // "YYYY-MM-DD" veya ""
   categoryId: string | null;
   tagIds: string[];
@@ -38,7 +49,7 @@ export type DailyWordValues = {
 type Errors = Partial<Record<keyof DailyWordValues, string>>;
 
 const emptyValues: DailyWordValues = {
-  text: "", authorId: null, workId: null, displayDate: "",
+  text: "", authorId: null, workId: null, translator: "", displayDate: "",
   categoryId: null, tagIds: [], themeIds: [], socialPostIds: [], isFeatured: false,
 };
 
@@ -46,6 +57,7 @@ const valuesFromPost = (post: Post): DailyWordValues => ({
   text: post.content ?? "",
   authorId: post.authorId ?? null,
   workId: post.workId ?? null,
+  translator: post.translator ?? "",
   displayDate: post.displayDate ?? "",
   categoryId: post.categoryId ?? null,
   tagIds: post.tagIds ?? [],
@@ -53,6 +65,8 @@ const valuesFromPost = (post: Post): DailyWordValues => ({
   socialPostIds: post.socialPostIds ?? [],
   isFeatured: post.isFeatured ?? false,
 });
+
+const asList = (v: unknown) => (Array.isArray(v) ? (v as string[]) : []);
 
 export function useDailyWordForm({ post }: { post?: Post } = {}) {
   const router = useRouter();
@@ -76,11 +90,11 @@ export function useDailyWordForm({ post }: { post?: Post } = {}) {
   const themeOptions = useDefinitionOptions("themes", "name");
   const socialOptions = useDefinitionOptions("socialPosts", "title");
 
-  // Yazar seçiliyse sadece onun eserleri
+  // Yazar seçiliyse önce onun eserleri; yazar boşsa tüm eserler (eser seçilince yazar dolar)
   const workOptions = useMemo(
     () =>
       toOptions(
-        values.authorId ? workDocs.filter((w) => (w.authorIds ?? []).includes(values.authorId)) : workDocs,
+        values.authorId ? workDocs.filter((w) => asList(w.authorIds).includes(values.authorId!)) : workDocs,
         "title",
       ),
     [workDocs, values.authorId],
@@ -97,29 +111,59 @@ export function useDailyWordForm({ post }: { post?: Post } = {}) {
     [categories],
   );
 
+  // Tek alıntı kategorisi varsa kendiliğinden seçilir
+  useEffect(() => {
+    if (!values.categoryId && categoryOptions.length === 1) {
+      setValues((prev) => ({ ...prev, categoryId: categoryOptions[0].value }));
+    }
+  }, [categoryOptions, values.categoryId]);
+
+  const selectedWork = workDocs.find((w) => w.id === values.workId) ?? null;
   const authorName = authorDocs.find((a) => a.id === values.authorId)?.fullName as string | undefined;
-  const workTitle = workDocs.find((w) => w.id === values.workId)?.title as string | undefined;
+  const workTitle = selectedWork?.title as string | undefined;
+  // Eserin tanımındaki çevirmenler öneri olarak
+  const translatorSuggestions = asList(selectedWork?.translators);
 
   // ——— Alan güncelleme ———
+  const clearError = (key: keyof DailyWordValues) =>
+    setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
+
   const setField = <K extends keyof DailyWordValues>(key: K, value: DailyWordValues[K]) => {
     setValues((prev) => ({ ...prev, [key]: value }));
-    setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
+    clearError(key);
   };
 
   // Yazar değişince, yeni yazara ait olmayan eser seçimini temizle
   const setAuthor = (authorId: string | null) => {
     setValues((prev) => {
       const work = workDocs.find((w) => w.id === prev.workId);
-      const keepWork = !authorId || !work || (work.authorIds ?? []).includes(authorId);
+      const keepWork = !authorId || !work || asList(work.authorIds).includes(authorId);
       return { ...prev, authorId, workId: keepWork ? prev.workId : null };
     });
+    clearError("authorId");
+  };
+
+  // Eser seçilince yazar eserden dolar; tek çevirmen varsa o da önerilir
+  const setWork = (workId: string | null) => {
+    const work = workDocs.find((w) => w.id === workId);
+    const authors = asList(work?.authorIds);
+    const translators = asList(work?.translators);
+    setValues((prev) => ({
+      ...prev,
+      workId,
+      authorId: work && !authors.includes(prev.authorId ?? "") ? authors[0] ?? prev.authorId : prev.authorId,
+      translator: prev.translator || (translators.length === 1 ? translators[0] : ""),
+    }));
+    clearError("workId");
+    clearError("authorId");
   };
 
   // ——— Doğrulama ———
   const validate = (status: PostStatus) => {
     const e: Errors = {};
-    if (!values.text.trim()) e.text = "Söz zorunludur";
-    else if (values.text.length > QUOTE_LIMIT) e.text = `Söz en fazla ${QUOTE_LIMIT} karakter olabilir`;
+    if (!values.text.trim()) e.text = "Alıntı metni zorunludur";
+    else if (values.text.length > QUOTE_LIMIT) e.text = `Alıntı en fazla ${QUOTE_LIMIT} karakter olabilir`;
+    if (!values.authorId) e.authorId = "Yazarı seçin";
     if (status !== "draft" && !values.categoryId) e.categoryId = "Kategori seçin";
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -137,7 +181,7 @@ export function useDailyWordForm({ post }: { post?: Post } = {}) {
       setSubmitError("");
 
       if (values.displayDate && status !== "draft" && (await isDisplayDateTaken(values.displayDate, post?.id))) {
-        setErrors((prev) => ({ ...prev, displayDate: "Bu güne başka bir söz atanmış" }));
+        setErrors((prev) => ({ ...prev, displayDate: "Bu güne başka bir alıntı atanmış" }));
         setSubmitError("Lütfen işaretli alanları kontrol edin.");
         return;
       }
@@ -148,18 +192,19 @@ export function useDailyWordForm({ post }: { post?: Post } = {}) {
       const data: PostInput = {
         post_type: "quote",
         title: short,
-        slug: post?.slug ?? `soz-${postId.toLowerCase()}`,
+        slug: post?.slug ?? `alinti-${postId.toLowerCase()}`,
         excerpt: text,
-        content: text, // Söz düz metin olarak tutulur
+        content: text, // Alıntı düz metin olarak tutulur
         coverURL: null,
         coverPath: null,
         coverAlt: null,
         seo: {
           title: authorName ? `${short} — ${authorName}` : short,
-          description: makeExcerpt(text, 160),
+          description: makeExcerpt(text, 155),
         },
         authorId: values.authorId,
         workId: values.workId,
+        translator: values.translator.trim() || null,
         displayDate: values.displayDate || null,
         categoryId: values.categoryId,
         tagIds: values.tagIds,
@@ -175,7 +220,7 @@ export function useDailyWordForm({ post }: { post?: Post } = {}) {
 
       router.push(DAILY_WORD_ROUTES.detail(postId));
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Söz kaydedilemedi");
+      setSubmitError(err instanceof Error ? err.message : "Alıntı kaydedilemedi");
     } finally {
       setSaving(null);
     }
@@ -188,7 +233,7 @@ export function useDailyWordForm({ post }: { post?: Post } = {}) {
       await deletePost(post);
       router.push(DAILY_WORD_ROUTES.list);
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Söz silinemedi");
+      setSubmitError(err instanceof Error ? err.message : "Alıntı silinemedi");
       setDeleting(false);
     }
   };
@@ -205,6 +250,7 @@ export function useDailyWordForm({ post }: { post?: Post } = {}) {
     submitError,
     authorName,
     workTitle,
+    translatorSuggestions,
     options: {
       authors: authorOptions,
       works: workOptions,
@@ -215,6 +261,7 @@ export function useDailyWordForm({ post }: { post?: Post } = {}) {
     },
     setField,
     setAuthor,
+    setWork,
     submit,
     remove,
     cancel: () => router.push(post ? DAILY_WORD_ROUTES.detail(post.id) : DAILY_WORD_ROUTES.list),

@@ -1,0 +1,751 @@
+{
+  "collection": "themes",
+  "matchBy": "slug",
+  "count": 91,
+  "note": "Sheet 'Tema' sekmesinden (revizyon 84). İlişkili Temalar adlardan sluga çevrildi. Grup ve Not aktarılmaz. Sheet'te açıklama sütunu yok: mevcut kayıtların açıklaması korunur.",
+  "items": [
+    {
+      "name": "Aşk",
+      "slug": "ask",
+      "relatedThemes": [
+        "tutku",
+        "ozlem",
+        "ayrilik",
+        "kiskanclik"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Tutku",
+      "slug": "tutku",
+      "relatedThemes": [
+        "kiskanclik",
+        "bagimlilik"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Özlem",
+      "slug": "ozlem",
+      "relatedThemes": [
+        "ayrilik",
+        "hafiza-ve-hatira"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Ayrılık",
+      "slug": "ayrilik",
+      "relatedThemes": [
+        "kayip-ve-yas"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Kıskançlık",
+      "slug": "kiskanclik",
+      "relatedThemes": [
+        "ofke",
+        "ihanet"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Pişmanlık",
+      "slug": "pismanlik",
+      "relatedThemes": [
+        "hafiza-ve-hatira",
+        "vicdan",
+        "suc-ve-ceza"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Korku",
+      "slug": "korku",
+      "relatedThemes": [
+        "kaygi",
+        "olum"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Öfke",
+      "slug": "ofke",
+      "relatedThemes": [
+        "intikam",
+        "siddet"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Umut",
+      "slug": "umut",
+      "relatedThemes": [
+        "umutsuzluk",
+        "mutluluk",
+        "hayatta-kalma"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Umutsuzluk",
+      "slug": "umutsuzluk",
+      "relatedThemes": [
+        "huzun-ve-melankoli",
+        "yalnizlik",
+        "intihar"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Mutluluk",
+      "slug": "mutluluk",
+      "relatedThemes": [
+        "anlam-arayisi"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Hüzün ve Melankoli",
+      "slug": "huzun-ve-melankoli",
+      "relatedThemes": [
+        "kayip-ve-yas",
+        "yalnizlik"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Kayıp ve Yas",
+      "slug": "kayip-ve-yas",
+      "relatedThemes": [
+        "olum"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Merhamet",
+      "slug": "merhamet",
+      "relatedThemes": [
+        "fedakarlik",
+        "vicdan",
+        "iyilik-ve-kotuluk"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Kibir",
+      "slug": "kibir",
+      "relatedThemes": [
+        "hirs-ve-para",
+        "iktidar-ve-otorite"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Kaygı",
+      "slug": "kaygi",
+      "relatedThemes": [
+        "ruh-sagligi"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Yalnızlık",
+      "slug": "yalnizlik",
+      "relatedThemes": [
+        "yabancilasma",
+        "uyumsuzluk"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Yabancılaşma",
+      "slug": "yabancilasma",
+      "relatedThemes": [
+        "varolus",
+        "kimlik",
+        "uyumsuzluk"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Varoluş",
+      "slug": "varolus",
+      "relatedThemes": [
+        "anlam-arayisi",
+        "olum",
+        "felsefe"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Anlam Arayışı",
+      "slug": "anlam-arayisi",
+      "relatedThemes": [
+        "ruhsal-yolculuk",
+        "inanc"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Kimlik",
+      "slug": "kimlik",
+      "relatedThemes": [
+        "aidiyet",
+        "kadin"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Aidiyet",
+      "slug": "aidiyet",
+      "relatedThemes": [
+        "goc",
+        "surgun",
+        "ev-ve-yuva"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Uyumsuzluk",
+      "slug": "uyumsuzluk",
+      "relatedThemes": [
+        "aydin-sorunu"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Ölüm",
+      "slug": "olum",
+      "relatedThemes": [
+        "zaman",
+        "hastalik",
+        "intihar"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Zaman",
+      "slug": "zaman",
+      "relatedThemes": [
+        "hafiza-ve-hatira",
+        "yaslilik"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Hafıza ve Hatıra",
+      "slug": "hafiza-ve-hatira",
+      "relatedThemes": [
+        "cocukluk"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Kader",
+      "slug": "kader",
+      "relatedThemes": [
+        "inanc"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Delilik",
+      "slug": "delilik",
+      "relatedThemes": [
+        "bilinc-ve-bilincalti",
+        "ruh-sagligi"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Bilinç ve Bilinçaltı",
+      "slug": "bilinc-ve-bilincalti",
+      "relatedThemes": [
+        "ruya"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Hayal ve Gerçek",
+      "slug": "hayal-ve-gercek",
+      "relatedThemes": [
+        "ruya"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Rüya",
+      "slug": "ruya",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Hastalık",
+      "slug": "hastalik",
+      "relatedThemes": [
+        "ruh-sagligi"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Bağımlılık",
+      "slug": "bagimlilik",
+      "relatedThemes": [
+        "ruh-sagligi"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Masumiyet",
+      "slug": "masumiyet",
+      "relatedThemes": [
+        "cocukluk",
+        "buyumek"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Ruh Sağlığı",
+      "slug": "ruh-sagligi",
+      "relatedThemes": [
+        "intihar"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "İntihar",
+      "slug": "intihar",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Hayatta Kalma",
+      "slug": "hayatta-kalma",
+      "relatedThemes": [
+        "savas",
+        "doga"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Ruhsal Yolculuk",
+      "slug": "ruhsal-yolculuk",
+      "relatedThemes": [
+        "din-ve-tasavvuf",
+        "yolculuk"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Aile",
+      "slug": "aile",
+      "relatedThemes": [
+        "annelik",
+        "baba-ve-ogul",
+        "evlilik",
+        "ev-ve-yuva"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Annelik",
+      "slug": "annelik",
+      "relatedThemes": [
+        "fedakarlik",
+        "kadin"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Baba ve Oğul",
+      "slug": "baba-ve-ogul",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Evlilik",
+      "slug": "evlilik",
+      "relatedThemes": [
+        "ihanet",
+        "kadin",
+        "sadakat"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Dostluk",
+      "slug": "dostluk",
+      "relatedThemes": [
+        "ihanet",
+        "sadakat"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "İhanet",
+      "slug": "ihanet",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Fedakârlık",
+      "slug": "fedakarlik",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Kadın",
+      "slug": "kadin",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Sadakat",
+      "slug": "sadakat",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Vicdan",
+      "slug": "vicdan",
+      "relatedThemes": [
+        "suc-ve-ceza",
+        "adalet"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Suç ve Ceza",
+      "slug": "suc-ve-ceza",
+      "relatedThemes": [
+        "adalet",
+        "esaret-ve-hapishane"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Adalet",
+      "slug": "adalet",
+      "relatedThemes": [
+        "intikam",
+        "iktidar-ve-otorite"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "İyilik ve Kötülük",
+      "slug": "iyilik-ve-kotuluk",
+      "relatedThemes": [
+        "inanc",
+        "erdem"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Özgürlük",
+      "slug": "ozgurluk",
+      "relatedThemes": [
+        "totaliterlik",
+        "esaret-ve-hapishane"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Cesaret",
+      "slug": "cesaret",
+      "relatedThemes": [
+        "erdem",
+        "savas"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "İntikam",
+      "slug": "intikam",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "İnanç",
+      "slug": "inanc",
+      "relatedThemes": [
+        "din-ve-tasavvuf"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Din ve Tasavvuf",
+      "slug": "din-ve-tasavvuf",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Hırs ve Para",
+      "slug": "hirs-ve-para",
+      "relatedThemes": [
+        "yoksulluk-ve-sinif"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Erdem",
+      "slug": "erdem",
+      "relatedThemes": [
+        "felsefe"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Savaş",
+      "slug": "savas",
+      "relatedThemes": [
+        "holokost",
+        "siddet",
+        "ulus-ve-vatan"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Göç",
+      "slug": "goc",
+      "relatedThemes": [
+        "surgun",
+        "yolculuk"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Sürgün",
+      "slug": "surgun",
+      "relatedThemes": [
+        "esaret-ve-hapishane"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "İktidar ve Otorite",
+      "slug": "iktidar-ve-otorite",
+      "relatedThemes": [
+        "totaliterlik",
+        "burokrasi"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Totaliterlik",
+      "slug": "totaliterlik",
+      "relatedThemes": [
+        "teknoloji-ve-insan",
+        "holokost"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Bürokrasi",
+      "slug": "burokrasi",
+      "relatedThemes": [
+        "toplumsal-elestiri"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Yoksulluk ve Sınıf",
+      "slug": "yoksulluk-ve-sinif",
+      "relatedThemes": [
+        "toplumsal-elestiri",
+        "tasra-ve-koy"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Doğu ve Batı",
+      "slug": "dogu-ve-bati",
+      "relatedThemes": [
+        "modernlesme",
+        "gelenek",
+        "aydin-sorunu"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Modernleşme",
+      "slug": "modernlesme",
+      "relatedThemes": [
+        "gelenek",
+        "sehir"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Gelenek",
+      "slug": "gelenek",
+      "relatedThemes": [
+        "tasra-ve-koy"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Aydın Sorunu",
+      "slug": "aydin-sorunu",
+      "relatedThemes": [
+        "toplumsal-elestiri"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Toplumsal Eleştiri",
+      "slug": "toplumsal-elestiri",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Teknoloji ve İnsan",
+      "slug": "teknoloji-ve-insan",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Esaret ve Hapishane",
+      "slug": "esaret-ve-hapishane",
+      "relatedThemes": [
+        "holokost"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Holokost",
+      "slug": "holokost",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Şiddet",
+      "slug": "siddet",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Ulus ve Vatan",
+      "slug": "ulus-ve-vatan",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Şehir",
+      "slug": "sehir",
+      "relatedThemes": [
+        "tasra-ve-koy"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Taşra ve Köy",
+      "slug": "tasra-ve-koy",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Doğa",
+      "slug": "doga",
+      "relatedThemes": [
+        "deniz",
+        "hayvanlar"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Deniz",
+      "slug": "deniz",
+      "relatedThemes": [
+        "yolculuk"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Yolculuk",
+      "slug": "yolculuk",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Ev ve Yuva",
+      "slug": "ev-ve-yuva",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Hayvanlar",
+      "slug": "hayvanlar",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Çocukluk",
+      "slug": "cocukluk",
+      "relatedThemes": [
+        "genclik",
+        "buyumek"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Gençlik",
+      "slug": "genclik",
+      "relatedThemes": [
+        "buyumek"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Yaşlılık",
+      "slug": "yaslilik",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Büyümek",
+      "slug": "buyumek",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Sanat ve Sanatçı",
+      "slug": "sanat-ve-sanatci",
+      "relatedThemes": [
+        "yazmak-ve-yazarlik"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Yazmak ve Yazarlık",
+      "slug": "yazmak-ve-yazarlik",
+      "relatedThemes": [
+        "dil-ve-anlati",
+        "kitaplar-ve-okuma"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Dil ve Anlatı",
+      "slug": "dil-ve-anlati",
+      "relatedThemes": [
+        "kitaplar-ve-okuma"
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Felsefe",
+      "slug": "felsefe",
+      "relatedThemes": [],
+      "status": "published"
+    },
+    {
+      "name": "Kitaplar ve Okuma",
+      "slug": "kitaplar-ve-okuma",
+      "relatedThemes": [],
+      "status": "published"
+    }
+  ]
+}

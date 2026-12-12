@@ -39,6 +39,7 @@ import {
   type DefinitionDoc,
 } from "@/services/definitions.service";
 import type { LiteraryDate } from "@/types/definitions";
+import { useBreadcrumbTitle } from "@/apilib/breadcrumb-labels";
 
 const BASE_URL = "/icerik-yonetimi/tanimlamalar";
 const MONTHS = [
@@ -1036,6 +1037,7 @@ function DefinitionForm({
   initialDoc: DefinitionDoc | null;
 }) {
   const router = useRouter();
+    useBreadcrumbTitle(mode === "edit" ? String(initialDoc?.[config.labelField] ?? "") : null);
   const backUrl = `${BASE_URL}?tip=${config.key}`;
 
   const [values, setValues] = useState<FormValues>(() =>

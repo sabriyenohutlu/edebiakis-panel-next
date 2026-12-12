@@ -3,7 +3,14 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUp, BookOpen, Feather, GripVertical, Trash2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  BookOpen,
+  Feather,
+  GripVertical,
+  Trash2,
+} from "lucide-react";
 import { Combobox } from "@/components/ui/combobox";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -17,28 +24,52 @@ const NOTE_MAX = 400;
 
 function Chips({ ids, names }: { ids: string[]; names: Map<string, string> }) {
   const items = ids.map((id) => names.get(id)).filter(Boolean) as string[];
-  if (items.length === 0) return <p className="text-xs text-muted-foreground">Kitap ekleyince otomatik dolar</p>;
+  if (items.length === 0)
+    return (
+      <p className="text-xs text-muted-foreground">
+        Kitap ekleyince otomatik dolar
+      </p>
+    );
   return (
     <div className="flex flex-wrap gap-1.5">
       {items.map((n) => (
-        <span key={n} className="text-[11px] rounded-full bg-muted px-2 py-0.5">{n}</span>
+        <span key={n} className="text-[11px] rounded-full bg-muted px-2 py-0.5">
+          {n}
+        </span>
       ))}
     </div>
   );
 }
 
-export default function RecommendationItemsCard({ form }: { form: ReviewForm }) {
-  const { values, errors, options, busy, names, resolvedItems, suggestion, touched } = form;
+export default function RecommendationItemsCard({
+  form,
+}: {
+  form: ReviewForm;
+}) {
+  const {
+    values,
+    errors,
+    options,
+    busy,
+    names,
+    resolvedItems,
+    suggestion,
+    touched,
+  } = form;
   const [addType, setAddType] = useState<"work" | "poem">("work");
   const [dragIndex, setDragIndex] = useState<number | null>(null);
 
-  const numbered = !values.listFormat || NUMBERED_FORMATS.includes(values.listFormat);
+  const numbered =
+    !values.listFormat || NUMBERED_FORMATS.includes(values.listFormat);
   const added = new Set(values.items.map((i) => `${i.type}:${i.id}`));
-  const addOptions = (addType === "work" ? options.works : options.poems).filter(
-    (o) => !added.has(`${addType}:${o.value}`),
-  );
+  const addOptions = (
+    addType === "work" ? options.works : options.poems
+  ).filter((o) => !added.has(`${addType}:${o.value}`));
 
-  const suggestedHint = (key: "periodIds" | "literaryTraditionIds", suggested: string[]) =>
+  const suggestedHint = (
+    key: "periodIds" | "literaryTraditionIds",
+    suggested: string[],
+  ) =>
     !touched[key] && suggested.length > 0
       ? "Listedeki kitapların hepsinde ortak olduğu için önerildi"
       : "İsteğe bağlı. Seçilen kitapların hepsinde ortaksa kendiliğinden dolar";
@@ -54,10 +85,15 @@ export default function RecommendationItemsCard({ form }: { form: ReviewForm }) 
           description={
             <>
               Listede yoksa{" "}
-              <Link href={addType === "work" ? WORKS_URL : POEMS_URL} target="_blank" className="underline hover:text-foreground">
+              <Link
+                href={addType === "work" ? WORKS_URL : POEMS_URL}
+                target="_blank"
+                className="underline hover:text-foreground"
+              >
                 Tanımlamalar › {addType === "work" ? "Eserler" : "Şiirler"}
               </Link>{" "}
-              bölümünden ekleyin (yeni sekmede açılır; liste kendiliğinden yenilenir).
+              bölümünden ekleyin (yeni sekmede açılır; liste kendiliğinden
+              yenilenir).
             </>
           }
         >
@@ -71,7 +107,9 @@ export default function RecommendationItemsCard({ form }: { form: ReviewForm }) 
                   onClick={() => setAddType(t)}
                   className={cn(
                     "px-2.5 h-7 rounded text-xs font-medium transition-colors",
-                    addType === t ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted",
+                    addType === t
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:bg-muted",
                   )}
                 >
                   {t === "work" ? "Eser" : "Şiir"}
@@ -83,9 +121,15 @@ export default function RecommendationItemsCard({ form }: { form: ReviewForm }) 
                 options={addOptions}
                 value={null}
                 onChange={(v) => form.addItem(addType, v)}
-                placeholder={addType === "work" ? "Kitap ara ve ekle" : "Şiir ara ve ekle"}
-                searchPlaceholder={addType === "work" ? "Kitap ara..." : "Şiir ara..."}
-                emptyText={addType === "work" ? "Kitap bulunamadı" : "Şiir bulunamadı"}
+                placeholder={
+                  addType === "work" ? "Kitap ara ve ekle" : "Şiir ara ve ekle"
+                }
+                searchPlaceholder={
+                  addType === "work" ? "Kitap ara..." : "Şiir ara..."
+                }
+                emptyText={
+                  addType === "work" ? "Kitap bulunamadı" : "Şiir bulunamadı"
+                }
                 error={!!errors.items}
                 disabled={busy}
               />
@@ -126,7 +170,11 @@ export default function RecommendationItemsCard({ form }: { form: ReviewForm }) 
 
                 {item.coverURL ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.coverURL} alt="" className="w-10 h-14 rounded object-cover shrink-0" />
+                  <img
+                    src={item.coverURL}
+                    alt=""
+                    className="w-10 h-14 rounded object-cover shrink-0"
+                  />
                 ) : (
                   <div className="w-10 h-14 rounded bg-muted flex items-center justify-center shrink-0">
                     {item.type === "work" ? (
@@ -142,10 +190,17 @@ export default function RecommendationItemsCard({ form }: { form: ReviewForm }) 
                     <div className="min-w-0">
                       <p className="text-sm font-medium truncate">
                         {item.title}
-                        {item.type === "poem" && <span className="ml-1.5 text-[10px] text-muted-foreground">(şiir)</span>}
+                        {item.type === "poem" && (
+                          <span className="ml-1.5 text-[10px] text-muted-foreground">
+                            (şiir)
+                          </span>
+                        )}
                       </p>
                       <p className="text-xs text-muted-foreground truncate">
-                        {item.authorIds.map((a) => names.authors.get(a)).filter(Boolean).join(", ") || "Yazar yok"}
+                        {item.authorIds
+                          .map((a) => names.authors.get(a))
+                          .filter(Boolean)
+                          .join(", ") || "Yazar yok"}
                         {item.review && (
                           <span className="ml-2 inline-flex rounded-full bg-emerald-50 px-1.5 py-px text-[10px] font-medium text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
                             İncelemesi var
@@ -154,13 +209,37 @@ export default function RecommendationItemsCard({ form }: { form: ReviewForm }) 
                       </p>
                     </div>
                     <div className="flex shrink-0">
-                      <Button type="button" variant="ghost" size="icon" className="h-7 w-7" disabled={busy || index === 0} onClick={() => form.moveItem(index, index - 1)} aria-label="Yukarı taşı">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        disabled={busy || index === 0}
+                        onClick={() => form.moveItem(index, index - 1)}
+                        aria-label="Yukarı taşı"
+                      >
                         <ArrowUp className="w-3.5 h-3.5" />
                       </Button>
-                      <Button type="button" variant="ghost" size="icon" className="h-7 w-7" disabled={busy || index === resolvedItems.length - 1} onClick={() => form.moveItem(index, index + 1)} aria-label="Aşağı taşı">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        disabled={busy || index === resolvedItems.length - 1}
+                        onClick={() => form.moveItem(index, index + 1)}
+                        aria-label="Aşağı taşı"
+                      >
                         <ArrowDown className="w-3.5 h-3.5" />
                       </Button>
-                      <Button type="button" variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:text-destructive" disabled={busy} onClick={() => form.removeItem(index)} aria-label="Listeden çıkar">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7 text-destructive hover:text-destructive"
+                        disabled={busy}
+                        onClick={() => form.removeItem(index)}
+                        aria-label="Listeden çıkar"
+                      >
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
                     </div>
@@ -168,8 +247,14 @@ export default function RecommendationItemsCard({ form }: { form: ReviewForm }) 
 
                   <Textarea
                     value={item.note}
-                    onChange={(e) => form.setItemNote(index, e.target.value.slice(0, NOTE_MAX))}
-                    placeholder="Neden bu kitap? (kısa not)"
+                    onChange={(e) =>
+                      form.setItemNote(index, e.target.value.slice(0, NOTE_MAX))
+                    }
+                    placeholder={
+                      item.type === "poem"
+                        ? "Neden bu şiir? (kısa not)"
+                        : "Neden bu kitap? (kısa not)"
+                    }
                     rows={2}
                     disabled={busy}
                     className="text-xs resize-none"
@@ -182,24 +267,42 @@ export default function RecommendationItemsCard({ form }: { form: ReviewForm }) 
       </SectionCard>
 
       <SectionCard title="Liste Ayarları">
-        <FormField label="Liste Biçimi" description={numbered ? "Sitede numaralı gösterilir" : "Sitede numarasız gösterilir"}>
+        <FormField
+          label="Liste Biçimi"
+          description={
+            numbered
+              ? "Sitede numaralı gösterilir"
+              : "Sitede numarasız gösterilir"
+          }
+        >
           <Combobox
             clearable
             options={options.listFormats}
             value={values.listFormat}
-            onChange={(v) => form.setField("listFormat", (v as typeof values.listFormat) ?? null)}
+            onChange={(v) =>
+              form.setField(
+                "listFormat",
+                (v as typeof values.listFormat) ?? null,
+              )
+            }
             placeholder="Biçim seçin (isteğe bağlı)"
             emptyText="Seçenek yok"
             disabled={busy}
           />
         </FormField>
 
-        <FormField label="Yazarlar" description="Listedeki kitaplardan otomatik gelir">
+        <FormField
+          label="Yazarlar"
+          description="Listedeki kitaplardan otomatik gelir"
+        >
           <Chips ids={form.itemAuthorIds} names={names.authors} />
         </FormField>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Dönem / Akım" description={suggestedHint("periodIds", suggestion.periodIds)}>
+          <FormField
+            label="Dönem / Akım"
+            description={suggestedHint("periodIds", suggestion.periodIds)}
+          >
             <Combobox
               multiple
               options={options.periods}
@@ -210,7 +313,13 @@ export default function RecommendationItemsCard({ form }: { form: ReviewForm }) 
               disabled={busy}
             />
           </FormField>
-          <FormField label="Edebiyat Geleneği" description={suggestedHint("literaryTraditionIds", suggestion.traditionIds)}>
+          <FormField
+            label="Edebiyat Geleneği"
+            description={suggestedHint(
+              "literaryTraditionIds",
+              suggestion.traditionIds,
+            )}
+          >
             <Combobox
               multiple
               options={options.traditions}

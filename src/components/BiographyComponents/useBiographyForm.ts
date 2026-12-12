@@ -7,6 +7,7 @@ import { subscribeCategories } from "@/services/category.service";
 import {
   createPost, deletePost, isPostSlugTaken, newPostId, updatePost, type PostInput,
 } from "@/services/post.service";
+import { updateDefinition } from "@/services/definitions.service";
 import { deleteImage, uploadImage, validateImage } from "@/services/storage.service";
 import { emptyImage, type ImageValue } from "@/components/ui/image-upload";
 import { META_DESC } from "@/components/content/SeoCard";
@@ -28,7 +29,6 @@ export const BIOGRAPHY_ROUTES: PostRoutes = {
   edit: (id) => `/icerik-yonetimi/biyografi/${id}/duzenle`,
 };
 
-// Dönem ve temalar yazının değil yazar tanımının bilgisi; sayfa onları tanımdan okur
 export type BiographyValues = {
   title: string;
   slug: string;
@@ -39,15 +39,33 @@ export type BiographyValues = {
   authorId: string | null; // Biyografisi yazılan kişi
   categoryId: string | null;
   tagIds: string[];
+  themeIds: string[];
   socialPostIds: string[];
   isFeatured: boolean;
 };
 
-type Errors = Partial<Record<keyof BiographyValues | "coverAlt", string>>;
+// Yazar tanımında boş olan alanlar: formda doldurulur, kaydedince yazar tanımına yazılır
+export type AuthorFill = {
+  birthYear: string;
+  birthPlaceId: string | null;
+  deathYear: string;
+  deathPlaceId: string | null;
+  nationalityIds: string[];
+  periodIds: string[];
+  literaryTraditionIds: string[];
+  useCoverAsPhoto: boolean;
+};
+
+const emptyFill: AuthorFill = {
+  birthYear: "", birthPlaceId: null, deathYear: "", deathPlaceId: null,
+  nationalityIds: [], periodIds: [], literaryTraditionIds: [], useCoverAsPhoto: false,
+};
+
+type Errors = Partial<Record<keyof BiographyValues | "coverAlt" | "birthYear" | "deathYear", string>>;
 
 const emptyValues: BiographyValues = {
   title: "", slug: "", excerpt: "", content: "", seoTitle: "", metaDescription: "",
-  authorId: null, categoryId: null, tagIds: [], socialPostIds: [], isFeatured: false,
+  authorId: null, categoryId: null, tagIds: [], themeIds: [], socialPostIds: [], isFeatured: false,
 };
 
 function valuesFromPost(post: Post): BiographyValues {
@@ -62,10 +80,14 @@ function valuesFromPost(post: Post): BiographyValues {
     authorId: post.authorId ?? null,
     categoryId: post.categoryId ?? null,
     tagIds: post.tagIds ?? [],
+    themeIds: post.themeIds ?? [],
     socialPostIds: post.socialPostIds ?? [],
     isFeatured: post.isFeatured ?? false,
   };
 }
+
+const asList = (v: unknown) => (Array.isArray(v) ? (v as string[]) : []);
+const YEAR_RE = /^-?\d{1,4}$/; // MÖ için eksi yıl
 
 export function useBiographyForm({ post }: { post?: Post } = {}) {
   const router = useRouter();
@@ -73,6 +95,7 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
 
   const [postId] = useState(() => post?.id ?? newPostId());
   const [values, setValues] = useState<BiographyValues>(() => (post ? valuesFromPost(post) : emptyValues));
+  const [fill, setFillState] = useState<AuthorFill>(emptyFill);
   const [contentText, setContentText] = useState(() => (post ? htmlToText(post.content ?? "") : ""));
   const [cover, setCover] = useState<ImageValue>(() =>
     post?.coverURL
@@ -91,6 +114,11 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
 
   const authorDocs = useDefinitionDocs("authors");
   const authorOptions = useMemo(() => toOptions(authorDocs, "fullName"), [authorDocs]);
+  const placeOptions = useDefinitionOptions("geographies", "name");
+  const nationalityOptions = useDefinitionOptions("nationalities", "name");
+  const periodOptions = useDefinitionOptions("periods", "name");
+  const traditionOptions = useDefinitionOptions("literaryTraditions", "name");
+  const themeOptions = useDefinitionOptions("themes", "name");
   const tagOptions = useDefinitionOptions("tags", "name");
   const socialOptions = useDefinitionOptions("socialPosts", "title");
 
@@ -106,6 +134,21 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
   );
 
   const selectedAuthor = authorDocs.find((a) => a.id === values.authorId) ?? null;
+
+  // Yazar tanımında dolu olan alanlar (doluysa formda salt okunur)
+  const authorHas = useMemo(
+    () => ({
+      birthDate: !!(selectedAuthor?.birthDate as { year?: number } | null)?.year,
+      birthPlaceId: !!selectedAuthor?.birthPlaceId,
+      deathDate: !!(selectedAuthor?.deathDate as { year?: number } | null)?.year,
+      deathPlaceId: !!selectedAuthor?.deathPlaceId,
+      nationalityIds: asList(selectedAuthor?.nationalityIds).length > 0,
+      periodIds: asList(selectedAuthor?.periodIds).length > 0,
+      literaryTraditionIds: asList(selectedAuthor?.literaryTraditionIds).length > 0,
+      photoURL: !!selectedAuthor?.photoURL,
+    }),
+    [selectedAuthor],
+  );
 
   // Bir yazara tek biyografi
   const { posts: allBiographies } = usePostsList("biography");
@@ -127,6 +170,11 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
     clearError(key);
   };
 
+  const setFill = <K extends keyof AuthorFill>(key: K, value: AuthorFill[K]) => {
+    setFillState((prev) => ({ ...prev, [key]: value }));
+    if (key === "birthYear" || key === "deathYear") clearError(key);
+  };
+
   const setTitle = (title: string) => {
     setValues((prev) => ({ ...prev, title }));
     clearError("title");
@@ -136,10 +184,11 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const setSlug = (_slug: string) => {};
 
-  // Kişi seçilince slug yazar tanımından gelir
+  // Kişi seçilince slug yazar tanımından gelir; doldurulacak alanlar sıfırlanır
   const setSubject = (authorId: string | null) => {
     const author = authorDocs.find((a) => a.id === authorId);
     setValues((prev) => ({ ...prev, authorId, slug: (author?.slug as string) ?? "" }));
+    setFillState(emptyFill);
     clearError("authorId");
     clearError("slug");
   };
@@ -182,6 +231,17 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
     if (!values.authorId) e.authorId = "Biyografisi yazılan kişiyi seçin; adres yazardan oluşur";
     else if (selectedAuthor && !selectedAuthor.slug) e.authorId = "Seçilen yazarın slug'ı yok; önce yazar tanımını tamamlayın";
     else if (otherBiographies.length > 0) e.authorId = "Bu yazarın biyografisi zaten var";
+
+    // Tanıma yazılacak yıllar
+    if (fill.birthYear && !YEAR_RE.test(fill.birthYear)) e.birthYear = "Yıl sayı olmalı (MÖ için eksi)";
+    if (fill.deathYear && !YEAR_RE.test(fill.deathYear)) e.deathYear = "Yıl sayı olmalı (MÖ için eksi)";
+    const birth = authorHas.birthDate
+      ? (selectedAuthor?.birthDate as { year: number }).year
+      : fill.birthYear ? Number(fill.birthYear) : null;
+    const death = authorHas.deathDate
+      ? (selectedAuthor?.deathDate as { year: number }).year
+      : fill.deathYear ? Number(fill.deathYear) : null;
+    if (!e.deathYear && birth !== null && death !== null && death < birth) e.deathYear = "Ölüm yılı doğumdan önce olamaz";
 
     if (status !== "draft") {
       if (!values.categoryId) e.categoryId = "Kategori seçin";
@@ -228,6 +288,27 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
         coverPath = res.path;
       }
 
+      // Yazar tanımında boş olan alanlar tanıma yazılır (biyografiye değil)
+      if (selectedAuthor) {
+        const patch: Record<string, unknown> = {};
+        if (!authorHas.birthDate && fill.birthYear) patch.birthDate = { year: Number(fill.birthYear) };
+        if (!authorHas.birthPlaceId && fill.birthPlaceId) patch.birthPlaceId = fill.birthPlaceId;
+        if (!authorHas.deathDate && fill.deathYear) patch.deathDate = { year: Number(fill.deathYear) };
+        if (!authorHas.deathPlaceId && fill.deathPlaceId) patch.deathPlaceId = fill.deathPlaceId;
+        if (!authorHas.nationalityIds && fill.nationalityIds.length) patch.nationalityIds = fill.nationalityIds;
+        if (!authorHas.periodIds && fill.periodIds.length) patch.periodIds = fill.periodIds;
+        if (!authorHas.literaryTraditionIds && fill.literaryTraditionIds.length)
+          patch.literaryTraditionIds = fill.literaryTraditionIds;
+        if (!authorHas.photoURL && fill.useCoverAsPhoto && coverURL) {
+          patch.photoURL = coverURL;
+          patch.photoAlt = cover.alt.trim() || null;
+        }
+        if (Object.keys(patch).length > 0) {
+          await updateDefinition("authors", selectedAuthor.id, patch);
+          setFillState(emptyFill); // Tekrar denemede yeniden yazılmasın
+        }
+      }
+
       const title = values.title.trim();
       const excerpt = values.excerpt.trim() || autoExcerpt;
 
@@ -247,7 +328,7 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
         authorId: values.authorId,
         categoryId: values.categoryId,
         tagIds: values.tagIds,
-        themeIds: [], // Post tipinde zorunlu; temalar yazar tanımından okunur
+        themeIds: values.themeIds,
         socialPostIds: values.socialPostIds,
         status,
         isFeatured: values.isFeatured,
@@ -264,7 +345,12 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
       router.push(BIOGRAPHY_ROUTES.detail(postId));
     } catch (err) {
       if (uploadedPath) await deleteImage(uploadedPath).catch(() => {});
-      setSubmitError(err instanceof Error ? err.message : "Biyografi kaydedilemedi");
+      const msg = err instanceof Error ? err.message : "Biyografi kaydedilemedi";
+      setSubmitError(
+        /permission/i.test(msg)
+          ? "Yetki hatası: yazar tanımını güncelleme izniniz yok. Boş alanları yöneticiye bildirin ya da boş bırakın."
+          : msg,
+      );
     } finally {
       setSaving(null);
       setUploadProgress(null);
@@ -288,6 +374,7 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
     post,
     postId,
     values,
+    fill,
     errors,
     cover,
     saving,
@@ -299,14 +386,21 @@ export function useBiographyForm({ post }: { post?: Post } = {}) {
     readingTime,
     autoExcerpt,
     selectedAuthor,
+    authorHas,
     otherBiographies,
     options: {
       authors: authorOptions,
+      places: placeOptions,
+      nationalities: nationalityOptions,
+      periods: periodOptions,
+      traditions: traditionOptions,
+      themes: themeOptions,
       categories: categoryOptions,
       tags: tagOptions,
       social: socialOptions,
     },
     setField,
+    setFill,
     setTitle,
     setSlug,
     setSubject,

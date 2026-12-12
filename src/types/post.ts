@@ -17,9 +17,7 @@ export interface Post {
   excerpt: string; // Liste ve kartlarda görünen kısa özet
   content: string; // Yazının gövdesi
   coverURL: string | null;
-items?: RecommendationItem[];               // Sıralı liste
-  workIds?: string[];                         // Sorgu için: bu eserin geçtiği listeler
-  poemIds?: string[];                         // Sorgu için: bu şiirin geçtiği listeler
+items?: RecommendationItem[];               // Sıralı liste                      // Sorgu için: bu şiirin geçtiği listeler
   listFormat?: RecommendationListFormat | null;
   literaryTraditionIds?: string[];  
   categoryId: string | null; // categories/{id}
@@ -36,6 +34,9 @@ meter?: string | null;
   publishedAt: Timestamp | null;
   createdAt?: Timestamp;
   updatedAt?: Timestamp;
+    authorIds?: string[];  // İlgili yazarlar (inceleme, öneri, edebiyat yazısı)
+  workIds?: string[];    // İlgili eserler (öneri listesi, edebiyat yazısı)
+  poemIds?: string[];    // İlgili şiirler
   createdBy?: string;
   authorName: string;
   displayDate?: string | null; 
@@ -49,8 +50,9 @@ meter?: string | null;
     description: string; // <meta name="description">
   };
   socialPostIds: string[];
-  authorIds?: string[];     // İncelemede eserin tüm yazarları (eserden gelir)
   rating?: number | null;   // 1–10 editör puanı
+    poemId?: string | null;   // Şiir sayfasında: bağlı şiir tanımı (poems/{id})
+      translator?: string | null;  // Günün Alıntısı: çeviriyse çevirmen
 }
 
 export const postStatusConfig: Record<

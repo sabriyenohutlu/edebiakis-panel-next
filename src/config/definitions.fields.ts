@@ -1,5 +1,6 @@
 // src/config/definitions.fields.ts
 import type { DefinitionDoc } from "@/services/definitions.service";
+import { cleanShareUrl, detectPlatform, guessFormat, youtubeThumbnail } from "@/lib/social-links";
 import {
   awardTargetOptions,
   genreScopeOptions,
@@ -14,7 +15,6 @@ import {
   type DefinitionKey,
   type TagGroup,
 } from "./definitions.config";
-import { detectPlatform, guessFormat, youtubeThumbnail } from "@/lib/social-links";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type FormValues = Record<string, any>;
@@ -316,9 +316,9 @@ export const definitionForms: Record<DefinitionKey, DefinitionFormConfig> = {
     sections: ["Temel Bilgiler"],
     fields: [
       { key: "name", label: "Milliyet", kind: "text", section: "Temel Bilgiler", required: true, placeholder: "Türk, Rus, Fransız…" },
-      { key: "countryId", label: "Ülke", kind: "ref", ref: "cografya", section: "Temel Bilgiler", required: true,
+            { key: "countryId", label: "Ülke", kind: "ref", ref: "cografya", section: "Temel Bilgiler",
         refFilter: (doc) => doc.kind === "country",
-        hint: "Coğrafya'daki Ülke kayıtlarından (tarihî yerler dahil)" },
+        hint: "Tek bir ülkeye bağlı olmayan milliyetlerde boş bırakılabilir (Uygur, Tatar)" },
       { key: "countryCode", label: "Ülke Kodu", kind: "text", section: "Temel Bilgiler", nullable: true,
         mono: true, uppercase: true, maxLength: 2,
         placeholder: "TR", hint: "ISO 3166 iki harfli kod (isteğe bağlı; Uygur, Tatar gibi halklarda boş kalır)" },
@@ -390,11 +390,26 @@ export const definitionForms: Record<DefinitionKey, DefinitionFormConfig> = {
       const bad = (v.shareURLs ?? []).filter((u: string) => !/^https?:\/\/\S+$/i.test(String(u).trim()));
       return bad.length ? { shareURLs: `Geçersiz bağlantı: ${bad.join(", ")}` } : {};
     },
-    beforeSave: (d) => {
-      const urls: string[] = d.shareURLs ?? [];
-      const links: { type: string; id: string }[] = d.links ?? [];
+        beforeSave: (d) => {
+      // Takip ekleri temizlenir; temizlenince aynı olan bağlantılar tek kalır
+      const urls: string[] = [
+        ...new Set(((d.shareURLs ?? []) as string[]).map(cleanShareUrl).filter(Boolean)),
+      ];
+
+      // Seçim yapılmamış (boş) İlgili Kayıt satırları atılır; aynı kayıt iki kez seçildiyse biri kalır
+      const seen = new Set<string>();
+      const links = ((d.links ?? []) as { type?: string; id?: string }[]).filter((l) => {
+        if (!l?.type || !l?.id) return false;
+        const key = `${l.type}:${l.id}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      }) as { type: string; id: string }[];
+
       return {
         ...d,
+        shareURLs: urls,
+        links,
         platforms: [...new Set(urls.map(detectPlatform).filter(Boolean))],
         format: d.format ?? guessFormat(urls),
         coverURL: d.coverURL ?? youtubeThumbnail(urls),

@@ -1,0 +1,71 @@
+{
+  "collection": "geographies",
+  "matchBy": "slug",
+  "count": 9,
+  "note": "Sheet 'Coğrafya' sekmesinin 138–146. satırları (Yeni: okuma listesi). Yalnızca panelde olmayan yeni yerler. parent: bağlı olduğu yerin slug'ı. Bölge sütununun panelde karşılığı yok; Not ve Karar aktarılmaz.",
+  "items": [
+    {
+      "name": "Irak",
+      "slug": "irak",
+      "kind": "Ülke",
+      "parent": "asya",
+      "status": "published"
+    },
+    {
+      "name": "Cezayir",
+      "slug": "cezayir",
+      "kind": "Ülke",
+      "parent": "afrika",
+      "status": "published"
+    },
+    {
+      "name": "San Francisco",
+      "slug": "san-francisco",
+      "kind": "Şehir",
+      "parent": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Oslo",
+      "slug": "oslo",
+      "kind": "Şehir",
+      "parent": "norvec",
+      "status": "published"
+    },
+    {
+      "name": "Tahran",
+      "slug": "tahran",
+      "kind": "Şehir",
+      "parent": "iran",
+      "status": "published"
+    },
+    {
+      "name": "Bağdat",
+      "slug": "bagdat",
+      "kind": "Şehir",
+      "parent": "irak",
+      "status": "published"
+    },
+    {
+      "name": "Kahramanmaraş",
+      "slug": "kahramanmaras",
+      "kind": "Şehir",
+      "parent": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Erzurum",
+      "slug": "erzurum",
+      "kind": "Şehir",
+      "parent": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Semerkant",
+      "slug": "semerkant",
+      "kind": "Şehir",
+      "parent": "ozbekistan",
+      "status": "published"
+    }
+  ]
+}

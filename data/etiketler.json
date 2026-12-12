@@ -1,0 +1,215 @@
+{
+  "collection": "tags",
+  "matchBy": "slug",
+  "count": 29,
+  "note": "Belge kimliği rastgele (addDoc). Mevcut kayıt slug ile sorgulanır: varsa güncellenir, yoksa yeni kimlikle oluşturulur. color group'tan, createdAt/updatedAt/createdBy betikten.",
+  "existingInPanel": [
+    "baslangic-icin",
+    "ilk-roman"
+  ],
+  "items": [
+    {
+      "name": "Başlangıç İçin",
+      "slug": "baslangic-icin",
+      "group": "okuma-rehberi",
+      "usage": "Bir yazara ya da edebiyata ilk adım için uygun eserler",
+      "status": "published"
+    },
+    {
+      "name": "Tek Oturuşta Okunanlar",
+      "slug": "tek-oturusta-okunanlar",
+      "group": "okuma-rehberi",
+      "usage": "Kısa, akıcı; bir günde bitirilebilecek eserler (editör yargısı)",
+      "status": "published"
+    },
+    {
+      "name": "Uzun Soluklu Okumalar",
+      "slug": "uzun-soluklu-okumalar",
+      "group": "okuma-rehberi",
+      "usage": "Sabır ve zaman isteyen büyük eserler",
+      "status": "published"
+    },
+    {
+      "name": "Kült Kitaplar",
+      "slug": "kult-kitaplar",
+      "group": "okuma-rehberi",
+      "usage": "Belli bir okur kitlesinde efsaneleşmiş eserler",
+      "status": "published"
+    },
+    {
+      "name": "Tartışmalı Kitaplar",
+      "slug": "tartismali-kitaplar",
+      "group": "okuma-rehberi",
+      "usage": "Yayımlandığında ya da bugün tartışma yaratan eserler",
+      "status": "published"
+    },
+    {
+      "name": "Yasaklı Kitaplar",
+      "slug": "yasakli-kitaplar",
+      "group": "okuma-rehberi",
+      "usage": "Bir dönem yasaklanmış ya da sansürlenmiş eserler",
+      "status": "published"
+    },
+    {
+      "name": "100 Temel Eser",
+      "slug": "100-temel-eser",
+      "group": "okuma-rehberi",
+      "usage": "MEB 100 Temel Eser listesindeki eserler",
+      "status": "published"
+    },
+    {
+      "name": "Okul Okumaları",
+      "slug": "okul-okumalari",
+      "group": "okuma-rehberi",
+      "usage": "Lise ve üniversite müfredatlarında sık okutulanlar",
+      "status": "published"
+    },
+    {
+      "name": "Yaz Okumaları",
+      "slug": "yaz-okumalari",
+      "group": "okuma-rehberi",
+      "usage": "Mevsimsel öneri yazıları için",
+      "status": "published"
+    },
+    {
+      "name": "Kış Okumaları",
+      "slug": "kis-okumalari",
+      "group": "okuma-rehberi",
+      "usage": "Mevsimsel öneri yazıları için",
+      "status": "published"
+    },
+    {
+      "name": "Filmi Olan Kitaplar",
+      "slug": "filmi-olan-kitaplar",
+      "group": "uyarlama",
+      "usage": "Sinemaya uyarlanmış eserler",
+      "status": "published"
+    },
+    {
+      "name": "Dizisi Olan Kitaplar",
+      "slug": "dizisi-olan-kitaplar",
+      "group": "uyarlama",
+      "usage": "Diziye uyarlanmış eserler",
+      "status": "published"
+    },
+    {
+      "name": "Tiyatroya Uyarlananlar",
+      "slug": "tiyatroya-uyarlananlar",
+      "group": "uyarlama",
+      "usage": "Sahneye uyarlanmış eserler",
+      "status": "published"
+    },
+    {
+      "name": "İlk Roman",
+      "slug": "ilk-roman",
+      "group": "eserin-oykusu",
+      "usage": "Yazarın ilk romanı",
+      "status": "published"
+    },
+    {
+      "name": "Son Eser",
+      "slug": "son-eser",
+      "group": "eserin-oykusu",
+      "usage": "Yazarın hayattayken yayımladığı son eser",
+      "status": "published"
+    },
+    {
+      "name": "Yarım Kalan Eserler",
+      "slug": "yarim-kalan-eserler",
+      "group": "eserin-oykusu",
+      "usage": "Tamamlanamamış eserler (Kafka, Dava)",
+      "status": "published"
+    },
+    {
+      "name": "Ölümünden Sonra Yayımlananlar",
+      "slug": "olumunden-sonra-yayimlananlar",
+      "group": "eserin-oykusu",
+      "usage": "Yazarın ölümünden sonra basılan eserler",
+      "status": "published"
+    },
+    {
+      "name": "Takma Adla Yazılanlar",
+      "slug": "takma-adla-yazilanlar",
+      "group": "eserin-oykusu",
+      "usage": "Takma adla ya da isimsiz yayımlanan eserler",
+      "status": "published"
+    },
+    {
+      "name": "Gerçek Olaylardan Esinlenen",
+      "slug": "gercek-olaylardan-esinlenen",
+      "group": "eserin-oykusu",
+      "usage": "Gerçek bir olay ya da kişiye dayanan eserler",
+      "status": "published"
+    },
+    {
+      "name": "Otobiyografik İzler",
+      "slug": "otobiyografik-izler",
+      "group": "eserin-oykusu",
+      "usage": "Yazarın hayatından belirgin izler taşıyan kurmaca",
+      "status": "published"
+    },
+    {
+      "name": "Üçlemeler",
+      "slug": "uclemeler",
+      "group": "seri",
+      "usage": "Üç kitaplık bütünlükler",
+      "status": "published"
+    },
+    {
+      "name": "Seri Kitaplar",
+      "slug": "seri-kitaplar",
+      "group": "seri",
+      "usage": "Birden fazla ciltten oluşan seriler",
+      "status": "published"
+    },
+    {
+      "name": "Hangi Kitapla Başlamalı",
+      "slug": "hangi-kitapla-baslamali",
+      "group": "site-dizisi",
+      "usage": "\"Bu yazara hangi kitapla başlanır?\" yazıları",
+      "status": "published"
+    },
+    {
+      "name": "Neden Okumalıyız",
+      "slug": "neden-okumaliyiz",
+      "group": "site-dizisi",
+      "usage": "\"Neden okumalıyız\" yazı dizisi",
+      "status": "published"
+    },
+    {
+      "name": "Kitap ve Uyarlaması",
+      "slug": "kitap-ve-uyarlamasi",
+      "group": "site-dizisi",
+      "usage": "Kitap ile filmini/dizisini karşılaştıran yazılar",
+      "status": "published"
+    },
+    {
+      "name": "Az Bilinen Başyapıtlar",
+      "slug": "az-bilinen-basyapitlar",
+      "group": "okur-ilgisi",
+      "usage": "Değeri büyük ama az tanınan eserler",
+      "status": "published"
+    },
+    {
+      "name": "Unutulmuş Yazarlar",
+      "slug": "unutulmus-yazarlar",
+      "group": "okur-ilgisi",
+      "usage": "Yeniden hatırlanmayı hak eden yazarlar",
+      "status": "published"
+    },
+    {
+      "name": "Kadın Yazarlar",
+      "slug": "kadin-yazarlar",
+      "group": "okur-ilgisi",
+      "usage": "Kadın yazarların eserleri ve onlar üzerine yazılar",
+      "status": "published"
+    },
+    {
+      "name": "Edebî Dostluklar",
+      "slug": "edebi-dostluklar",
+      "group": "okur-ilgisi",
+      "usage": "Yazarlar arası dostluk, mektuplaşma ve etkileşimler",
+      "status": "published"
+    }
+  ]
+}

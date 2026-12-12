@@ -47,42 +47,57 @@ export default function ReviewsTable({ posts, loading, error, config }: Props) {
     if (!window.confirm(`"${post.title}" silinecek. Bu işlem geri alınamaz. Emin misiniz?`)) return;
     run(post.id, () => deletePost(post));
   };
+  const isReview = config.kind === "review";
+
+  // Öneride kitap listesi; eski öneriler tek workId tutuyor
+  const bookLine = (p: Post) => {
+    if (isReview) return p.workId ? workNames.get(p.workId) ?? "—" : "Kitap seçilmedi";
+    const count = p.items?.length ?? (p.workId ? 1 : 0);
+    return count ? `${count} kitap` : "Kitap eklenmedi";
+  };
+  const authorLine = (p: Post) => {
+    const ids = p.authorIds?.length ? p.authorIds : p.authorId ? [p.authorId] : [];
+    return ids.map((id) => authorNames.get(id)).filter(Boolean).join(", ");
+  };
 
   const columns = useMemo<MRT_ColumnDef<Post>[]>(
     () => [
       {
         id: "title",
-       header: config.singular,
+        header: config.singular,
         size: 280,
-        accessorFn: (row) => `${row.title} ${row.workId ? workNames.get(row.workId) ?? "" : ""}`,
+        accessorFn: (row) => `${row.title} ${bookLine(row)}`,
         Cell: ({ row }) => (
           <div style={{ minWidth: 0 }}>
             <Text size="sm" fw={500} lineClamp={1}>{row.original.title}</Text>
-            <Text size="xs" c="dimmed" lineClamp={1}>
-              {row.original.workId ? workNames.get(row.original.workId) ?? "—" : "Kitap seçilmedi"}
-            </Text>
+            <Text size="xs" c="dimmed" lineClamp={1}>{bookLine(row.original)}</Text>
           </div>
         ),
       },
       {
         id: "author",
-        header: "Kitabın Yazarı",
-        size: 160,
-        accessorFn: (row) => (row.authorId ? authorNames.get(row.authorId) ?? "" : ""),
+        header: isReview ? "Kitabın Yazarı" : "Yazarlar",
+        size: 180,
+        accessorFn: (row) => authorLine(row),
         Cell: ({ cell }) => <Text size="sm" lineClamp={1}>{cell.getValue<string>() || "—"}</Text>,
       },
-      {
-        id: "rating",
-        header: "Puan",
-        size: 80,
-        accessorFn: (row) => row.rating ?? 0,
-          Cell: ({ row }) =>
-          row.original.rating ? (
-            <Text size="sm" fw={500} className="tabular-nums">{row.original.rating}/10</Text>
-          ) : (
-            <Text size="xs" c="dimmed">—</Text>
-          ),
-      },
+      // Puan yalnızca incelemede
+      ...(isReview
+        ? [
+            {
+              id: "rating",
+              header: "Puan",
+              size: 80,
+              accessorFn: (row: Post) => row.rating ?? 0,
+              Cell: ({ row }: { row: { original: Post } }) =>
+                row.original.rating ? (
+                  <Text size="sm" fw={500} className="tabular-nums">{row.original.rating}/10</Text>
+                ) : (
+                  <Text size="xs" c="dimmed">—</Text>
+                ),
+            } as MRT_ColumnDef<Post>,
+          ]
+        : []),
       {
         id: "date",
         header: "Tarih",
@@ -108,8 +123,10 @@ export default function ReviewsTable({ posts, loading, error, config }: Props) {
         },
       },
     ],
-    [workNames, authorNames,config],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [workNames, authorNames, config],
   );
+
 
   const shownError = error || actionError;
 
@@ -191,7 +208,7 @@ export default function ReviewsTable({ posts, loading, error, config }: Props) {
       search: "Ara",
       rowsPerPage: "Sayfa başına satır",
       of: "/",
-      noRecordsToDisplay: "Henüz kitap incelemesi yok",
+            noRecordsToDisplay: isReview ? "Henüz kitap incelemesi yok" : "Henüz kitap önerisi yok",
     },
   });
 

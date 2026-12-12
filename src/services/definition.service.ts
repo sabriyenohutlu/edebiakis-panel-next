@@ -30,7 +30,18 @@ export async function createDefinition(collectionName: string, data: DocumentDat
   });
   return ref.id;
 }
-
+// Koleksiyondaki kayıt sayısını canlı dinler: ekleme, silme ve toplu aktarımdan sonra kendiliğinden güncellenir
+export function subscribeDefinitionCount(
+  collectionName: string,
+  onCount: (count: number) => void,
+  onError?: (err: Error) => void,
+) {
+  return onSnapshot(
+    collection(db, collectionName),
+    (snap) => onCount(snap.size),
+    (err) => onError?.(err),
+  );
+}
 export async function updateDefinition(collectionName: string, id: string, data: DocumentData) {
   await updateDoc(doc(db, collectionName, id), {
     ...data,

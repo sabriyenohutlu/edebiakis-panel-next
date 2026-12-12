@@ -12,7 +12,8 @@
 
 # testing
 /coverage
-
+keys/
+import-reports/
 # next.js
 /.next/
 /out/

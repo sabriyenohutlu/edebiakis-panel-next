@@ -10,6 +10,7 @@ import type { Post } from "@/types/post";
 import { ReviewFormLayout } from "./index";
 import { useReviewForm } from "./useReviewForm";
 import { BOOK_CONFIGS, type BookKind, type BookPostConfig } from "../bookPostConfig";
+import { useBreadcrumbTitle } from "@/apilib/breadcrumb-labels";
 
 function EditForm({ post, config }: { post: Post; config: BookPostConfig }) {
   const form = useReviewForm({ post, config });
@@ -23,7 +24,7 @@ export default function EditReviewComponents({ kind }: { kind: BookKind }) {
   const [post, setPost] = useState<Post | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
+    useBreadcrumbTitle(post?.title);
   useEffect(() => {
     if (!id) return;
     getPost(id)

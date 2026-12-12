@@ -52,13 +52,14 @@ export type ReviewFormValues = {
   themeIds: string[];
   socialPostIds: string[];
   isFeatured: boolean;
+  genreIds: string[];    
 };
 
 export type ReviewFormErrors = Partial<Record<keyof ReviewFormValues | "coverAlt", string>>;
 
 const emptyValues: ReviewFormValues = {
   title: "", slug: "", excerpt: "", content: "", seoTitle: "", metaDescription: "",
-  workId: null, authorId: null, periodIds: [], literaryTraditionIds: [], rating: null,
+   workId: null, authorId: null, genreIds: [], periodIds: [], literaryTraditionIds: [], rating: null,
   items: [], listFormat: null,
   categoryId: null, tagIds: [], themeIds: [], socialPostIds: [], isFeatured: false,
 };
@@ -88,6 +89,7 @@ function valuesFromPost(post: Post): ReviewFormValues {
     themeIds: post.themeIds ?? [],
     socialPostIds: post.socialPostIds ?? [],
     isFeatured: post.isFeatured ?? false,
+        genreIds: []
   };
 }
 
@@ -162,6 +164,11 @@ export function useReviewForm({ post, config }: { post?: Post; config: BookPostC
   const authorOptions = useMemo(() => toOptions(authorDocs, "fullName"), [authorDocs]);
   const periodOptions = useMemo(() => toOptions(periodDocs, "name"), [periodDocs]);
   const traditionOptions = useMemo(() => toOptions(traditionDocs, "name"), [traditionDocs]);
+    // Eser formundaki gibi: yalnızca eser ve her ikisi kapsamlı türler
+  const genreOptions = useMemo(
+    () => toOptions(genreDocs.filter((g) => g.scope === "work" || g.scope === "both"), "name"),
+    [genreDocs],
+  );
   const tagOptions = useDefinitionOptions("tags", "name");
   const themeOptions = useDefinitionOptions("themes", "name");
   const socialOptions = useDefinitionOptions("socialPosts", "title");
@@ -306,6 +313,7 @@ export function useReviewForm({ post, config }: { post?: Post; config: BookPostC
       periodIds: [],
       literaryTraditionIds: [],
       themeIds: prev.themeIds.length ? prev.themeIds : ((work?.themeIds as string[]) ?? []),
+            genreIds: []
     }));
     clearError("workId");
     clearError("slug");
@@ -387,7 +395,7 @@ export function useReviewForm({ post, config }: { post?: Post; config: BookPostC
       if (!isReview && values.items.length === 0) e.items = e.items ?? "En az bir kitap ekleyin";
       if (!values.categoryId) e.categoryId = "Kategori seçin";
       if (!contentText.trim()) {
-        e.content = isReview ? "İnceleme içeriği gerekli" : "Giriş metni gerekli";
+                e.content = isReview ? "İnceleme içeriği gerekli" : "Öneri içeriği gerekli";
       } else {
         const missing = countImagesWithoutAlt(values.content);
         if (missing > 0) e.content = `${missing} görselin alt metni eksik. Görsele tıklayıp "Alt" butonuyla ekleyin.`;
@@ -429,10 +437,11 @@ export function useReviewForm({ post, config }: { post?: Post; config: BookPostC
         coverURL = res.url;
         coverPath = res.path;
       }
-
+      
       // İncelemede eksik dönem/gelenek bilgisi incelemeye değil eser kaydına yazılır
       if (isReview && selectedWork) {
         const patch: Record<string, string[]> = {};
+                if (inherited.genreIds.length === 0 && values.genreIds.length > 0) patch.genreIds = values.genreIds;
         if (inherited.periodIds.length === 0 && values.periodIds.length > 0) patch.periodIds = values.periodIds;
         if (inherited.traditionIds.length === 0 && values.literaryTraditionIds.length > 0)
           patch.literaryTraditionIds = values.literaryTraditionIds;
@@ -542,11 +551,13 @@ export function useReviewForm({ post, config }: { post?: Post; config: BookPostC
     resolvedItems,
     itemAuthorIds,
     suggestion,
+          genres: genreOptions,
     touched,
-    options: {
+     options: {
       works: workOptions,
       poems: poemOptions,
       authors: authorOptions,
+      genres: genreOptions,
       periods: periodOptions,
       traditions: traditionOptions,
       categories: categoryOptions,

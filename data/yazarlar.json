@@ -1,0 +1,1188 @@
+{
+  "collection": "authors",
+  "matchBy": "slug",
+  "count": 60,
+  "note": "Sheet 'Yazarlar' sekmesinden (revizyon 88). Yer, milliyet, gelenek, dönem ve ödüller slug olarak; betik 2. turda belge kimliğine çevirir. Ödül yılı parantezden alınır. 'Gerçek Adı / Mahlas', Not ve Karar aktarılmaz. Sheet'te boş bırakılan alanlar paneldeki değeri silmez; paneldeki tarih aynı yıldaysa (ay/gün girilmişse) korunur.",
+  "items": [
+    {
+      "name": "Kristin Hannah",
+      "slug": "kristin-hannah",
+      "birthYear": 1960,
+      "birthPlace": "amerika-birlesik-devletleri",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "amerikan"
+      ],
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "periods": [
+        "cagdas-dunya-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Clara Dupont-Monod",
+      "slug": "clara-dupont-monod",
+      "birthYear": 1973,
+      "birthPlace": "paris",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "fransiz"
+      ],
+      "literaryTraditions": [
+        "fransiz-edebiyati"
+      ],
+      "periods": [
+        "cagdas-dunya-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Stefan Zweig",
+      "slug": "stefan-zweig",
+      "birthYear": 1881,
+      "birthPlace": "viyana",
+      "deathYear": 1942,
+      "deathPlace": "brezilya",
+      "nationalities": [
+        "avusturyali"
+      ],
+      "literaryTraditions": [
+        "avusturya-edebiyati"
+      ],
+      "periods": [
+        "modernizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Kazuo Ishiguro",
+      "slug": "kazuo-ishiguro",
+      "birthYear": 1954,
+      "birthPlace": "japonya",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "ingiliz"
+      ],
+      "literaryTraditions": [
+        "ingiliz-edebiyati"
+      ],
+      "periods": [
+        "cagdas-dunya-edebiyati"
+      ],
+      "awards": [
+        {
+          "award": "nobel-edebiyat-odulu",
+          "year": 2017
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Sylvia Plath",
+      "slug": "sylvia-plath",
+      "birthYear": 1932,
+      "birthPlace": "amerika-birlesik-devletleri",
+      "deathYear": 1963,
+      "deathPlace": "londra",
+      "nationalities": [
+        "amerikan"
+      ],
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "periods": [
+        "itirafci-siir"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Marcus Aurelius",
+      "slug": "marcus-aurelius",
+      "birthYear": 121,
+      "birthPlace": "roma",
+      "deathYear": 180,
+      "deathPlace": "roma-imparatorlugu",
+      "nationalities": [
+        "romali-antik-roma"
+      ],
+      "literaryTraditions": [
+        "latin-antik-roma-edebiyati"
+      ],
+      "periods": [
+        "antik-cag-edebiyati",
+        "stoacilik"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Matsuo Bashō",
+      "slug": "matsuo-basho",
+      "birthYear": 1644,
+      "birthPlace": "japonya",
+      "deathYear": 1694,
+      "deathPlace": "japonya",
+      "nationalities": [
+        "japon"
+      ],
+      "literaryTraditions": [
+        "japon-edebiyati"
+      ],
+      "periods": [
+        "edo-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Cengiz Aytmatov",
+      "slug": "cengiz-aytmatov",
+      "birthYear": 1928,
+      "birthPlace": "kirgizistan",
+      "deathYear": 2008,
+      "deathPlace": "almanya",
+      "nationalities": [
+        "kirgiz"
+      ],
+      "literaryTraditions": [
+        "turk-dunyasi-edebiyati"
+      ],
+      "periods": [
+        "sovyet-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Oscar Wilde",
+      "slug": "oscar-wilde",
+      "birthYear": 1854,
+      "birthPlace": "dublin",
+      "deathYear": 1900,
+      "deathPlace": "paris",
+      "nationalities": [
+        "irlandali"
+      ],
+      "literaryTraditions": [
+        "irlanda-edebiyati",
+        "ingiliz-edebiyati"
+      ],
+      "periods": [
+        "viktorya-donemi-edebiyati",
+        "estetizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Yu Hua",
+      "slug": "yu-hua",
+      "birthYear": 1960,
+      "birthPlace": "cin",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "cinli"
+      ],
+      "literaryTraditions": [
+        "cin-edebiyati"
+      ],
+      "periods": [
+        "cagdas-dunya-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Victor Hugo",
+      "slug": "victor-hugo",
+      "birthYear": 1802,
+      "birthPlace": "fransa",
+      "deathYear": 1885,
+      "deathPlace": "paris",
+      "nationalities": [
+        "fransiz"
+      ],
+      "literaryTraditions": [
+        "fransiz-edebiyati"
+      ],
+      "periods": [
+        "romantizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Lev Tolstoy",
+      "slug": "lev-tolstoy",
+      "birthYear": 1828,
+      "birthPlace": "rusya",
+      "deathYear": 1910,
+      "deathPlace": "rusya",
+      "nationalities": [
+        "rus"
+      ],
+      "literaryTraditions": [
+        "rus-edebiyati"
+      ],
+      "periods": [
+        "rus-edebiyatinin-altin-cagi",
+        "realizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Anthony Burgess",
+      "slug": "anthony-burgess",
+      "birthYear": 1917,
+      "birthPlace": "ingiltere",
+      "deathYear": 1993,
+      "deathPlace": "londra",
+      "nationalities": [
+        "ingiliz"
+      ],
+      "literaryTraditions": [
+        "ingiliz-edebiyati"
+      ],
+      "periods": [
+        "savas-sonrasi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Jack London",
+      "slug": "jack-london",
+      "birthYear": 1876,
+      "birthPlace": "san-francisco",
+      "deathYear": 1916,
+      "deathPlace": "amerika-birlesik-devletleri",
+      "nationalities": [
+        "amerikan"
+      ],
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "periods": [
+        "naturalizm",
+        "realizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Franz Kafka",
+      "slug": "franz-kafka",
+      "birthYear": 1883,
+      "birthPlace": "prag",
+      "deathYear": 1924,
+      "deathPlace": "kierling",
+      "nationalities": [
+        "cek",
+        "avusturyali"
+      ],
+      "literaryTraditions": [
+        "cek-edebiyati",
+        "alman-edebiyati"
+      ],
+      "periods": [
+        "modernizm",
+        "ekspresyonizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Matt Haig",
+      "slug": "matt-haig",
+      "birthYear": 1975,
+      "birthPlace": "ingiltere",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "ingiliz"
+      ],
+      "literaryTraditions": [
+        "ingiliz-edebiyati"
+      ],
+      "periods": [
+        "cagdas-dunya-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Osamu Dazai",
+      "slug": "osamu-dazai",
+      "birthYear": 1909,
+      "birthPlace": "japonya",
+      "deathYear": 1948,
+      "deathPlace": "tokyo",
+      "nationalities": [
+        "japon"
+      ],
+      "literaryTraditions": [
+        "japon-edebiyati"
+      ],
+      "periods": [
+        "savas-sonrasi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Halil Cibran",
+      "slug": "halil-cibran",
+      "birthYear": 1883,
+      "birthPlace": "lubnan",
+      "deathYear": 1931,
+      "deathPlace": "new-york",
+      "nationalities": [
+        "lubnanli"
+      ],
+      "literaryTraditions": [
+        "arap-edebiyati"
+      ],
+      "periods": [
+        "romantizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Nabizâde Nâzım",
+      "slug": "nabizade-nazim",
+      "birthYear": 1862,
+      "birthPlace": "istanbul",
+      "deathYear": 1893,
+      "deathPlace": "istanbul",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "tanzimat-edebiyati",
+        "realizm",
+        "naturalizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Stendhal",
+      "slug": "stendhal",
+      "birthYear": 1783,
+      "birthPlace": "fransa",
+      "deathYear": 1842,
+      "deathPlace": "paris",
+      "nationalities": [
+        "fransiz"
+      ],
+      "literaryTraditions": [
+        "fransiz-edebiyati"
+      ],
+      "periods": [
+        "realizm",
+        "romantizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Albert Camus",
+      "slug": "albert-camus",
+      "birthYear": 1913,
+      "birthPlace": "cezayir",
+      "deathYear": 1960,
+      "deathPlace": "fransa",
+      "nationalities": [
+        "fransiz"
+      ],
+      "literaryTraditions": [
+        "fransiz-edebiyati"
+      ],
+      "periods": [
+        "absurdizm",
+        "varolusculuk"
+      ],
+      "awards": [
+        {
+          "award": "nobel-edebiyat-odulu",
+          "year": 1957
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Knut Hamsun",
+      "slug": "knut-hamsun",
+      "birthYear": 1859,
+      "birthPlace": "norvec",
+      "deathYear": 1952,
+      "deathPlace": "norvec",
+      "nationalities": [
+        "norvecli"
+      ],
+      "literaryTraditions": [
+        "iskandinav-edebiyati"
+      ],
+      "periods": [
+        "modernizm"
+      ],
+      "awards": [
+        {
+          "award": "nobel-edebiyat-odulu",
+          "year": 1920
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Fyodor Dostoyevski",
+      "slug": "fyodor-dostoyevski",
+      "birthYear": 1821,
+      "birthPlace": "moskova",
+      "deathYear": 1881,
+      "deathPlace": "st-petersburg",
+      "nationalities": [
+        "rus"
+      ],
+      "literaryTraditions": [
+        "rus-edebiyati"
+      ],
+      "periods": [
+        "rus-edebiyatinin-altin-cagi",
+        "realizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Sabahattin Ali",
+      "slug": "sabahattin-ali",
+      "birthYear": 1907,
+      "birthPlace": "bulgaristan",
+      "deathYear": 1948,
+      "deathPlace": "bulgaristan",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cumhuriyet-donemi-edebiyati",
+        "toplumcu-gercekcilik"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Nuri Pakdil",
+      "slug": "nuri-pakdil",
+      "birthYear": 1934,
+      "birthPlace": "kahramanmaras",
+      "deathYear": 2019,
+      "deathPlace": "ankara",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cumhuriyet-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Michael Ende",
+      "slug": "michael-ende",
+      "birthYear": 1929,
+      "birthPlace": "almanya",
+      "deathYear": 1995,
+      "deathPlace": "almanya",
+      "nationalities": [
+        "alman"
+      ],
+      "literaryTraditions": [
+        "alman-edebiyati"
+      ],
+      "periods": [
+        "savas-sonrasi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "George Orwell",
+      "slug": "george-orwell",
+      "birthYear": 1903,
+      "birthPlace": "hindistan",
+      "deathYear": 1950,
+      "deathPlace": "londra",
+      "nationalities": [
+        "ingiliz"
+      ],
+      "literaryTraditions": [
+        "ingiliz-edebiyati"
+      ],
+      "periods": [
+        "modernizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Viktor E. Frankl",
+      "slug": "viktor-e-frankl",
+      "birthYear": 1905,
+      "birthPlace": "viyana",
+      "deathYear": 1997,
+      "deathPlace": "viyana",
+      "nationalities": [
+        "avusturyali"
+      ],
+      "literaryTraditions": [
+        "avusturya-edebiyati"
+      ],
+      "periods": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Aldous Huxley",
+      "slug": "aldous-huxley",
+      "birthYear": 1894,
+      "birthPlace": "ingiltere",
+      "deathYear": 1963,
+      "deathPlace": "amerika-birlesik-devletleri",
+      "nationalities": [
+        "ingiliz"
+      ],
+      "literaryTraditions": [
+        "ingiliz-edebiyati"
+      ],
+      "periods": [
+        "modernizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Jules Verne",
+      "slug": "jules-verne",
+      "birthYear": 1828,
+      "birthPlace": "fransa",
+      "deathYear": 1905,
+      "deathPlace": "fransa",
+      "nationalities": [
+        "fransiz"
+      ],
+      "literaryTraditions": [
+        "fransiz-edebiyati"
+      ],
+      "periods": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Gustave Flaubert",
+      "slug": "gustave-flaubert",
+      "birthYear": 1821,
+      "birthPlace": "fransa",
+      "deathYear": 1880,
+      "deathPlace": "fransa",
+      "nationalities": [
+        "fransiz"
+      ],
+      "literaryTraditions": [
+        "fransiz-edebiyati"
+      ],
+      "periods": [
+        "realizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Yakup Kadri Karaosmanoğlu",
+      "slug": "yakup-kadri-karaosmanoglu",
+      "birthYear": 1889,
+      "birthPlace": "kahire",
+      "deathYear": 1974,
+      "deathPlace": "ankara",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "fecr-i-ati",
+        "milli-edebiyat",
+        "cumhuriyet-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Dino Buzzati",
+      "slug": "dino-buzzati",
+      "birthYear": 1906,
+      "birthPlace": "italya",
+      "deathYear": 1972,
+      "deathPlace": "italya",
+      "nationalities": [
+        "italyan"
+      ],
+      "literaryTraditions": [
+        "italyan-edebiyati"
+      ],
+      "periods": [
+        "modernizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Reşat Nuri Güntekin",
+      "slug": "resat-nuri-guntekin",
+      "birthYear": 1889,
+      "birthPlace": "istanbul",
+      "deathYear": 1956,
+      "deathPlace": "londra",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "milli-edebiyat",
+        "cumhuriyet-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Sadık Hidayet",
+      "slug": "sadik-hidayet",
+      "birthYear": 1903,
+      "birthPlace": "tahran",
+      "deathYear": 1951,
+      "deathPlace": "paris",
+      "nationalities": [
+        "iranli"
+      ],
+      "literaryTraditions": [
+        "fars-edebiyati"
+      ],
+      "periods": [
+        "modernizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Sait Faik Abasıyanık",
+      "slug": "sait-faik-abasiyanik",
+      "birthYear": 1906,
+      "birthPlace": "turkiye",
+      "deathYear": 1954,
+      "deathPlace": "istanbul",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cumhuriyet-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Cahit Zarifoğlu",
+      "slug": "cahit-zarifoglu",
+      "birthYear": 1940,
+      "birthPlace": "ankara",
+      "deathYear": 1987,
+      "deathPlace": "ankara",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cumhuriyet-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Mustafa Kutlu",
+      "slug": "mustafa-kutlu",
+      "birthYear": 1947,
+      "birthPlace": "erzurum",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cagdas-turk-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Amin Maalouf",
+      "slug": "amin-maalouf",
+      "birthYear": 1949,
+      "birthPlace": "beyrut",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "lubnanli",
+        "fransiz"
+      ],
+      "literaryTraditions": [
+        "fransiz-edebiyati"
+      ],
+      "periods": [
+        "cagdas-dunya-edebiyati"
+      ],
+      "awards": [
+        {
+          "award": "asturias-prensesi-edebiyat-odulu",
+          "year": 2010
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "name": "Ahmet Hamdi Tanpınar",
+      "slug": "ahmet-hamdi-tanpinar",
+      "birthYear": 1901,
+      "birthPlace": "istanbul",
+      "deathYear": 1962,
+      "deathPlace": "istanbul",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cumhuriyet-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Ahmet Ümit",
+      "slug": "ahmet-umit",
+      "birthYear": 1960,
+      "birthPlace": "turkiye",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cagdas-turk-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Oğuz Atay",
+      "slug": "oguz-atay",
+      "birthYear": 1934,
+      "birthPlace": "turkiye",
+      "deathYear": 1977,
+      "deathPlace": "istanbul",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cumhuriyet-donemi-edebiyati",
+        "postmodernizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Yusuf Atılgan",
+      "slug": "yusuf-atilgan",
+      "birthYear": 1921,
+      "birthPlace": "turkiye",
+      "deathYear": 1989,
+      "deathPlace": "istanbul",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "bunalim-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Latife Tekin",
+      "slug": "latife-tekin",
+      "birthYear": 1957,
+      "birthPlace": "turkiye",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "1980-kusagi",
+        "buyulu-gercekcilik"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Ahmet Haşim",
+      "slug": "ahmet-hasim",
+      "birthYear": 1884,
+      "birthPlace": "bagdat",
+      "deathYear": 1933,
+      "deathPlace": "istanbul",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "fecr-i-ati",
+        "sembolizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Rasim Özdenören",
+      "slug": "rasim-ozdenoren",
+      "birthYear": 1940,
+      "birthPlace": "kahramanmaras",
+      "deathYear": 2022,
+      "deathPlace": "istanbul",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cumhuriyet-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Hakan Kağan",
+      "slug": "hakan-kagan",
+      "birthYear": null,
+      "birthPlace": "",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cagdas-turk-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Hıfzı Topuz",
+      "slug": "hifzi-topuz",
+      "birthYear": 1923,
+      "birthPlace": "istanbul",
+      "deathYear": 2021,
+      "deathPlace": "istanbul",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cagdas-turk-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Ahmed Günbay Yıldız",
+      "slug": "ahmed-gunbay-yildiz",
+      "birthYear": null,
+      "birthPlace": "",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cagdas-turk-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Ömer Rıza Doğrul",
+      "slug": "omer-riza-dogrul",
+      "birthYear": 1893,
+      "birthPlace": "kahire",
+      "deathYear": 1952,
+      "deathPlace": "",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cumhuriyet-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Walter Tevis",
+      "slug": "walter-tevis",
+      "birthYear": 1928,
+      "birthPlace": "san-francisco",
+      "deathYear": 1984,
+      "deathPlace": "new-york",
+      "nationalities": [
+        "amerikan"
+      ],
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "periods": [
+        "savas-sonrasi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Kemal Tahir",
+      "slug": "kemal-tahir",
+      "birthYear": 1910,
+      "birthPlace": "istanbul",
+      "deathYear": 1973,
+      "deathPlace": "istanbul",
+      "nationalities": [
+        "turk"
+      ],
+      "literaryTraditions": [
+        "turk-edebiyati"
+      ],
+      "periods": [
+        "cumhuriyet-donemi-edebiyati",
+        "toplumcu-gercekcilik"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "V. C. Andrews",
+      "slug": "v-c-andrews",
+      "birthYear": 1923,
+      "birthPlace": "amerika-birlesik-devletleri",
+      "deathYear": 1986,
+      "deathPlace": "amerika-birlesik-devletleri",
+      "nationalities": [
+        "amerikan"
+      ],
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "periods": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Andrew Neiderman",
+      "slug": "andrew-neiderman",
+      "birthYear": 1940,
+      "birthPlace": "new-york",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "amerikan"
+      ],
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "periods": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Tess Gerritsen",
+      "slug": "tess-gerritsen",
+      "birthYear": 1953,
+      "birthPlace": "amerika-birlesik-devletleri",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [
+        "amerikan"
+      ],
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "periods": [
+        "cagdas-dunya-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "James Boschert",
+      "slug": "james-boschert",
+      "birthYear": null,
+      "birthPlace": "",
+      "deathYear": null,
+      "deathPlace": "",
+      "nationalities": [],
+      "literaryTraditions": [],
+      "periods": [],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Charlotte Brontë",
+      "slug": "charlotte-bronte",
+      "birthYear": 1816,
+      "birthPlace": "ingiltere",
+      "deathYear": 1855,
+      "deathPlace": "ingiltere",
+      "nationalities": [
+        "ingiliz"
+      ],
+      "literaryTraditions": [
+        "ingiliz-edebiyati"
+      ],
+      "periods": [
+        "viktorya-donemi-edebiyati"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Jane Austen",
+      "slug": "jane-austen",
+      "birthYear": 1775,
+      "birthPlace": "ingiltere",
+      "deathYear": 1817,
+      "deathPlace": "ingiltere",
+      "nationalities": [
+        "ingiliz"
+      ],
+      "literaryTraditions": [
+        "ingiliz-edebiyati"
+      ],
+      "periods": [
+        "romantizm",
+        "realizm"
+      ],
+      "awards": [],
+      "status": "published"
+    },
+    {
+      "name": "Gabriel García Márquez",
+      "slug": "gabriel-garcia-marquez",
+      "birthYear": 1927,
+      "birthPlace": "kolombiya",
+      "deathYear": 2014,
+      "deathPlace": "meksika",
+      "nationalities": [
+        "kolombiyali"
+      ],
+      "literaryTraditions": [
+        "latin-amerika-edebiyati"
+      ],
+      "periods": [
+        "buyulu-gercekcilik",
+        "latin-amerika-patlamasi"
+      ],
+      "awards": [
+        {
+          "award": "nobel-edebiyat-odulu",
+          "year": 1982
+        }
+      ],
+      "status": "published"
+    },
+    {
+      "name": "John Steinbeck",
+      "slug": "john-steinbeck",
+      "birthYear": 1902,
+      "birthPlace": "amerika-birlesik-devletleri",
+      "deathYear": 1968,
+      "deathPlace": "new-york",
+      "nationalities": [
+        "amerikan"
+      ],
+      "literaryTraditions": [
+        "amerikan-edebiyati"
+      ],
+      "periods": [
+        "realizm"
+      ],
+      "awards": [
+        {
+          "award": "nobel-edebiyat-odulu",
+          "year": 1962
+        }
+      ],
+      "status": "published"
+    }
+  ]
+}

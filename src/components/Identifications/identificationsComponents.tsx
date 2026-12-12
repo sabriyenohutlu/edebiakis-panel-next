@@ -9,9 +9,8 @@ import {
   definitionMap,
   type DefinitionKey,
 } from "@/config/definitions.config";
-import { countDefinitions } from "@/services/definitions.service";
 import DefinitionTable from "./definitionTable"; // dosyayı nereye koyduysan
-
+import { useDefinitionCounts } from "@/apilib/definition-counts";
 const DEFAULT_KEY: DefinitionKey = "yazar";
 
 const IdentificationsInner = () => {
@@ -20,14 +19,7 @@ const IdentificationsInner = () => {
   const tip = searchParams.get("tip") as DefinitionKey | null;
   const active = tip && tip in definitionMap ? definitionMap[tip] : definitionMap[DEFAULT_KEY];
 
-  const [counts, setCounts] = useState<Record<string, number>>({});
-
-  // Sekme değiştikçe sayıları tazele
-  useEffect(() => {
-    countDefinitions(definitionConfigs.map((c) => c.collection))
-      .then(setCounts)
-      .catch(() => {});
-  }, [active.key]);
+  const counts = useDefinitionCounts(definitionConfigs.map((d) => d.collection));
 
   const select = (key: DefinitionKey) => {
     router.replace(`?tip=${key}`, { scroll: false });

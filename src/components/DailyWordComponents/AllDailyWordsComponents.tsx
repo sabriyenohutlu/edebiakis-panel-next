@@ -50,7 +50,7 @@ export default function AllDailyWordsComponents() {
         loading={loading}
         error={error}
         routes={DAILY_WORD_ROUTES}
-        singular="Söz"
+        singular="Günün Alıntısı"
         searchPlaceholder="Söz veya yazar ara..."
         renderTitle={renderQuote}
         extraColumns={extraColumns}

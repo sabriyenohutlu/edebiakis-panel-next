@@ -1,0 +1,617 @@
+{
+  "collection": "genres",
+  "matchBy": "slug",
+  "count": 87,
+  "note": "Sheet 'Tür ve Alt Tür' sekmesinden (revizyon 84). parent: üst türün slug'ı (boşsa ana tür). scope: work=Eser, poem=Şiir, both=Her ikisi. Sheet'te açıklama ve özellikler yok: mevcut kayıtlarda korunur. Not ve Karar aktarılmaz.",
+  "items": [
+    {
+      "name": "Roman",
+      "slug": "roman",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Psikolojik Roman",
+      "slug": "psikolojik-roman",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Tarihî Roman",
+      "slug": "tarihi-roman",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Toplumsal Roman",
+      "slug": "toplumsal-roman",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Felsefi Roman",
+      "slug": "felsefi-roman",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Aşk Romanı",
+      "slug": "ask-romani",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Macera Romanı",
+      "slug": "macera-romani",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Gelişim Romanı",
+      "slug": "gelisim-romani",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Savaş Romanı",
+      "slug": "savas-romani",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Köy Romanı",
+      "slug": "koy-romani",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Biyografik Roman",
+      "slug": "biyografik-roman",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Otobiyografik Roman",
+      "slug": "otobiyografik-roman",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Mektup Roman",
+      "slug": "mektup-roman",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Distopya",
+      "slug": "distopya",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Ütopya",
+      "slug": "utopya",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Bilim Kurgu",
+      "slug": "bilim-kurgu",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Fantastik",
+      "slug": "fantastik",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Polisiye",
+      "slug": "polisiye",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Gerilim",
+      "slug": "gerilim",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Korku",
+      "slug": "korku",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Gotik",
+      "slug": "gotik",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Pikaresk Roman",
+      "slug": "pikaresk-roman",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Satirik Roman",
+      "slug": "satirik-roman",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Alegorik Roman",
+      "slug": "alegorik-roman",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Aile Romanı",
+      "slug": "aile-romani",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Bilinç Akışı Romanı",
+      "slug": "bilinc-akisi-romani",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Kıyamet Sonrası",
+      "slug": "kiyamet-sonrasi",
+      "parent": "roman",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Hikâye",
+      "slug": "hikaye",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Olay Hikâyesi",
+      "slug": "olay-hikayesi",
+      "parent": "hikaye",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Durum Hikâyesi",
+      "slug": "durum-hikayesi",
+      "parent": "hikaye",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Halk Hikâyesi",
+      "slug": "halk-hikayesi",
+      "parent": "hikaye",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Novella",
+      "slug": "novella",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Şiir",
+      "slug": "siir",
+      "parent": "",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Lirik Şiir",
+      "slug": "lirik-siir",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Epik Şiir",
+      "slug": "epik-siir",
+      "parent": "siir",
+      "scope": "both",
+      "status": "published"
+    },
+    {
+      "name": "Didaktik Şiir",
+      "slug": "didaktik-siir",
+      "parent": "siir",
+      "scope": "both",
+      "status": "published"
+    },
+    {
+      "name": "Pastoral Şiir",
+      "slug": "pastoral-siir",
+      "parent": "siir",
+      "scope": "both",
+      "status": "published"
+    },
+    {
+      "name": "Satirik Şiir",
+      "slug": "satirik-siir",
+      "parent": "siir",
+      "scope": "both",
+      "status": "published"
+    },
+    {
+      "name": "Serbest Şiir",
+      "slug": "serbest-siir",
+      "parent": "siir",
+      "scope": "both",
+      "status": "published"
+    },
+    {
+      "name": "Mensur Şiir",
+      "slug": "mensur-siir",
+      "parent": "siir",
+      "scope": "both",
+      "status": "published"
+    },
+    {
+      "name": "Gazel",
+      "slug": "gazel",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Kaside",
+      "slug": "kaside",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Rubai",
+      "slug": "rubai",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Mesnevi",
+      "slug": "mesnevi",
+      "parent": "siir",
+      "scope": "both",
+      "status": "published"
+    },
+    {
+      "name": "Koşma",
+      "slug": "kosma",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Mani",
+      "slug": "mani",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Ağıt",
+      "slug": "agit",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Sone",
+      "slug": "sone",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Haiku",
+      "slug": "haiku",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Murabba",
+      "slug": "murabba",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Şarkı",
+      "slug": "sarki",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Tuyuğ",
+      "slug": "tuyug",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Terkib-i Bent",
+      "slug": "terkib-i-bent",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Terci-i Bent",
+      "slug": "terci-i-bent",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Müstezat",
+      "slug": "mustezat",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "İlahi",
+      "slug": "ilahi",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Nefes",
+      "slug": "nefes",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Semai",
+      "slug": "semai",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Varsağı",
+      "slug": "varsagi",
+      "parent": "siir",
+      "scope": "poem",
+      "status": "published"
+    },
+    {
+      "name": "Tiyatro",
+      "slug": "tiyatro",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Trajedi",
+      "slug": "trajedi",
+      "parent": "tiyatro",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Komedi",
+      "slug": "komedi",
+      "parent": "tiyatro",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Dram",
+      "slug": "dram",
+      "parent": "tiyatro",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Absürt Tiyatro",
+      "slug": "absurt-tiyatro",
+      "parent": "tiyatro",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Destan",
+      "slug": "destan",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Masal",
+      "slug": "masal",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Fabl",
+      "slug": "fabl",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Mizah",
+      "slug": "mizah",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Grafik Roman",
+      "slug": "grafik-roman",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Deneme",
+      "slug": "deneme",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Eleştiri",
+      "slug": "elestiri",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Makale",
+      "slug": "makale",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Fıkra",
+      "slug": "fikra",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Sohbet",
+      "slug": "sohbet",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Düşünce ve Felsefe",
+      "slug": "dusunce-ve-felsefe",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Diyalog",
+      "slug": "diyalog",
+      "parent": "dusunce-ve-felsefe",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Psikoloji",
+      "slug": "psikoloji",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Tarih",
+      "slug": "tarih",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Söylev",
+      "slug": "soylev",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Biyografi",
+      "slug": "biyografi",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Otobiyografi",
+      "slug": "otobiyografi",
+      "parent": "biyografi",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Anı",
+      "slug": "ani",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Günlük",
+      "slug": "gunluk",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Mektup",
+      "slug": "mektup",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Gezi Yazısı",
+      "slug": "gezi-yazisi",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Söyleşi",
+      "slug": "soylesi",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    },
+    {
+      "name": "Çocuk ve Gençlik",
+      "slug": "cocuk-ve-genclik",
+      "parent": "",
+      "scope": "work",
+      "status": "published"
+    }
+  ]
+}

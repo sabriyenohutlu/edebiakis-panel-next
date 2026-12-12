@@ -1,0 +1,1077 @@
+{
+  "collection": "awards",
+  "matchBy": "slug",
+  "count": 111,
+  "note": "Sheet 'Ödüller' sekmesinden (revizyon 87). givenTo: work=Eser, author=Yazar, both=Eser ve Yazar. categories: Dallar. place: Coğrafya slug'ı (Coğrafya sekmesindeki Ad → Slug), 2. turda geographies kimliğine çevrilir. Not ve Karar aktarılmaz; açıklama ve bağlantılar sheet'te yok, mevcut kayıtlarda korunur.",
+  "items": [
+    {
+      "name": "Nobel Edebiyat Ödülü",
+      "slug": "nobel-edebiyat-odulu",
+      "originalName": "Nobel Prize in Literature",
+      "givenTo": "author",
+      "categories": [],
+      "place": "isvec",
+      "status": "published"
+    },
+    {
+      "name": "Uluslararası Booker Ödülü",
+      "slug": "uluslararasi-booker-odulu",
+      "originalName": "International Booker Prize",
+      "givenTo": "work",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "Neustadt Uluslararası Edebiyat Ödülü",
+      "slug": "neustadt-uluslararasi-edebiyat-odulu",
+      "originalName": "Neustadt International Prize for Literature",
+      "givenTo": "author",
+      "categories": [],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Franz Kafka Ödülü",
+      "slug": "franz-kafka-odulu",
+      "originalName": "Cena Franze Kafky",
+      "givenTo": "author",
+      "categories": [],
+      "place": "cekya",
+      "status": "published"
+    },
+    {
+      "name": "Kudüs Ödülü",
+      "slug": "kudus-odulu",
+      "originalName": "Jerusalem Prize",
+      "givenTo": "author",
+      "categories": [],
+      "place": "israil",
+      "status": "published"
+    },
+    {
+      "name": "Uluslararası Dublin Edebiyat Ödülü",
+      "slug": "uluslararasi-dublin-edebiyat-odulu",
+      "originalName": "International Dublin Literary Award",
+      "givenTo": "work",
+      "categories": [],
+      "place": "irlanda",
+      "status": "published"
+    },
+    {
+      "name": "Avrupa Birliği Edebiyat Ödülü",
+      "slug": "avrupa-birligi-edebiyat-odulu",
+      "originalName": "European Union Prize for Literature",
+      "givenTo": "work",
+      "categories": [],
+      "place": "avrupa",
+      "status": "published"
+    },
+    {
+      "name": "Avrupa Edebiyatı Avusturya Devlet Ödülü",
+      "slug": "avrupa-edebiyati-avusturya-devlet-odulu",
+      "originalName": "Österreichischer Staatspreis für Europäische Literatur",
+      "givenTo": "author",
+      "categories": [],
+      "place": "avusturya",
+      "status": "published"
+    },
+    {
+      "name": "Hans Christian Andersen Ödülü",
+      "slug": "hans-christian-andersen-odulu",
+      "originalName": "Hans Christian Andersen Award",
+      "givenTo": "author",
+      "categories": [
+        "Yazar",
+        "Resimleyen"
+      ],
+      "place": "isvicre",
+      "status": "published"
+    },
+    {
+      "name": "Astrid Lindgren Anma Ödülü",
+      "slug": "astrid-lindgren-anma-odulu",
+      "originalName": "Astrid Lindgren Memorial Award",
+      "givenTo": "author",
+      "categories": [],
+      "place": "isvec",
+      "status": "published"
+    },
+    {
+      "name": "Uluslararası İbsen Ödülü",
+      "slug": "uluslararasi-ibsen-odulu",
+      "originalName": "International Ibsen Award",
+      "givenTo": "author",
+      "categories": [],
+      "place": "norvec",
+      "status": "published"
+    },
+    {
+      "name": "Struga Altın Çelenk Ödülü",
+      "slug": "struga-altin-celenk-odulu",
+      "originalName": "Golden Wreath of Struga Poetry Evenings",
+      "givenTo": "author",
+      "categories": [],
+      "place": "kuzey-makedonya",
+      "status": "published"
+    },
+    {
+      "name": "Griffin Şiir Ödülü",
+      "slug": "griffin-siir-odulu",
+      "originalName": "Griffin Poetry Prize",
+      "givenTo": "work",
+      "categories": [],
+      "place": "kanada",
+      "status": "published"
+    },
+    {
+      "name": "Hugo Ödülü",
+      "slug": "hugo-odulu",
+      "originalName": "Hugo Award",
+      "givenTo": "work",
+      "categories": [
+        "Roman",
+        "Novella",
+        "Öykü"
+      ],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Nebula Ödülü",
+      "slug": "nebula-odulu",
+      "originalName": "Nebula Award",
+      "givenTo": "work",
+      "categories": [
+        "Roman",
+        "Novella",
+        "Öykü"
+      ],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Dünya Fantastik Ödülü",
+      "slug": "dunya-fantastik-odulu",
+      "originalName": "World Fantasy Award",
+      "givenTo": "work",
+      "categories": [],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Bram Stoker Ödülü",
+      "slug": "bram-stoker-odulu",
+      "originalName": "Bram Stoker Award",
+      "givenTo": "work",
+      "categories": [],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Edgar Ödülü",
+      "slug": "edgar-odulu",
+      "originalName": "Edgar Allan Poe Award",
+      "givenTo": "work",
+      "categories": [],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Arthur C. Clarke Ödülü",
+      "slug": "arthur-c-clarke-odulu",
+      "originalName": "Arthur C. Clarke Award",
+      "givenTo": "work",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "CWA Altın Hançer Ödülü",
+      "slug": "cwa-altin-hancer-odulu",
+      "originalName": "CWA Gold Dagger",
+      "givenTo": "work",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "Pulitzer Ödülü",
+      "slug": "pulitzer-odulu",
+      "originalName": "Pulitzer Prize",
+      "givenTo": "work",
+      "categories": [
+        "Kurgu",
+        "Şiir",
+        "Drama",
+        "Tarih",
+        "Biyografi",
+        "Genel Kurgu Dışı"
+      ],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Ulusal Kitap Ödülü",
+      "slug": "ulusal-kitap-odulu",
+      "originalName": "National Book Award",
+      "givenTo": "work",
+      "categories": [
+        "Kurgu",
+        "Kurgu Dışı",
+        "Şiir",
+        "Çeviri Edebiyat",
+        "Gençlik Edebiyatı"
+      ],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Ulusal Kitap Eleştirmenleri Çevresi Ödülü",
+      "slug": "ulusal-kitap-elestirmenleri-cevresi-odulu",
+      "originalName": "National Book Critics Circle Award",
+      "givenTo": "work",
+      "categories": [
+        "Kurgu",
+        "Kurgu Dışı",
+        "Şiir",
+        "Biyografi",
+        "Eleştiri"
+      ],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "PEN/Faulkner Ödülü",
+      "slug": "pen-faulkner-odulu",
+      "originalName": "PEN/Faulkner Award for Fiction",
+      "givenTo": "work",
+      "categories": [],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "O. Henry Ödülü",
+      "slug": "o-henry-odulu",
+      "originalName": "O. Henry Prize",
+      "givenTo": "work",
+      "categories": [],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Newbery Madalyası",
+      "slug": "newbery-madalyasi",
+      "originalName": "Newbery Medal",
+      "givenTo": "work",
+      "categories": [],
+      "place": "amerika-birlesik-devletleri",
+      "status": "published"
+    },
+    {
+      "name": "Giller Ödülü",
+      "slug": "giller-odulu",
+      "originalName": "Scotiabank Giller Prize",
+      "givenTo": "work",
+      "categories": [],
+      "place": "kanada",
+      "status": "published"
+    },
+    {
+      "name": "Genel Vali Edebiyat Ödülleri",
+      "slug": "genel-vali-edebiyat-odulleri",
+      "originalName": "Governor General's Literary Awards",
+      "givenTo": "work",
+      "categories": [
+        "Kurgu",
+        "Şiir",
+        "Drama",
+        "Kurgu Dışı",
+        "Çeviri"
+      ],
+      "place": "kanada",
+      "status": "published"
+    },
+    {
+      "name": "Cervantes Ödülü",
+      "slug": "cervantes-odulu",
+      "originalName": "Premio Miguel de Cervantes",
+      "givenTo": "author",
+      "categories": [],
+      "place": "ispanya",
+      "status": "published"
+    },
+    {
+      "name": "Asturias Prensesi Edebiyat Ödülü",
+      "slug": "asturias-prensesi-edebiyat-odulu",
+      "originalName": "Premio Princesa de Asturias de las Letras",
+      "givenTo": "author",
+      "categories": [],
+      "place": "ispanya",
+      "status": "published"
+    },
+    {
+      "name": "Planeta Ödülü",
+      "slug": "planeta-odulu",
+      "originalName": "Premio Planeta",
+      "givenTo": "work",
+      "categories": [],
+      "place": "ispanya",
+      "status": "published"
+    },
+    {
+      "name": "Nadal Ödülü",
+      "slug": "nadal-odulu",
+      "originalName": "Premio Nadal",
+      "givenTo": "work",
+      "categories": [],
+      "place": "ispanya",
+      "status": "published"
+    },
+    {
+      "name": "Alfaguara Roman Ödülü",
+      "slug": "alfaguara-roman-odulu",
+      "originalName": "Premio Alfaguara de Novela",
+      "givenTo": "work",
+      "categories": [],
+      "place": "ispanya",
+      "status": "published"
+    },
+    {
+      "name": "İspanya Ulusal Anlatı Ödülü",
+      "slug": "ispanya-ulusal-anlati-odulu",
+      "originalName": "Premio Nacional de Narrativa",
+      "givenTo": "work",
+      "categories": [],
+      "place": "ispanya",
+      "status": "published"
+    },
+    {
+      "name": "Camões Ödülü",
+      "slug": "camoes-odulu",
+      "originalName": "Prémio Camões",
+      "givenTo": "author",
+      "categories": [],
+      "place": "portekiz",
+      "status": "published"
+    },
+    {
+      "name": "Rómulo Gallegos Ödülü",
+      "slug": "romulo-gallegos-odulu",
+      "originalName": "Premio Rómulo Gallegos",
+      "givenTo": "work",
+      "categories": [],
+      "place": "latin-amerika",
+      "status": "published"
+    },
+    {
+      "name": "FIL Edebiyat Ödülü",
+      "slug": "fil-edebiyat-odulu",
+      "originalName": "Premio FIL de Literatura en Lenguas Romances",
+      "givenTo": "author",
+      "categories": [],
+      "place": "meksika",
+      "status": "published"
+    },
+    {
+      "name": "Xavier Villaurrutia Ödülü",
+      "slug": "xavier-villaurrutia-odulu",
+      "originalName": "Premio Xavier Villaurrutia",
+      "givenTo": "work",
+      "categories": [],
+      "place": "meksika",
+      "status": "published"
+    },
+    {
+      "name": "Casa de las Américas Ödülü",
+      "slug": "casa-de-las-americas-odulu",
+      "originalName": "Premio Casa de las Américas",
+      "givenTo": "work",
+      "categories": [],
+      "place": "kuba",
+      "status": "published"
+    },
+    {
+      "name": "Şili Ulusal Edebiyat Ödülü",
+      "slug": "sili-ulusal-edebiyat-odulu",
+      "originalName": "Premio Nacional de Literatura de Chile",
+      "givenTo": "author",
+      "categories": [],
+      "place": "sili",
+      "status": "published"
+    },
+    {
+      "name": "Machado de Assis Ödülü",
+      "slug": "machado-de-assis-odulu",
+      "originalName": "Prêmio Machado de Assis",
+      "givenTo": "author",
+      "categories": [],
+      "place": "brezilya",
+      "status": "published"
+    },
+    {
+      "name": "Jabuti Ödülü",
+      "slug": "jabuti-odulu",
+      "originalName": "Prêmio Jabuti",
+      "givenTo": "work",
+      "categories": [],
+      "place": "brezilya",
+      "status": "published"
+    },
+    {
+      "name": "Booker Ödülü",
+      "slug": "booker-odulu",
+      "originalName": "Booker Prize",
+      "givenTo": "work",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "Kadınlar Kurgu Ödülü",
+      "slug": "kadinlar-kurgu-odulu",
+      "originalName": "Women's Prize for Fiction",
+      "givenTo": "work",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "Costa Kitap Ödülleri",
+      "slug": "costa-kitap-odulleri",
+      "originalName": "Costa Book Awards",
+      "givenTo": "work",
+      "categories": [
+        "Roman",
+        "İlk Roman",
+        "Biyografi",
+        "Şiir",
+        "Çocuk Kitabı"
+      ],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "James Tait Black Anma Ödülü",
+      "slug": "james-tait-black-anma-odulu",
+      "originalName": "James Tait Black Memorial Prize",
+      "givenTo": "work",
+      "categories": [
+        "Kurgu",
+        "Biyografi",
+        "Drama"
+      ],
+      "place": "iskocya",
+      "status": "published"
+    },
+    {
+      "name": "T. S. Eliot Şiir Ödülü",
+      "slug": "t-s-eliot-siir-odulu",
+      "originalName": "T. S. Eliot Prize",
+      "givenTo": "work",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "Forward Şiir Ödülleri",
+      "slug": "forward-siir-odulleri",
+      "originalName": "Forward Prizes for Poetry",
+      "givenTo": "work",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "Somerset Maugham Ödülü",
+      "slug": "somerset-maugham-odulu",
+      "originalName": "Somerset Maugham Award",
+      "givenTo": "work",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "Carnegie Madalyası",
+      "slug": "carnegie-madalyasi",
+      "originalName": "Carnegie Medal",
+      "givenTo": "work",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "David Cohen Ödülü",
+      "slug": "david-cohen-odulu",
+      "originalName": "David Cohen Prize for Literature",
+      "givenTo": "author",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "PEN Pinter Ödülü",
+      "slug": "pen-pinter-odulu",
+      "originalName": "PEN Pinter Prize",
+      "givenTo": "author",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "Caine Ödülü",
+      "slug": "caine-odulu",
+      "originalName": "AKO Caine Prize for African Writing",
+      "givenTo": "work",
+      "categories": [],
+      "place": "birlesik-krallik",
+      "status": "published"
+    },
+    {
+      "name": "Goncourt Ödülü",
+      "slug": "goncourt-odulu",
+      "originalName": "Prix Goncourt",
+      "givenTo": "work",
+      "categories": [],
+      "place": "fransa",
+      "status": "published"
+    },
+    {
+      "name": "Renaudot Ödülü",
+      "slug": "renaudot-odulu",
+      "originalName": "Prix Renaudot",
+      "givenTo": "work",
+      "categories": [],
+      "place": "fransa",
+      "status": "published"
+    },
+    {
+      "name": "Femina Ödülü",
+      "slug": "femina-odulu",
+      "originalName": "Prix Femina",
+      "givenTo": "work",
+      "categories": [],
+      "place": "fransa",
+      "status": "published"
+    },
+    {
+      "name": "Médicis Ödülü",
+      "slug": "medicis-odulu",
+      "originalName": "Prix Médicis",
+      "givenTo": "work",
+      "categories": [],
+      "place": "fransa",
+      "status": "published"
+    },
+    {
+      "name": "Interallié Ödülü",
+      "slug": "interallie-odulu",
+      "originalName": "Prix Interallié",
+      "givenTo": "work",
+      "categories": [],
+      "place": "fransa",
+      "status": "published"
+    },
+    {
+      "name": "Fransız Akademisi Büyük Roman Ödülü",
+      "slug": "fransiz-akademisi-buyuk-roman-odulu",
+      "originalName": "Grand Prix du roman de l'Académie française",
+      "givenTo": "work",
+      "categories": [],
+      "place": "fransa",
+      "status": "published"
+    },
+    {
+      "name": "Fransız-Arap Dostluk Ödülü",
+      "slug": "fransiz-arap-dostluk-odulu",
+      "originalName": "Prix de l'Amitié franco-arabe",
+      "givenTo": "work",
+      "categories": [],
+      "place": "fransa",
+      "status": "published"
+    },
+    {
+      "name": "Georg Büchner Ödülü",
+      "slug": "georg-buchner-odulu",
+      "originalName": "Georg-Büchner-Preis",
+      "givenTo": "author",
+      "categories": [],
+      "place": "almanya",
+      "status": "published"
+    },
+    {
+      "name": "Alman Kitap Ödülü",
+      "slug": "alman-kitap-odulu",
+      "originalName": "Deutscher Buchpreis",
+      "givenTo": "work",
+      "categories": [],
+      "place": "almanya",
+      "status": "published"
+    },
+    {
+      "name": "Alman Kitapçılar Birliği Barış Ödülü",
+      "slug": "alman-kitapcilar-birligi-baris-odulu",
+      "originalName": "Friedenspreis des Deutschen Buchhandels",
+      "givenTo": "author",
+      "categories": [],
+      "place": "almanya",
+      "status": "published"
+    },
+    {
+      "name": "Goethe Ödülü",
+      "slug": "goethe-odulu",
+      "originalName": "Goethepreis der Stadt Frankfurt",
+      "givenTo": "author",
+      "categories": [],
+      "place": "almanya",
+      "status": "published"
+    },
+    {
+      "name": "Kleist Ödülü",
+      "slug": "kleist-odulu",
+      "originalName": "Kleist-Preis",
+      "givenTo": "author",
+      "categories": [],
+      "place": "almanya",
+      "status": "published"
+    },
+    {
+      "name": "Leipzig Kitap Fuarı Ödülü",
+      "slug": "leipzig-kitap-fuari-odulu",
+      "originalName": "Preis der Leipziger Buchmesse",
+      "givenTo": "work",
+      "categories": [
+        "Kurgu",
+        "Kurgu Dışı",
+        "Çeviri"
+      ],
+      "place": "almanya",
+      "status": "published"
+    },
+    {
+      "name": "Ingeborg Bachmann Ödülü",
+      "slug": "ingeborg-bachmann-odulu",
+      "originalName": "Ingeborg-Bachmann-Preis",
+      "givenTo": "work",
+      "categories": [],
+      "place": "avusturya",
+      "status": "published"
+    },
+    {
+      "name": "Strega Ödülü",
+      "slug": "strega-odulu",
+      "originalName": "Premio Strega",
+      "givenTo": "work",
+      "categories": [],
+      "place": "italya",
+      "status": "published"
+    },
+    {
+      "name": "Campiello Ödülü",
+      "slug": "campiello-odulu",
+      "originalName": "Premio Campiello",
+      "givenTo": "work",
+      "categories": [],
+      "place": "italya",
+      "status": "published"
+    },
+    {
+      "name": "Viareggio Ödülü",
+      "slug": "viareggio-odulu",
+      "originalName": "Premio Viareggio",
+      "givenTo": "work",
+      "categories": [
+        "Anlatı",
+        "Şiir",
+        "Deneme"
+      ],
+      "place": "italya",
+      "status": "published"
+    },
+    {
+      "name": "Kuzey Konseyi Edebiyat Ödülü",
+      "slug": "kuzey-konseyi-edebiyat-odulu",
+      "originalName": "Nordic Council Literature Prize",
+      "givenTo": "work",
+      "categories": [],
+      "place": "iskandinavya",
+      "status": "published"
+    },
+    {
+      "name": "August Ödülü",
+      "slug": "august-odulu",
+      "originalName": "Augustpriset",
+      "givenTo": "work",
+      "categories": [],
+      "place": "isvec",
+      "status": "published"
+    },
+    {
+      "name": "Hollanda Edebiyatı Ödülü",
+      "slug": "hollanda-edebiyati-odulu",
+      "originalName": "Prijs der Nederlandse Letteren",
+      "givenTo": "author",
+      "categories": [],
+      "place": "hollanda",
+      "status": "published"
+    },
+    {
+      "name": "Libris Edebiyat Ödülü",
+      "slug": "libris-edebiyat-odulu",
+      "originalName": "Libris Literatuur Prijs",
+      "givenTo": "work",
+      "categories": [],
+      "place": "hollanda",
+      "status": "published"
+    },
+    {
+      "name": "Nike Ödülü",
+      "slug": "nike-odulu",
+      "originalName": "Nagroda Literacka Nike",
+      "givenTo": "work",
+      "categories": [],
+      "place": "polonya",
+      "status": "published"
+    },
+    {
+      "name": "Kossuth Ödülü",
+      "slug": "kossuth-odulu",
+      "originalName": "Kossuth-díj",
+      "givenTo": "author",
+      "categories": [],
+      "place": "macaristan",
+      "status": "published"
+    },
+    {
+      "name": "Büyük Kitap Ödülü",
+      "slug": "buyuk-kitap-odulu",
+      "originalName": "Bolşaya Kniga",
+      "givenTo": "work",
+      "categories": [],
+      "place": "rusya",
+      "status": "published"
+    },
+    {
+      "name": "Rus Booker Ödülü",
+      "slug": "rus-booker-odulu",
+      "originalName": "Russkiy Buker",
+      "givenTo": "work",
+      "categories": [],
+      "place": "rusya",
+      "status": "published"
+    },
+    {
+      "name": "Akutagawa Ödülü",
+      "slug": "akutagawa-odulu",
+      "originalName": "Akutagawa Ryūnosuke Shō",
+      "givenTo": "work",
+      "categories": [],
+      "place": "japonya",
+      "status": "published"
+    },
+    {
+      "name": "Naoki Ödülü",
+      "slug": "naoki-odulu",
+      "originalName": "Naoki Sanjūgo Shō",
+      "givenTo": "work",
+      "categories": [],
+      "place": "japonya",
+      "status": "published"
+    },
+    {
+      "name": "Tanizaki Ödülü",
+      "slug": "tanizaki-odulu",
+      "originalName": "Tanizaki Jun'ichirō Shō",
+      "givenTo": "work",
+      "categories": [],
+      "place": "japonya",
+      "status": "published"
+    },
+    {
+      "name": "Mao Dun Edebiyat Ödülü",
+      "slug": "mao-dun-edebiyat-odulu",
+      "originalName": "Mao Dun Wenxue Jiang",
+      "givenTo": "work",
+      "categories": [],
+      "place": "cin",
+      "status": "published"
+    },
+    {
+      "name": "Yi Sang Edebiyat Ödülü",
+      "slug": "yi-sang-edebiyat-odulu",
+      "originalName": "Yi Sang Munhaksang",
+      "givenTo": "work",
+      "categories": [],
+      "place": "guney-kore",
+      "status": "published"
+    },
+    {
+      "name": "Sahitya Akademi Ödülü",
+      "slug": "sahitya-akademi-odulu",
+      "originalName": "Sahitya Akademi Award",
+      "givenTo": "work",
+      "categories": [],
+      "place": "hindistan",
+      "status": "published"
+    },
+    {
+      "name": "Jnanpith Ödülü",
+      "slug": "jnanpith-odulu",
+      "originalName": "Jnanpith Award",
+      "givenTo": "author",
+      "categories": [],
+      "place": "hindistan",
+      "status": "published"
+    },
+    {
+      "name": "Uluslararası Arap Roman Ödülü",
+      "slug": "uluslararasi-arap-roman-odulu",
+      "originalName": "International Prize for Arabic Fiction",
+      "givenTo": "work",
+      "categories": [],
+      "place": "ortadogu",
+      "status": "published"
+    },
+    {
+      "name": "Necib Mahfuz Edebiyat Madalyası",
+      "slug": "necib-mahfuz-edebiyat-madalyasi",
+      "originalName": "Naguib Mahfouz Medal for Literature",
+      "givenTo": "work",
+      "categories": [],
+      "place": "misir",
+      "status": "published"
+    },
+    {
+      "name": "Nijerya Edebiyat Ödülü",
+      "slug": "nijerya-edebiyat-odulu",
+      "originalName": "Nigeria Prize for Literature",
+      "givenTo": "work",
+      "categories": [],
+      "place": "nijerya",
+      "status": "published"
+    },
+    {
+      "name": "Miles Franklin Ödülü",
+      "slug": "miles-franklin-odulu",
+      "originalName": "Miles Franklin Literary Award",
+      "givenTo": "work",
+      "categories": [],
+      "place": "avustralya",
+      "status": "published"
+    },
+    {
+      "name": "Orhan Kemal Roman Armağanı",
+      "slug": "orhan-kemal-roman-armagani",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Sait Faik Hikâye Armağanı",
+      "slug": "sait-faik-hikaye-armagani",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Yunus Nadi Ödülleri",
+      "slug": "yunus-nadi-odulleri",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [
+        "Roman",
+        "Öykü",
+        "Şiir"
+      ],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Sedat Simavi Edebiyat Ödülü",
+      "slug": "sedat-simavi-edebiyat-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Cevdet Kudret Edebiyat Ödülü",
+      "slug": "cevdet-kudret-edebiyat-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Haldun Taner Öykü Ödülü",
+      "slug": "haldun-taner-oyku-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Behçet Necatigil Şiir Ödülü",
+      "slug": "behcet-necatigil-siir-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Cemal Süreya Şiir Ödülü",
+      "slug": "cemal-sureya-siir-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Metin Altıok Şiir Ödülü",
+      "slug": "metin-altiok-siir-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Ceyhun Atuf Kansu Şiir Ödülü",
+      "slug": "ceyhun-atuf-kansu-siir-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Arkadaş Z. Özger Şiir Ödülü",
+      "slug": "arkadas-z-ozger-siir-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Yaşar Nabi Nayır Gençlik Ödülleri",
+      "slug": "yasar-nabi-nayir-genclik-odulleri",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [
+        "Şiir",
+        "Öykü",
+        "İnceleme"
+      ],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Notre Dame de Sion Edebiyat Ödülü",
+      "slug": "notre-dame-de-sion-edebiyat-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Duygu Asena Roman Ödülü",
+      "slug": "duygu-asena-roman-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Dünya Kitap Yılın Kitabı Ödülü",
+      "slug": "dunya-kitap-yilin-kitabi-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Türkiye Yazarlar Birliği Ödülleri",
+      "slug": "turkiye-yazarlar-birligi-odulleri",
+      "originalName": "",
+      "givenTo": "both",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Necip Fazıl Ödülleri",
+      "slug": "necip-fazil-odulleri",
+      "originalName": "",
+      "givenTo": "both",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Erdal Öz Edebiyat Ödülü",
+      "slug": "erdal-oz-edebiyat-odulu",
+      "originalName": "",
+      "givenTo": "author",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülü",
+      "slug": "cumhurbaskanligi-kultur-ve-sanat-buyuk-odulu",
+      "originalName": "",
+      "givenTo": "author",
+      "categories": [
+        "Edebiyat"
+      ],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Türk Dil Kurumu Ödülleri",
+      "slug": "turk-dil-kurumu-odulleri",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [
+        "Roman",
+        "Öykü",
+        "Şiir",
+        "Deneme",
+        "Tiyatro"
+      ],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "Madaralı Roman Ödülü",
+      "slug": "madarali-roman-odulu",
+      "originalName": "",
+      "givenTo": "work",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    },
+    {
+      "name": "TÜYAP Onur Yazarı",
+      "slug": "tuyap-onur-yazari",
+      "originalName": "",
+      "givenTo": "author",
+      "categories": [],
+      "place": "turkiye",
+      "status": "published"
+    }
+  ]
+}

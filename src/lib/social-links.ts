@@ -71,3 +71,20 @@ export function youtubeThumbnail(urls: string[]): string | null {
   }
   return null;
 }
+// Paylaşım bağlantılarından takip eklerini temizler; içeriği belirten parametreler (v, t…) kalır
+const TRACKING_PARAMS = [/^utm_/i, /^fbclid$/i, /^gclid$/i, /^igsh(id)?$/i, /^si$/i, /^feature$/i, /^mibextid$/i];
+
+export function cleanShareUrl(raw: string) {
+  const value = raw.trim();
+  try {
+    const url = new URL(value);
+    [...url.searchParams.keys()].forEach((key) => {
+      if (TRACKING_PARAMS.some((re) => re.test(key))) url.searchParams.delete(key);
+    });
+    url.hash = url.hash === "#" ? "" : url.hash;
+    // Parametre kalmadıysa sondaki "?" de gider
+    return url.toString().replace(/\?$/, "");
+  } catch {
+    return value; // Geçersiz bağlantıysa olduğu gibi bırak (doğrulama zaten uyarır)
+  }
+}

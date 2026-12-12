@@ -156,7 +156,7 @@ export const definitionConfigs: DefinitionConfig[] = [
   },
   {
     key: "eser",
-    label: "Eserler",
+    label: "Eser",
     pluralLabel: "Eserler / Kitaplar",
       description: "Romanlar, öykü ve şiir kitapları, oyunlar; yazar, tür, dönem ve baskı bilgileriyle.",
 
@@ -228,7 +228,7 @@ export const definitionConfigs: DefinitionConfig[] = [
   },
   {
     key: "donem",
-    label: "Dönem",
+    label: "Dönem / Akım",
     pluralLabel: "Dönemler / Akımlar",
     description: "Edebi dönemler ve akımlar; yıl aralığı ve özellikleriyle.",
     icon: Hourglass,
