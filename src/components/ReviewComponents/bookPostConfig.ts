@@ -1,6 +1,8 @@
 // src/components/ReviewComponents/bookPostConfig.ts
-export type BookKind = "review" | "recommendation";
 import { SITE_SECTIONS } from "@/config/site-routes";
+
+export type BookKind = "review" | "recommendation";
+
 export type BookPostConfig = {
   kind: BookKind;
   singular: string;         // "İnceleme"
@@ -9,7 +11,7 @@ export type BookPostConfig = {
   accusative: string;       // "İncelemeyi"
   workLabel: string;        // "İncelenen Kitap"
   titleSuffix: string;      // Başlık önerisi: "<kitap adı> üzerine bir inceleme"
-  slugPrefix: string;       // "/inceleme/"
+  slugPrefix: string;       // Sitedeki adres öneki
   routes: { list: string; create: string; edit: (id: string) => string };
 };
 
@@ -22,11 +24,11 @@ export const BOOK_CONFIGS: Record<BookKind, BookPostConfig> = {
     accusative: "İncelemeyi",
     workLabel: "İncelenen Kitap",
     titleSuffix: "üzerine bir inceleme",
-     slugPrefix: SITE_SECTIONS.bookReview,
+    slugPrefix: SITE_SECTIONS.bookReview,
     routes: {
-            list: "/icerik-yonetimi/kitap/oneri/tum-oneriler",
-      create: "/icerik-yonetimi/kitap/oneriler/oneri-ekle",   // ← "oneriler"
-      edit: (id) => `/icerik-yonetimi/kitap/oneri/${id}/duzenle`,
+      list: "/icerik-yonetimi/kitap/inceleme/tum-incelemeler",
+      create: "/icerik-yonetimi/kitap/inceleme/inceleme-ekle",
+      edit: (id) => `/icerik-yonetimi/kitap/inceleme/${id}/duzenle`,
     },
   },
   recommendation: {
@@ -35,14 +37,13 @@ export const BOOK_CONFIGS: Record<BookKind, BookPostConfig> = {
     plural: "Kitap Önerileri",
     newTitle: "Yeni Kitap Önerisi",
     accusative: "Öneriyi",
-        workLabel: "Önerilen Kitaplar",
+    workLabel: "Önerilen Kitaplar",
     titleSuffix: "",
-
-       slugPrefix: SITE_SECTIONS.bookRecommendation,
+    slugPrefix: SITE_SECTIONS.bookRecommendation,
     routes: {
-      list: "/icerik-yonetimi/kitap/oneri/tum-oneriler",
+      list: "/icerik-yonetimi/kitap/oneriler/tum-oneriler",
       create: "/icerik-yonetimi/kitap/oneriler/oneri-ekle",
-      edit: (id) => `/icerik-yonetimi/kitap/oneri/${id}/duzenle`,
+      edit: (id) => `/icerik-yonetimi/kitap/oneriler/${id}/duzenle`,
     },
   },
 };
